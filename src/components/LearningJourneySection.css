@@ -1,0 +1,151 @@
+.learning-journey-section {
+  padding: 36px clamp(12px, 4vw, 54px) 68px;
+  background: #eef4ff;
+}
+.learning-journey-layout {
+  display: grid;
+  max-width: 1280px;
+  min-height: 460px;
+  grid-template-columns: minmax(0, .95fr) minmax(0, 1.05fr);
+  gap: 20px;
+  margin: 0 auto;
+  padding: 16px;
+  overflow: hidden;
+  border: 1.5px solid #dfe4ea;
+  border-radius: 20px;
+  background: #fbfdff;
+  box-shadow: 0 8px 30px rgba(36, 28, 40, .04);
+}
+.journey-visual {
+  position: relative;
+  min-height: 420px;
+  overflow: hidden;
+  border-radius: 14px;
+  background: #d8d8cf;
+}
+.journey-image {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+.journey-call-controls {
+  position: absolute;
+  bottom: 14px;
+  left: 50%;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 12px;
+  border: 1px solid rgba(255,255,255,.64);
+  border-radius: 999px;
+  background: rgba(255,253,250,.78);
+  box-shadow: 0 4px 16px rgba(36,35,33,.1);
+  transform: translateX(-50%);
+  backdrop-filter: blur(8px);
+}
+.journey-call-controls > span {
+  display: grid;
+  width: 40px;
+  height: 40px;
+  place-items: center;
+  border-radius: 50%;
+  color: #313b4a;
+  background: #fff;
+}
+.journey-call-controls > .journey-call-end { color: #fff; background: var(--brand); }
+.journey-content {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  padding: 24px clamp(18px, 3vw, 42px) 24px;
+}
+.journey-steps { display: flex; align-items: center; gap: 16px; }
+.journey-step {
+  position: relative;
+  min-width: 28px;
+  padding: 4px 0 10px;
+  border: 0;
+  color: #677c99;
+  background: transparent;
+  font-size: 14px;
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+}
+.journey-step::before {
+  position: absolute;
+  top: 9px;
+  right: calc(100% + 8px);
+  width: 0;
+  height: 2px;
+  background: var(--brand);
+  content: "";
+  transition: width .2s ease;
+}
+.journey-step.is-active { color: var(--brand); font-weight: 750; }
+.journey-step.is-active::before { width: 20px; }
+.journey-step:first-child { margin-left: 24px; }
+.journey-step:focus-visible { outline: 2px solid var(--brand); outline-offset: 3px; }
+.journey-description {
+  max-width: 560px;
+  margin: 28px 0 0;
+  font-family: var(--font-display);
+  font-size: 23px;
+  font-weight: 600;
+  line-height: 1.5;
+  color: #10254a;
+  animation: journey-copy-enter .35s ease both;
+}
+.journey-benefits {
+  display: grid;
+  gap: 12px;
+  margin: auto 0 0;
+  padding: 0;
+  list-style: none;
+}
+.journey-benefits li { display: flex; align-items: center; gap: 11px; color: #425064; font-size: 14px; }
+.journey-benefits svg { flex: 0 0 auto; color: var(--brand); }
+.journey-cta {
+  display: inline-flex;
+  min-height: 48px;
+  align-items: center;
+  gap: 12px;
+  align-self: flex-end;
+  margin-top: 24px;
+  padding: 0 22px;
+  border: 1px solid var(--brand);
+  border-radius: 999px;
+  color: #fff;
+  background: var(--brand);
+  box-shadow: 0 4px 0 #1c222b;
+  font-size: 14.5px;
+  font-weight: 650;
+  text-decoration: none;
+  transition: transform .18s ease, box-shadow .18s ease;
+}
+.journey-cta:hover { transform: translateY(2px); box-shadow: 0 2px 0 #1c222b; }
+.journey-cta span { font-size: 18px; line-height: 1; }
+@keyframes journey-copy-enter {
+  from { opacity: 0; transform: translateY(5px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media (max-width: 900px) {
+  .learning-journey-section { padding-right: 24px; padding-left: 24px; }
+  .learning-journey-layout { min-height: 0; grid-template-columns: 1fr; }
+  .journey-visual { min-height: 380px; }
+  .journey-content { min-height: 370px; }
+}
+@media (max-width: 600px) {
+  .learning-journey-section { padding: 16px 14px 44px; }
+  .learning-journey-layout { gap: 0; padding: 10px; border-radius: 16px; }
+  .journey-visual { min-height: 320px; }
+  .journey-content { min-height: 360px; padding: 22px 16px 20px; }
+  .journey-description { margin-top: 22px; font-size: 20px; }
+  .journey-benefits { margin-top: auto; }
+  .journey-call-controls { bottom: 12px; gap: 8px; padding: 6px 10px; }
+  .journey-call-controls > span { width: 36px; height: 36px; }
+}

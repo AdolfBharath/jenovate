@@ -1,0 +1,39 @@
+#root:has(.site-weather) { position: relative; }
+.site-weather {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  overflow: clip;
+  pointer-events: none;
+}
+.weather-pocket { position: absolute; overflow: hidden; }
+.weather-pocket img {
+  position: absolute;
+  left: 18px;
+  width: calc(100% - 36px);
+  height: auto;
+  animation: weather-drift var(--period) ease-in-out var(--offset) infinite alternate;
+}
+.weather-pocket i {
+  position: absolute;
+  top: 35%;
+  width: 1.5px;
+  border-radius: 1px;
+  background: linear-gradient(to bottom, #477db633, #477db6 75%);
+  animation: weather-fall linear infinite;
+}
+@keyframes weather-drift {
+  from { transform: translate(-9px, 2px) scaleX(var(--flip)); }
+  to { transform: translate(10px, -2px) scaleX(var(--flip)); }
+}
+@keyframes weather-fall {
+  0% { transform: rotate(12deg); opacity: 0; }
+  14%, 68% { opacity: .7; }
+  100% { transform: translate(-9px, var(--fall)) rotate(12deg); opacity: 0; }
+}
+.weather-pocket:not(.in-view) > * { animation-play-state: paused; }
+@media print { .site-weather { display: none; } }
+@media (prefers-reduced-motion: reduce) {
+  .weather-pocket img, .home-hero-frame .hero-shell { animation: none; }
+  .weather-pocket i { display: none; }
+}

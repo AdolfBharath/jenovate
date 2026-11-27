@@ -1,0 +1,110 @@
+{
+	"version": "2.0.0",
+	"tasks": [
+		{
+			"label": "UNCAP production build",
+			"type": "shell",
+			"command": "npm",
+			"args": [
+				"run",
+				"build"
+			],
+			"isBackground": false,
+			"problemMatcher": [],
+			"group": "build"
+		},
+		{
+			"label": "Inspect GitHub baseline changes",
+			"type": "shell",
+			"command": "git",
+			"args": [
+				"status",
+				"--short",
+				";",
+				"git",
+				"remote",
+				"-v",
+				";",
+				"git",
+				"branch",
+				"--show-current",
+				";",
+				"git",
+				"diff",
+				"--stat"
+			],
+			"isBackground": false,
+			"problemMatcher": []
+		},
+		{
+			"label": "Check GitHub revision and diff",
+			"type": "shell",
+			"command": "git",
+			"args": [
+				"rev-parse",
+				"HEAD",
+				";",
+				"git",
+				"ls-remote",
+				"origin",
+				"refs/heads/main",
+				";",
+				"git",
+				"diff",
+				"--name-status",
+				";",
+				"git",
+				"status",
+				"--short",
+				"--untracked-files=all"
+			],
+			"isBackground": false,
+			"problemMatcher": []
+		},
+		{
+			"label": "Restore GitHub source files",
+			"type": "shell",
+			"command": "git",
+			"args": [
+				"restore",
+				"--worktree",
+				"--",
+				"public/sitemap.xml",
+				"scripts/generate-sitemap.js",
+				"src/App.jsx",
+				"src/components/HeroSection.jsx",
+				"src/components/LeadCapturePrompt.jsx",
+				"src/components/RouteMetadata.jsx",
+				"src/components/SiteFooter.jsx",
+				"src/components/SiteNavbar.css",
+				"src/components/SiteNavbar.jsx",
+				"src/data/heroSlides.js",
+				"src/pages/HomePage.jsx",
+				"src/pages/ResumeBuilderPage.jsx"
+			],
+			"isBackground": false,
+			"problemMatcher": []
+		},
+		{
+			"label": "Verify GitHub restore",
+			"type": "shell",
+			"command": "git",
+			"args": [
+				"status",
+				"--short",
+				"--untracked-files=all",
+				";",
+				"git",
+				"rev-parse",
+				"HEAD",
+				";",
+				"git",
+				"ls-remote",
+				"origin",
+				"refs/heads/main"
+			],
+			"isBackground": false,
+			"problemMatcher": []
+		}
+	]
+}

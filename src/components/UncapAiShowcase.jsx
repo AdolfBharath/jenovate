@@ -10,7 +10,7 @@ import {
   Sparkles,
 } from "lucide-react";
 import { Link } from "react-router-dom";
-import showcaseImage from "../assets/Master New Skills · Track Your Progress.png";
+import showcaseImage from "../assets/Master New Skills · Track Your Progress.webp";
 import "./UncapAiShowcase.css";
 
 const stages = [

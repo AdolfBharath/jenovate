@@ -55,7 +55,7 @@ function AboutPage() {
       <SiteNavbar />
       <main>
         <section className="relative isolate flex min-h-[480px] items-end overflow-hidden bg-[#132b4c] text-white sm:min-h-[560px] lg:min-h-[620px]">
-          <img src={heroImage} alt="Learners sharing ideas in a classroom" className="absolute inset-0 z-0 h-full w-full object-cover object-center" />
+          <img src={heroImage} alt="Learners sharing ideas in a classroom" width={1440} height={620} loading="eager" fetchPriority="high" decoding="async" className="absolute inset-0 z-0 h-full w-full object-cover object-center" />
           <div className="absolute inset-0 z-10 bg-gradient-to-r from-[#102542]/90 via-[#102542]/65 to-[#102542]/15" />
           <div className="relative z-20 mx-auto w-full max-w-[1440px] px-5 pb-12 pt-24 sm:px-9 sm:pb-16 lg:px-16 lg:pb-20">
             <p className="mb-5 inline-flex items-center gap-2 text-[10px] font-bold uppercase tracking-[0.2em] text-sky-200"><span className="h-px w-7 bg-lime-300" />About Jenovate · {companyInfo.legalEntity}</p>

@@ -1,7 +1,8 @@
 import { useState } from "react";
-import { ArrowUpRight, Globe, MapPin, MessageCircle, Phone } from "lucide-react";
+import { ArrowUpRight, Globe, MapPin, Phone } from "lucide-react";
 import { Link } from "react-router-dom";
-import brandAssets from "../data/brandAssets.js";
+import JenovateLogo from "./JenovateLogo.jsx";
+import WhatsAppIcon from "./WhatsAppIcon.jsx";
 import { companyInfo, getWhatsAppUrl } from "../data/jenovateData.js";
 import "./SiteFooter.css";
 
@@ -61,12 +62,7 @@ function SiteFooter() {
           {/* Section 1: Brand Introduction */}
           <div className="jv-footer-brand">
             <Link to="/" className="jv-footer-logo-badge" aria-label="Jenovate home">
-              <img
-                src={brandAssets.logo}
-                alt={brandAssets.logoAlt}
-                width={brandAssets.logoWidth}
-                height={brandAssets.logoHeight}
-              />
+              <JenovateLogo />
             </Link>
             <p className="jv-footer-desc">
               {companyInfo.tagline}. Guided courses, real-world projects, and industry mentors built for ambitious learners.
@@ -77,7 +73,7 @@ function SiteFooter() {
               rel="noopener noreferrer"
               className="jv-footer-wa-pill"
             >
-              <MessageCircle size={15} />
+              <WhatsAppIcon size={16} />
               <span>Chat on WhatsApp</span>
             </a>
           </div>
@@ -137,7 +133,7 @@ function SiteFooter() {
               rel="noopener noreferrer"
               className="jv-footer-contact-link"
             >
-              <MessageCircle size={15} aria-hidden="true" />
+              <WhatsAppIcon size={15} />
               <span>WhatsApp Support</span>
             </a>
           </div>

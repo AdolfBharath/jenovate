@@ -18,9 +18,10 @@ import {
   X,
 } from "lucide-react";
 import { Link, useNavigate, useSearchParams } from "react-router-dom";
+import OptimizedImage from "./OptimizedImage.jsx";
 import { allCourses, courseCategories } from "../data/programs.js";
 import { categoryArtwork, programArtwork } from "../data/programArtwork.js";
-import catalogArtwork from "../assets/Build Skills That Move You.png";
+import catalogArtwork from "../assets/Build Skills That Move You.webp";
 import "./CoursesSection.css";
 
 const categoryIcons = {
@@ -288,7 +289,7 @@ function CoursesSection({ fullPage = false }) {
             </div>
           </div>
           <div className="courses-catalog-art">
-            <img src={catalogArtwork} alt="Learners building practical skills" />
+            <OptimizedImage src={catalogArtwork} alt="Learners building practical skills" width={720} height={480} priority />
             <div className="catalog-art-caption">
               <span className="catalog-art-icon"><Sparkles size={16} /></span>
               <span><strong>Make your next move</strong><small>One skill at a time</small></span>

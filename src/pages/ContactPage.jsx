@@ -1,7 +1,8 @@
 import { useState } from "react";
-import { Building2, MapPin, MessageCircle, Phone, Send } from "lucide-react";
+import { Building2, MapPin, Phone, Send } from "lucide-react";
 import SiteFooter from "../components/SiteFooter.jsx";
 import SiteNavbar from "../components/SiteNavbar.jsx";
+import WhatsAppIcon from "../components/WhatsAppIcon.jsx";
 import { companyInfo, getWhatsAppUrl } from "../data/jenovateData.js";
 
 function ContactPage() {
@@ -78,8 +79,8 @@ function ContactPage() {
                 rel="noopener noreferrer"
                 className="flex items-start gap-3.5 rounded-2xl border border-[#dce6f4] bg-white p-5 shadow-sm transition hover:border-[#086bd8]"
               >
-                <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-[#ebf3fd] text-[#086bd8]">
-                  <MessageCircle size={18} />
+                <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-[#e9fbf0] text-[#16a34a]">
+                  <WhatsAppIcon size={19} />
                 </span>
                 <div>
                   <strong className="block text-sm font-bold text-[#10254a]">WhatsApp</strong>

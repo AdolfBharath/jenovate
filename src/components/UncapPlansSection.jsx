@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { ArrowRight, Check } from "lucide-react";
 import { Link } from "react-router-dom";
-import brandAssets from "../data/brandAssets.js";
+import JenovateLogo from "./JenovateLogo.jsx";
 import { getWhatsAppUrl, launchpadPlans } from "../data/jenovateData.js";
 import "./UncapPlansSection.css";
 
@@ -61,14 +61,7 @@ function UncapPlansSection() {
 
                   <div className="uncap-tier-top">
                     <div className="plan-wordmark">
-                      <img
-                        src={brandAssets.logo}
-                        alt={brandAssets.logoAlt}
-                        width={brandAssets.logoWidth}
-                        height={brandAssets.logoHeight}
-                        loading="lazy"
-                        decoding="async"
-                      />
+                      <JenovateLogo />
                     </div>
 
                     <div className="uncap-tier-title-wrap">

@@ -25,10 +25,10 @@ import SiteFooter from "../components/SiteFooter.jsx";
 import SiteNavbar from "../components/SiteNavbar.jsx";
 import { allCourses } from "../data/programs.js";
 import { programArtwork } from "../data/programArtwork.js";
-import heroAi from "../assets/Master New Skills · Track Your Progress.png";
-import heroEngineering from "../assets/Build Skills That Move You.png";
-import heroBusiness from "../assets/Find Your Focus · Go Further.png";
-import heroCreative from "../assets/Stay Curious · Keep Growing.png";
+import heroAi from "../assets/Master New Skills · Track Your Progress.webp";
+import heroEngineering from "../assets/Build Skills That Move You.webp";
+import heroBusiness from "../assets/Find Your Focus · Go Further.webp";
+import heroCreative from "../assets/Stay Curious · Keep Growing.webp";
 
 const defaultProgramPlans = [
   {

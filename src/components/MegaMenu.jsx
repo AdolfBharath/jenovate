@@ -19,7 +19,7 @@ import {
   X,
 } from "lucide-react";
 import { Link, useNavigate } from "react-router-dom";
-import brandLogo from "../../logo/logonew.png";
+import JenovateLogo from "./JenovateLogo.jsx";
 import { programGroups } from "../data/programs.js";
 import "./MegaMenu.css";
 
@@ -90,7 +90,7 @@ function MegaMenu({ isOpen, onClose }) {
         <header className="mega-menu-header">
           <div className="mega-menu-brand">
             <Link to="/" onClick={onClose} aria-label="Jenovate Home">
-              <img src={brandLogo} alt="Jenovate" className="mega-menu-logo" />
+              <JenovateLogo className="mega-menu-logo" />
             </Link>
             <span className="mega-menu-badge">
               <Sparkles size={12} fill="currentColor" />

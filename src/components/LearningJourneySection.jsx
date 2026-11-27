@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Mic, Phone, Sparkles, Video } from "lucide-react";
 import { Link } from "react-router-dom";
-import learningImage from "../assets/Small Lessons · Big Momentum.png";
+import learningImage from "../assets/Small Lessons · Big Momentum.webp";
 import "./LearningJourneySection.css";
 
 const steps = [

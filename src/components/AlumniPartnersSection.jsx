@@ -23,6 +23,10 @@ function AlumniCompany({ company }) {
           <img
             src={`https://www.google.com/s2/favicons?domain=${company.domain}&sz=128`}
             alt=""
+            width={48}
+            height={48}
+            loading="lazy"
+            decoding="async"
             onError={() => setLogoUnavailable(true)}
           />
         ) : (

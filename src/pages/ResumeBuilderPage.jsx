@@ -4,8 +4,8 @@ import { Link, useNavigate, useSearchParams } from "react-router-dom";
 import SiteFooter from "../components/SiteFooter.jsx";
 import SiteNavbar from "../components/SiteNavbar.jsx";
 import { createEntryId, createResumeDraft, resumePlans } from "../data/resumeBuilder.js";
-import heroPhoto from "../assets/Build Skills That Move You.png";
-import planningPhoto from "../assets/Find Your Focus · Go Further.png";
+import heroPhoto from "../assets/Build Skills That Move You.webp";
+import planningPhoto from "../assets/Find Your Focus · Go Further.webp";
 
 const steps = [
   ["01", Target, "Pick your plan", "Choose a clean template, guided writing support, or the placement preparation pack."],

@@ -25,8 +25,8 @@ import {
 } from "lucide-react";
 import SiteFooter from "../components/SiteFooter.jsx";
 import SiteNavbar from "../components/SiteNavbar.jsx";
-import heroPhoto from "../assets/Small Lessons · Big Momentum.png";
-import workshopPhoto from "../assets/Find Your Focus · Go Further.png";
+import heroPhoto from "../assets/Small Lessons · Big Momentum.webp";
+import workshopPhoto from "../assets/Find Your Focus · Go Further.webp";
 import { getWhatsAppUrl } from "../data/jenovateData.js";
 
 const COMMISSION_RATE = 0.08;

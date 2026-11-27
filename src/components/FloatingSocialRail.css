@@ -48,6 +48,25 @@
   transition: color .16s ease, background .16s ease, transform .16s ease;
 }
 
+.floating-social-links a.floating-social-whatsapp {
+  color: #16a34a;
+}
+
+.floating-social-links a.floating-social-whatsapp:hover,
+.floating-social-links a.floating-social-whatsapp:focus-visible {
+  color: #15803d;
+  background: #e9fbf0;
+  transform: translateX(-2px);
+}
+
+.floating-social-links a.floating-social-call {
+  color: #086bd8;
+}
+
+.floating-social-links a.floating-social-mail {
+  color: #102446;
+}
+
 .floating-social-links a:hover,
 .floating-social-links a:focus-visible {
   color: #086bd8;

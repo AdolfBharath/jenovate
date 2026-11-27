@@ -17,7 +17,7 @@ import {
 } from "lucide-react";
 import { createPortal } from "react-dom";
 import { Link, NavLink } from "react-router-dom";
-import brandAssets from "../data/brandAssets.js";
+import JenovateLogo from "./JenovateLogo.jsx";
 import { getWhatsAppUrl } from "../data/jenovateData.js";
 import "./SiteNavbar.css";
 
@@ -62,13 +62,7 @@ function SiteNavbar() {
     <>
       <header className="site-navbar">
         <Link to="/" className="site-navbar-brand" aria-label="Jenovate home">
-          <img
-            src={brandAssets.logo}
-            alt={brandAssets.logoAlt}
-            width={brandAssets.logoWidth}
-            height={brandAssets.logoHeight}
-            className="site-navbar-logo"
-          />
+          <JenovateLogo className="site-navbar-logo" />
         </Link>
 
         <nav className="site-navbar-desktop-links" aria-label="Primary navigation">
@@ -109,13 +103,7 @@ function SiteNavbar() {
           <aside id="site-navigation-drawer" className="site-drawer-panel navigation-drawer-panel" role="dialog" aria-modal="true" aria-label="Jenovate navigation">
             <div className="site-drawer-topline">
               <Link to="/" onClick={closeMenu} className="site-navbar-brand" aria-label="Jenovate home">
-                <img
-                  src={brandAssets.logo}
-                  alt={brandAssets.logoAlt}
-                  width={brandAssets.logoWidth}
-                  height={brandAssets.logoHeight}
-                  className="site-navbar-logo"
-                />
+                <JenovateLogo className="site-navbar-logo" />
               </Link>
               <button ref={closeButtonRef} className="site-drawer-close" type="button" onClick={closeMenu} aria-label="Close navigation menu">
                 <X size={18} />

@@ -1,4 +1,4 @@
-import creativeArtwork from "../assets/Stay Curious · Keep Growing.png";
+import creativeArtwork from "../assets/Stay Curious · Keep Growing.webp";
 
 const unsplashPhoto = (photoId) =>
   `https://images.unsplash.com/${photoId}?auto=format&fit=crop&w=1200&q=82`;

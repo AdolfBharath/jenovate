@@ -47,7 +47,7 @@ function CommunitySection() {
                       {partners.map((partner) => (
                         <div className="community-partner-mark" role="listitem" key={partner.name}>
                           {partner.logo ? (
-                            <img src={partner.logo} alt={partner.name} loading={copyIndex === 0 ? "eager" : "lazy"} />
+                            <img src={partner.logo} alt={partner.name} width={140} height={48} loading={copyIndex === 0 ? "eager" : "lazy"} decoding="async" />
                           ) : (
                             <span className="google-education-mark" role="img" aria-label={partner.name}>
                               <strong>G</strong><span>Google<small>for Education</small></span>
@@ -71,7 +71,7 @@ function CommunitySection() {
           <div className="community-other-partners" role="list" aria-label="Other partners">
             {otherPartners.map((partner) => (
               <div className="community-other-partner" role="listitem" key={partner.name}>
-                <img src={partner.logo} alt={partner.name} loading="lazy" />
+                <img src={partner.logo} alt={partner.name} width={140} height={48} loading="lazy" decoding="async" />
               </div>
             ))}
           </div>

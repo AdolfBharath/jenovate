@@ -438,7 +438,10 @@ export default function AllCoursesMegaMenu({
                               <img
                                 src={thumb}
                                 alt=""
+                                width={56}
+                                height={56}
                                 loading="lazy"
+                                decoding="async"
                                 className="ac-card-thumb-img"
                               />
                             ) : (
@@ -490,8 +493,11 @@ export default function AllCoursesMegaMenu({
                         <img
                           src={featuredItem.thumbnail}
                           alt=""
+                          width={56}
+                          height={56}
                           className="ac-featured-thumb"
                           loading="lazy"
+                          decoding="async"
                         />
                         <div className="ac-featured-copy">
                           <span className="ac-featured-title">

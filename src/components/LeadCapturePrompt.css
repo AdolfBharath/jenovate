@@ -138,22 +138,11 @@
 .uncap-lead-banner-brand {
   position: absolute;
   z-index: 2;
-  top: 16px;
-  left: 20px;
-  display: flex;
+  top: 14px;
+  left: 16px;
+  display: inline-flex;
   align-items: center;
-  gap: 7px;
-  border: 1px solid rgba(255,255,255,.16);
-  border-radius: 6px;
-  padding: 4px 7px;
-  color: rgba(255,255,255,.9);
-  background: rgba(38,19,44,.58);
-  backdrop-filter: blur(8px);
 }
-
-.uncap-lead-banner-brand > span { display: grid; width: 25px; height: 25px; place-items: center; border: 1px solid rgba(248,185,35,.55); border-radius: 7px; color: #8ec9ff; background: rgba(255,255,255,.07); }
-.uncap-lead-banner-brand b { font-size: 10px; font-weight: 850; letter-spacing: .11em; }
-.uncap-lead-banner-brand i { margin-left: 1px; color: rgba(255,255,255,.53); font-size: 6px; font-style: normal; font-weight: 650; letter-spacing: .1em; }
 
 .uncap-lead-banner-copy { position: relative; z-index: 2; width: 53%; max-width: 290px; margin: 22px 0 0 auto; }
 .uncap-lead-banner-copy > p { display: flex; align-items: center; gap: 6px; margin: 0; color: #f5d980; font-size: 7px; font-weight: 850; letter-spacing: .16em; }

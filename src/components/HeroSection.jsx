@@ -24,8 +24,9 @@ import {
 } from "lucide-react";
 import { createPortal } from "react-dom";
 import { Link, useNavigate } from "react-router-dom";
-import brandAssets from "../data/brandAssets.js";
-import heroPoster from "../assets/Build Skills That Move You.png";
+import JenovateLogo from "./JenovateLogo.jsx";
+import OptimizedImage from "./OptimizedImage.jsx";
+import heroPoster from "../assets/Build Skills That Move You.webp";
 import heroLoopVideo from "../assets/uncap-hero-loop.mp4";
 import { allCourses, courseCategories } from "../data/programs.js";
 import { homepageHeroContent } from "../data/heroSlides.js";
@@ -135,14 +136,13 @@ function HeroSection() {
               preload="none"
             />
           ) : (
-            <img
+            <OptimizedImage
               className="slide-photo-img"
               src={heroPoster}
               alt="Students building practical career skills with Jenovate"
               width={1200}
               height={900}
-              loading="eager"
-              fetchPriority="high"
+              priority
               decoding="sync"
             />
           )}
@@ -165,13 +165,7 @@ function HeroSection() {
       <section className="content-panel relative flex min-h-[650px] flex-col px-5 pb-6 pt-5 sm:px-8 sm:pb-8 sm:pt-6 xl:px-10">
         <header className="topbar flex items-center justify-between gap-3">
           <Link className="brand-lockup inline-flex shrink-0 items-center" to="/" aria-label="Jenovate home">
-            <img
-              src={brandAssets.logo}
-              alt={brandAssets.logoAlt}
-              width={brandAssets.logoWidth}
-              height={brandAssets.logoHeight}
-              className="h-12 w-auto max-w-[190px] object-contain object-left"
-            />
+            <JenovateLogo className="h-12 w-auto max-w-[190px] object-contain object-left" />
           </Link>
           <div
             className="search-control relative flex min-w-0 flex-1 items-center rounded-xl border border-[#dfe4ea] bg-white"
@@ -216,7 +210,7 @@ function HeroSection() {
                 }
                 if (event.key === "Escape") setSearchOpen(false);
               }}
-              placeholder="Search for a course or career skill..."
+              placeholder="Search courses or skills..."
               aria-label="Search for a course"
               aria-autocomplete="list"
               aria-expanded={searchOpen}
@@ -275,13 +269,7 @@ function HeroSection() {
             >
               <div className="flex items-center justify-between border-b border-[#e1e6ee] pb-5">
                 <Link to="/" onClick={() => setMenuOpen(false)} aria-label="Jenovate home" className="inline-flex items-center">
-                  <img
-                    src={brandAssets.logo}
-                    alt={brandAssets.logoAlt}
-                    width={brandAssets.logoWidth}
-                    height={brandAssets.logoHeight}
-                    className="h-12 w-auto max-w-[190px] object-contain object-left"
-                  />
+                  <JenovateLogo className="h-12 w-auto max-w-[190px] object-contain object-left" />
                 </Link>
                 <button
                   ref={menuCloseButtonRef}

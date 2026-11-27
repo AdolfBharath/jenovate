@@ -1,7 +1,9 @@
 import { useEffect, useRef, useState } from "react";
-import { ArrowRight, Bot, Check, Mail, PhoneCall, Sparkles, X } from "lucide-react";
+import { ArrowRight, Check, Mail, PhoneCall, Sparkles, X } from "lucide-react";
 import { Link, useLocation } from "react-router-dom";
-import callbackBannerImage from "../assets/Stay Curious · Keep Growing.png";
+import JenovateLogo from "./JenovateLogo.jsx";
+import OptimizedImage from "./OptimizedImage.jsx";
+import callbackBannerImage from "../assets/Stay Curious · Keep Growing.webp";
 import { companyInfo, getWhatsAppUrl } from "../data/jenovateData.js";
 import "./LeadCapturePrompt.css";
 
@@ -110,10 +112,19 @@ function LeadCapturePrompt() {
         >
           <section role="dialog" aria-modal="true" aria-labelledby="lead-prompt-title" className="uncap-lead-dialog">
             <div className="uncap-lead-banner">
-              <img className="uncap-lead-banner-image" src={callbackBannerImage} alt="A learner studying at a laptop in a bright workspace" />
+              <OptimizedImage
+                className="uncap-lead-banner-image"
+                src={callbackBannerImage}
+                alt="A learner studying at a laptop in a bright workspace"
+                width={220}
+                height={160}
+                priority
+              />
               <div className="uncap-lead-banner-image-shade" aria-hidden="true" />
               <div className="uncap-lead-banner-orbit" aria-hidden="true"><span /><i /></div>
-              <div className="uncap-lead-banner-brand"><span><Bot size={20} /></span><b>Jenovate</b><i>LEARN · BUILD · GROW</i></div>
+              <div className="uncap-lead-banner-brand">
+                <JenovateLogo variant="badge" style={{ height: "26px" }} />
+              </div>
               <div className="uncap-lead-banner-copy">
                 <p><Sparkles size={13} /> A QUICK INTRODUCTION</p>
                 <h3>Let’s find a path<br />that fits you.</h3>

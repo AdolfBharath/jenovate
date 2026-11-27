@@ -24,14 +24,15 @@ import {
 } from "lucide-react";
 import { createPortal } from "react-dom";
 import { Link, useNavigate } from "react-router-dom";
-import brandLogo from "../../logo/logonew.png";
+import brandAssets from "../data/brandAssets.js";
+import heroPoster from "../assets/Build Skills That Move You.png";
+import heroLoopVideo from "../assets/uncap-hero-loop.mp4";
 import { allCourses, courseCategories } from "../data/programs.js";
 import { homepageHeroContent } from "../data/heroSlides.js";
+import { getWhatsAppUrl } from "../data/jenovateData.js";
 import "./LandingHero.css";
 import { LandingSky } from "./SiteWeather.jsx";
 import AllCoursesMegaMenu from "./AllCoursesMegaMenu.jsx";
-
-const heroVideo = "/8889197-uhd_2160_4096_25fps.mp4";
 
 const categories = courseCategories;
 const categoryIcons = {
@@ -53,9 +54,9 @@ function HeroSection() {
   const menuCloseButtonRef = useRef(null);
   const [searchOpen, setSearchOpen] = useState(false);
   const [activeSearchIndex, setActiveSearchIndex] = useState(-1);
+  const [playPreviewVideo, setPlayPreviewVideo] = useState(false);
   const courses = allCourses;
   const slide = homepageHeroContent;
-  const videoSource = heroVideo;
 
   const allSearchOptions = [
     ...courseCategories.slice(1).map((cat) => ({ type: "category", label: cat, value: cat })),
@@ -121,24 +122,38 @@ function HeroSection() {
         <div
           className="slide-photo-container slide-image-motion"
         >
-          {videoSource ? (
+          {playPreviewVideo ? (
             <video
               className="slide-photo-img hero-loop-video"
-              src={videoSource}
-              aria-label="Jenovate learning program video"
+              src={heroLoopVideo}
+              poster={heroPoster}
+              aria-label="Jenovate learning program preview video"
               muted
               autoPlay
               loop
               playsInline
-              preload="metadata"
+              preload="none"
             />
           ) : (
             <img
               className="slide-photo-img"
-              src={heroVideo}
-              alt="Jenovate learning programs"
+              src={heroPoster}
+              alt="Students building practical career skills with Jenovate"
+              width={1200}
+              height={900}
+              loading="eager"
+              fetchPriority="high"
+              decoding="sync"
             />
           )}
+          <button
+            type="button"
+            onClick={() => setPlayPreviewVideo((current) => !current)}
+            className="absolute right-4 top-4 z-20 inline-flex items-center gap-1.5 rounded-full border border-white/30 bg-[#0f2342]/75 px-3.5 py-1.5 text-[11px] font-bold text-white backdrop-blur-md transition hover:bg-[#086bd8]"
+            aria-pressed={playPreviewVideo}
+          >
+            {playPreviewVideo ? "Show image" : "Play preview"}
+          </button>
           <div className="hero-visual-note" aria-hidden="true">
           <span className="hero-visual-note-kicker">JENOVATE / LEARNING IN ACTION</span>
           <span className="hero-visual-note-title">Learn by doing.<br />Build with <em>purpose.</em></span>
@@ -150,7 +165,13 @@ function HeroSection() {
       <section className="content-panel relative flex min-h-[650px] flex-col px-5 pb-6 pt-5 sm:px-8 sm:pb-8 sm:pt-6 xl:px-10">
         <header className="topbar flex items-center justify-between gap-3">
           <Link className="brand-lockup inline-flex shrink-0 items-center" to="/" aria-label="Jenovate home">
-            <img src={brandLogo} alt="Jenovate" className="h-12 w-auto max-w-[190px] object-contain object-left" />
+            <img
+              src={brandAssets.logo}
+              alt={brandAssets.logoAlt}
+              width={brandAssets.logoWidth}
+              height={brandAssets.logoHeight}
+              className="h-12 w-auto max-w-[190px] object-contain object-left"
+            />
           </Link>
           <div
             className="search-control relative flex min-w-0 flex-1 items-center rounded-xl border border-[#dfe4ea] bg-white"
@@ -254,7 +275,13 @@ function HeroSection() {
             >
               <div className="flex items-center justify-between border-b border-[#e1e6ee] pb-5">
                 <Link to="/" onClick={() => setMenuOpen(false)} aria-label="Jenovate home" className="inline-flex items-center">
-                  <img src={brandLogo} alt="Jenovate" className="h-12 w-auto max-w-[190px] object-contain object-left" />
+                  <img
+                    src={brandAssets.logo}
+                    alt={brandAssets.logoAlt}
+                    width={brandAssets.logoWidth}
+                    height={brandAssets.logoHeight}
+                    className="h-12 w-auto max-w-[190px] object-contain object-left"
+                  />
                 </Link>
                 <button
                   ref={menuCloseButtonRef}
@@ -297,6 +324,22 @@ function HeroSection() {
                   </span>
                   <ChevronRight size={18} className="text-[#687a90] transition group-hover:translate-x-0.5 group-hover:text-[#086bd8]" />
                 </Link>
+                <Link onClick={() => setMenuOpen(false)} to="/launchpad" className="group flex min-h-16 items-center gap-3.5 rounded-2xl border border-transparent px-3.5 transition hover:border-[#e1e6ee] hover:bg-[#f0f3f8] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#086bd8]">
+                  <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-[#e3ebf7] text-[#8a5a25]"><Star size={20} /></span>
+                  <span className="min-w-0 flex-1">
+                    <span className="block text-[15.5px] font-bold text-[#10254a]">Launchpad</span>
+                    <span className="mt-0.5 block text-[13px] text-[#596d86]">Basics, Pro &amp; Advanced career bundles</span>
+                  </span>
+                  <ChevronRight size={18} className="text-[#687a90] transition group-hover:translate-x-0.5 group-hover:text-[#086bd8]" />
+                </Link>
+                <Link onClick={() => setMenuOpen(false)} to="/mentors" className="group flex min-h-16 items-center gap-3.5 rounded-2xl border border-transparent px-3.5 transition hover:border-[#e1e6ee] hover:bg-[#f0f3f8] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#086bd8]">
+                  <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-[#ebf3fd] text-[#086bd8]"><GraduationCap size={20} /></span>
+                  <span className="min-w-0 flex-1">
+                    <span className="block text-[15.5px] font-bold text-[#10254a]">Mentors</span>
+                    <span className="mt-0.5 block text-[13px] text-[#596d86]">Learn from 120+ industry practitioners</span>
+                  </span>
+                  <ChevronRight size={18} className="text-[#687a90] transition group-hover:translate-x-0.5 group-hover:text-[#086bd8]" />
+                </Link>
                 <Link onClick={() => setMenuOpen(false)} to="/resume-builder" className="group flex min-h-16 items-center gap-3.5 rounded-2xl border border-transparent px-3.5 transition hover:border-[#e1e6ee] hover:bg-[#f0f3f8] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#086bd8]">
                   <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-[#e3ebf7] text-[#8a5a25]"><FileText size={20} /></span>
                   <span className="min-w-0 flex-1">
@@ -325,7 +368,7 @@ function HeroSection() {
 
               <div className="mt-auto border-t border-[#e1e6ee] pt-5">
                 <p className="mb-3 flex items-center gap-2 text-xs font-medium text-[#425571]"><BriefcaseBusiness size={15} className="text-[#086bd8]" />Support for your next career move</p>
-                <a href="https://wa.me/918904626494" target="_blank" rel="noopener noreferrer" onClick={() => setMenuOpen(false)} className="group flex min-h-12 items-center justify-between rounded-full bg-[#086bd8] px-5 text-[14.5px] font-semibold text-white transition hover:bg-[#0557b5] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#086bd8] focus-visible:ring-offset-2">
+                <a href={getWhatsAppUrl("Hi Jenovate team, I want to book free career counseling.")} target="_blank" rel="noopener noreferrer" onClick={() => setMenuOpen(false)} className="group flex min-h-12 items-center justify-between rounded-full bg-[#086bd8] px-5 text-[14.5px] font-semibold text-white transition hover:bg-[#0557b5] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#086bd8] focus-visible:ring-offset-2">
                   Book Free Counseling
                   <ArrowRight size={17} className="transition-transform group-hover:translate-x-1" />
                 </a>
@@ -348,7 +391,7 @@ function HeroSection() {
             </Link>
             <a
               className="free-course-button"
-              href={`https://wa.me/918904626494?text=${encodeURIComponent("Hi, I want to find the right Jenovate program for me.")}`}
+              href={getWhatsAppUrl("Hi, I want to find the right Jenovate program for me.")}
               target="_blank"
               rel="noopener noreferrer"
             >

@@ -7,6 +7,7 @@ import UncapAiShowcase from "../components/UncapAiShowcase.jsx";
 import HeroSection from "../components/HeroSection.jsx";
 import LearningJourneySection from "../components/LearningJourneySection.jsx";
 import LearnerStoriesSection from "../components/LearnerStoriesSection.jsx";
+import MentorsSection from "../components/MentorsSection.jsx";
 import ScrollReveal from "../components/ScrollReveal.jsx";
 import SiteFooter from "../components/SiteFooter.jsx";
 import UncapPlansSection from "../components/UncapPlansSection.jsx";
@@ -22,6 +23,7 @@ function HomePage() {
         <ScrollReveal><UncapPlansSection /></ScrollReveal>
         <ScrollReveal><LearningJourneySection /></ScrollReveal>
         <ScrollReveal><CareerStepsSection /></ScrollReveal>
+        <ScrollReveal><MentorsSection /></ScrollReveal>
         <ScrollReveal><LearnerStoriesSection /></ScrollReveal>
         <ScrollReveal><AlumniPartnersSection /></ScrollReveal>
         <ScrollReveal><CareerFinalCta /></ScrollReveal>

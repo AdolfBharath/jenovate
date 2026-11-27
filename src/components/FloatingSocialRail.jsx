@@ -1,17 +1,11 @@
-import { FileText, Instagram, Linkedin, MessageCircle, Phone, Youtube } from "lucide-react";
+import { FileText, Mail, MessageCircle, Phone } from "lucide-react";
 import { Link } from "react-router-dom";
-import { socialLinks } from "../data/socialLinks.js";
+import { companyInfo, getWhatsAppUrl } from "../data/jenovateData.js";
 import "./FloatingSocialRail.css";
-
-const socialIcons = {
-  Instagram,
-  LinkedIn: Linkedin,
-  YouTube: Youtube,
-};
 
 function FloatingSocialRail() {
   return (
-    <aside className="floating-social-rail" aria-label="Contact Jenovate and follow our social channels">
+    <aside className="floating-social-rail" aria-label="Quick contact and tools">
       <Link
         to="/resume-builder"
         className="floating-social-booking"
@@ -20,21 +14,22 @@ function FloatingSocialRail() {
       >
         <FileText size={20} />
       </Link>
-      <nav className="floating-social-links" aria-label="Jenovate social media">
-        <a href="https://wa.me/918904626494" target="_blank" rel="noopener noreferrer" aria-label="Chat with Jenovate on WhatsApp" title="WhatsApp">
+      <nav className="floating-social-links" aria-label="Jenovate quick contact">
+        <a
+          href={getWhatsAppUrl()}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Chat with Jenovate on WhatsApp"
+          title="WhatsApp"
+        >
           <MessageCircle size={19} />
         </a>
-        <a href="tel:+918904626494" aria-label="Call Jenovate" title="Call Jenovate">
+        <a href={companyInfo.phoneHref} aria-label="Call Jenovate" title={`Call ${companyInfo.phoneDisplay}`}>
           <Phone size={19} />
         </a>
-        {socialLinks.map(({ label, href }) => {
-          const Icon = socialIcons[label];
-          return (
-            <a key={label} href={href} target="_blank" rel="noopener noreferrer" aria-label={`Follow Jenovate on ${label}`} title={label}>
-              <Icon size={19} />
-            </a>
-          );
-        })}
+        <Link to="/contact" aria-label="Contact Jenovate" title="Contact Us">
+          <Mail size={19} />
+        </Link>
       </nav>
     </aside>
   );

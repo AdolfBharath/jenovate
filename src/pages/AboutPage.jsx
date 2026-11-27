@@ -1,17 +1,13 @@
 import { useState } from "react";
-import { ArrowRight, ArrowUpRight, Award, BookOpenCheck, Compass, Mail, Send, Sparkles, Target, UsersRound } from "lucide-react";
+import { ArrowRight, ArrowUpRight, BookOpenCheck, Compass, MapPin, MessageCircle, Phone, Send, Sparkles, Target, UsersRound } from "lucide-react";
 import { Link } from "react-router-dom";
 import SiteFooter from "../components/SiteFooter.jsx";
 import SiteNavbar from "../components/SiteNavbar.jsx";
+import { companyInfo, getWhatsAppUrl, officialStats, officialTestimonials } from "../data/jenovateData.js";
 
 const heroImage = "https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=2000&q=88";
 
-const stats = [
-  ["35,000+", "Fresh graduates"],
-  ["100+", "Brand partners"],
-  ["10+", "Years of experience"],
-  ["15,000+", "Happy learners"],
-];
+const stats = officialStats.map((item) => [item.value, item.label]);
 
 const principles = [
   [BookOpenCheck, "Visionary education", "We bring current technology and practical experience into learning paths shaped for the work ahead."],
@@ -35,17 +31,7 @@ const journey = [
   ["Future vision", "Always learning forward", "We continue to explore better teaching methods and useful technologies, keeping human guidance and practical learning at the center."],
 ];
 
-const testimonials = [
-  ["Mansi", "Web Development", "Jenovate has been a game-changer for my career. The mentorship and guidance helped me shape my skills and feel ready for industry work."],
-  ["Harshit Singh", "Cyber Security", "The mentorship exceeded my expectations. The focus on helping students become industry-ready really stood out."],
-  ["Rahul Kumar", "Artificial Intelligence", "I’m grateful for the support and the experience. The guidance helped me feel more confident about my next steps."],
-  ["Suraj Sharma", "Data Science", "The mentorship and practical learning made a real difference. I’m thankful for the support along the way."],
-  ["Rohit", "VLSI", "The guidance I received was valuable and thoughtful. It helped me keep moving forward with confidence."],
-  ["Harendra", "Sales & Marketing", "The team’s commitment to helping students grow came through in every part of the program."],
-  ["Yash", "Cloud Computing", "The mentorship was a cornerstone of my career growth. I felt supported as I built new skills."],
-  ["Apurv", "Python", "Thank you for the encouragement and guidance. It helped make my learning journey more focused."],
-  ["Yashpal", "Digital Marketing", "The mentoring helped me connect what I was learning with the kind of work I want to do."],
-];
+const testimonials = officialTestimonials.slice(0, 9).map((t) => [t.name, `${t.track} · ${t.affiliation}`, t.quote]);
 
 const inputClass = "mt-1.5 min-h-11 w-full rounded-md border border-slate-300 bg-white px-3 text-sm text-slate-900 outline-none transition placeholder:text-slate-400 focus:border-blue-800 focus:ring-2 focus:ring-blue-800/10";
 
@@ -59,10 +45,9 @@ function AboutPage() {
 
   function handleSubmit(event) {
     event.preventDefault();
-    const subject = encodeURIComponent(`${form.reason} | About Jenovate`);
-    const body = encodeURIComponent(`Name: ${form.name}\nEmail: ${form.email}\nReason: ${form.reason}\n\n${form.message}`);
-    window.location.href = `mailto:info@uncapacademy.com?subject=${subject}&body=${body}`;
-    setFormMessage("Your email app should open with your message ready to send.");
+    const message = `Hi Jenovate team (${form.reason}),\nName: ${form.name}\nEmail: ${form.email}\n\n${form.message}`;
+    window.open(getWhatsAppUrl(message), "_blank", "noopener,noreferrer");
+    setFormMessage("WhatsApp should open with your message ready to send to our team.");
   }
 
   return (
@@ -73,9 +58,9 @@ function AboutPage() {
           <img src={heroImage} alt="Learners sharing ideas in a classroom" className="absolute inset-0 z-0 h-full w-full object-cover object-center" />
           <div className="absolute inset-0 z-10 bg-gradient-to-r from-[#102542]/90 via-[#102542]/65 to-[#102542]/15" />
           <div className="relative z-20 mx-auto w-full max-w-[1440px] px-5 pb-12 pt-24 sm:px-9 sm:pb-16 lg:px-16 lg:pb-20">
-            <p className="mb-5 inline-flex items-center gap-2 text-[10px] font-bold uppercase tracking-[0.2em] text-sky-200"><span className="h-px w-7 bg-lime-300" />About Jenovate</p>
-            <h1 className="max-w-4xl font-display text-4xl font-semibold leading-[1.04] sm:text-6xl lg:text-[76px]">Reshaping the future<br />of education.</h1>
-            <p className="mt-5 max-w-2xl text-sm leading-7 text-white/80 sm:text-base">Welcome to Jenovate, where learning meets innovation. We help people build industry-aligned skills through practical experience, mentorship, and room to grow.</p>
+            <p className="mb-5 inline-flex items-center gap-2 text-[10px] font-bold uppercase tracking-[0.2em] text-sky-200"><span className="h-px w-7 bg-lime-300" />About Jenovate · {companyInfo.legalEntity}</p>
+            <h1 className="max-w-4xl font-display text-4xl font-semibold leading-[1.04] sm:text-6xl lg:text-[72px]">Turning Curiosity Into<br />Capability Together.</h1>
+            <p className="mt-5 max-w-2xl text-sm leading-7 text-white/80 sm:text-base">Built for Gen Z. Designed for Growth. Jenovate connects ambitious learners with guided courses, industry mentors, hands-on projects, and career-ready portfolios.</p>
             <a href="#our-story" className="mt-7 inline-flex min-h-11 items-center gap-2 rounded-md bg-lime-300 px-4 text-xs font-bold text-slate-950 transition hover:bg-lime-200">Our story <ArrowRight size={15} /></a>
           </div>
         </section>
@@ -124,13 +109,15 @@ function AboutPage() {
           <div className="mx-auto grid max-w-[1440px] gap-10 px-5 py-14 sm:px-9 lg:grid-cols-[.8fr_1.2fr] lg:gap-16 lg:px-16 lg:py-20">
             <div>
               <p className="text-[10px] font-bold uppercase tracking-[0.17em] text-sky-200">Contact Jenovate</p><h2 className="mt-3 max-w-md font-display text-3xl font-semibold leading-tight sm:text-4xl">Chat with our friendly team.</h2><p className="mt-4 max-w-md text-sm leading-6 text-white/70">We’d love to hear from you. Fill out the form or reach out directly and our team will be happy to help.</p>
-              <div className="mt-8 space-y-6">
-                <a href="mailto:info@uncapacademy.com" className="flex items-start gap-3 text-white/85 hover:text-sky-200"><span className="grid h-9 w-9 shrink-0 place-items-center rounded-md bg-white/10"><Mail size={16} /></span><span><strong className="block text-xs text-white">Email</strong><small className="mt-1 block text-xs">Our friendly team is here to help.<br />info@uncapacademy.com</small></span><ArrowUpRight size={14} className="ml-auto mt-1" /></a>
+              <div className="mt-8 space-y-5">
+                <a href={getWhatsAppUrl()} target="_blank" rel="noopener noreferrer" className="flex items-start gap-3 text-white/85 hover:text-sky-200"><span className="grid h-9 w-9 shrink-0 place-items-center rounded-md bg-white/10"><MessageCircle size={16} /></span><span><strong className="block text-xs text-white">WhatsApp</strong><small className="mt-1 block text-xs">Chat with our advisors directly.<br />{companyInfo.phoneDisplay}</small></span><ArrowUpRight size={14} className="ml-auto mt-1" /></a>
+                <a href={companyInfo.phoneHref} className="flex items-start gap-3 text-white/85 hover:text-sky-200"><span className="grid h-9 w-9 shrink-0 place-items-center rounded-md bg-white/10"><Phone size={16} /></span><span><strong className="block text-xs text-white">Phone</strong><small className="mt-1 block text-xs">{companyInfo.phoneDisplay}</small></span><ArrowUpRight size={14} className="ml-auto mt-1" /></a>
+                <div className="flex items-start gap-3 text-white/85"><span className="grid h-9 w-9 shrink-0 place-items-center rounded-md bg-white/10"><MapPin size={16} /></span><span><strong className="block text-xs text-white">Registered Office</strong><small className="mt-1 block text-xs leading-5">{companyInfo.legalEntity}<br />{companyInfo.address}</small></span></div>
               </div>
             </div>
 
             <form onSubmit={handleSubmit} className="rounded-lg bg-[#eef5ff] p-5 text-slate-900 sm:p-8">
-              <h3 className="font-display text-xl font-semibold">Send us a message.</h3><p className="mt-1 text-xs text-slate-600">We’ll open a new email with your details ready to send.</p>
+              <h3 className="font-display text-xl font-semibold">Send us a message.</h3><p className="mt-1 text-xs text-slate-600">WhatsApp will open with your message ready to send to our team.</p>
               <div className="mt-5 grid gap-4 sm:grid-cols-2">
                 <label className="text-xs font-semibold text-slate-700">Full name *<input name="name" required autoComplete="name" value={form.name} onChange={handleChange} placeholder="Your name" className={inputClass} /></label>
                 <label className="text-xs font-semibold text-slate-700">Email id *<input name="email" required type="email" autoComplete="email" value={form.email} onChange={handleChange} placeholder="you@example.com" className={inputClass} /></label>

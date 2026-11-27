@@ -3,16 +3,32 @@ import { useLocation } from "react-router-dom";
 import { careerPacks } from "../data/careerPacks.js";
 import { allCourses } from "../data/programs.js";
 
-const siteUrl = "https://uncap.study";
+const siteUrl = "https://jenovate.in";
 
 const staticMetadata = {
   "/": {
-    title: "Jenovate | Career-Focused Online Learning",
-    description: "Build career-ready skills with Jenovate. Explore practical online courses, guided learning paths, hands-on projects, and career support.",
+    title: "Jenovate | Built for Gen Z. Designed for Growth",
+    description: "Jenovate is built for Gen Z learners with guided courses, mentors, projects, and career-ready growth.",
   },
   "/about": {
-    title: "About Jenovate | Practical, Career-Focused Learning",
-    description: "Learn about Jenovate's approach to practical education, expert guidance, and career-focused online learning.",
+    title: "About Jenovate | Turning Curiosity Into Capability",
+    description: "Learn about Jenovate (Jenosphere Digital Learning LLP) and our mentor-led approach to career-ready education.",
+  },
+  "/launchpad": {
+    title: "Launchpad Plans | Jenovate",
+    description: "Choose your tailored Jenovate Launchpad plan (Basics, Pro, or Advanced) with structured tracks, real projects, and mentor guidance.",
+  },
+  "/mentors": {
+    title: "Mentor Network | Jenovate",
+    description: "Meet Jenovate's 120+ industry mentors across software engineering, AI, data science, design, business, and human sciences.",
+  },
+  "/testimonials": {
+    title: "Words From Our Learners | Jenovate",
+    description: "Read verified learner stories and outcomes from Jenovate courses and Launchpad programs.",
+  },
+  "/contact": {
+    title: "Contact Us | Jenovate",
+    description: "Contact Jenovate in Bengaluru or chat with our advisors on WhatsApp (+91 9579598632).",
   },
   "/campus-ambassador": {
     title: "Campus Ambassador Program | Jenovate",
@@ -42,9 +58,17 @@ const staticMetadata = {
     title: "Privacy Policy | Jenovate",
     description: "Read the Jenovate privacy policy to understand how information is handled when you use the website.",
   },
+  "/terms-of-service": {
+    title: "Terms of Service | Jenovate",
+    description: "Review the terms and conditions for using the Jenovate website and learning programs.",
+  },
   "/terms-and-condition": {
     title: "Terms and Conditions | Jenovate",
     description: "Review the terms and conditions for using the Jenovate website and learning information.",
+  },
+  "/refund-policy": {
+    title: "Payments, Refunds & Reschedule Policy | Jenovate",
+    description: "Review Jenovate payment terms, strict no-refund policy, and batch rescheduling rules.",
   },
   "/payment-and-refund-policy": {
     title: "Payment and Refund Policy | Jenovate",

@@ -208,7 +208,9 @@
 .uncap-lead-field::placeholder, .lead-capture-field::placeholder { color: #99949d; }
 .uncap-lead-field:focus, .lead-capture-field:focus { border-color: #52698a; background: #fff; box-shadow: 0 0 0 3px rgba(113,15,122,.1); }
 .uncap-lead-select-wrap { position: relative; }
-.uncap-lead-select-wrap select { appearance: none; padding-right: 38px; cursor: pointer; }
+.uncap-lead-select-wrap select {
+  cursor: pointer;
+}
 .uncap-lead-select-wrap > svg { position: absolute; top: 50%; right: 12px; color: #586a84; pointer-events: none; transform: translateY(-50%); }
 
 .uncap-lead-consent { display: flex; align-items: flex-start; gap: 8px; margin-top: 2px; color: #52637a; font-size: 8px; line-height: 1.55; }

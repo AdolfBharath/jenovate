@@ -75,7 +75,7 @@ const artificialIntelligenceContent = {
   description: "Master the future of technology by learning Machine Learning, Deep Learning, and Neural Networks. Build intelligent systems that solve real-world problems.",
   overview: "This comprehensive program is designed to take you from the basics of Python programming to advanced Deep Learning concepts. Work with real datasets, train machine learning models, and deploy AI applications.",
   certificateTitle: "Industry Recognized Certificate",
-  certificateDescription: "Validate your skills with a professional certificate from Global Interns. Add it to your LinkedIn profile and resume to stand out to recruiters.",
+  certificateDescription: "Validate your skills with a verified completion certificate from Jenovate. Add it to your LinkedIn profile and resume to stand out to recruiters.",
   facts: [
     { label: "Next batch", value: "October 5th", icon: Clock3 },
     { label: "Duration", value: "10 weeks", icon: BookOpen },
@@ -213,7 +213,7 @@ function downloadBrochure(course, content) {
     "PROJECTS",
     ...content.projects.map((project) => `${project.kind}: ${project.title}\n${project.description}`),
     "",
-    "Jenovate | Explore programs at uncap.study",
+    "Jenovate | Explore programs at jenovate.in",
   ].join("\n");
   const file = new Blob([brochure], { type: "text/plain;charset=utf-8" });
   const url = URL.createObjectURL(file);

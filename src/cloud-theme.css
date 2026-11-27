@@ -1,12 +1,12 @@
-/* The light surfaces share the sky tones used behind the landing-page clouds. */
+/* Clean, light-themed editorial surfaces for Jenovate */
 :root {
-  --sky-paper: #fbfdff;
-  --sky-mist: #edf4ff;
-  --sky-line: #ceddf0;
-  --sky-ink: #10254a;
+  --sky-paper: #ffffff;
+  --sky-mist: #f4f8fd;
+  --sky-line: #dce6f4;
+  --sky-ink: #0f2342;
   --sky-muted: #465c77;
-  --sky-night: #102542;
-  --sky-wash: linear-gradient(145deg, #eaf3ff, #fbfdff 56%, #eaf0ff);
+  --sky-night: #0c1d38;
+  --sky-wash: #f7faff;
 }
 
 .home-page .community-section,
@@ -26,16 +26,12 @@
   background: var(--sky-mist);
 }
 
-.site-footer {
-  background: linear-gradient(120deg, var(--sky-night), #17365d 72%, #203962);
-  color: #edf5ff;
-}
-
 .career-final-cta {
-  background: linear-gradient(112deg, #103667, #154d92 65%, #46438d);
+  background: linear-gradient(112deg, #0c264d, #086bd8 78%, #1d5bc4);
 }
 
-.uncap-lead-field:focus, .lead-capture-field:focus {
+.uncap-lead-field:focus,
+.lead-capture-field:focus {
   border-color: var(--brand);
   box-shadow: 0 0 0 3px rgb(8 107 216 / 12%);
 }

@@ -73,7 +73,10 @@ function CourseCard({ course, index }) {
           <img
             src={artwork}
             alt=""
-            loading="lazy"
+            width={400}
+            height={240}
+            loading={index < 4 ? "eager" : "lazy"}
+            decoding="async"
             onError={() => setImageFailed(true)}
             className="absolute inset-0 h-full w-full object-cover"
           />
@@ -367,7 +370,7 @@ function CoursesSection({ fullPage = false }) {
 
       <div className="courses-status-row">
         <p className="courses-result-count">
-          <strong>{displayedCourses.length}</strong> programs
+          <strong>{displayedCourses.length}</strong> {displayedCourses.length === 1 ? "program" : "programs"}
           {fullPage && (
             <span> available</span>
           )}

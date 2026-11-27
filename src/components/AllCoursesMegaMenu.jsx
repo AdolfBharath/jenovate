@@ -374,7 +374,7 @@ export default function AllCoursesMegaMenu({
                       <p className="ac-sidebar-footer-title">Need help picking a course?</p>
                     </div>
                     <a
-                      href="https://wa.me/918904626494"
+                      href="https://wa.me/919579598632?text=Hi%20Jenovate%20team%2C%20I%20need%20help%20picking%20a%20course."
                       target="_blank"
                       rel="noopener noreferrer"
                       className="ac-sidebar-footer-btn"

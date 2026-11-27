@@ -2,18 +2,22 @@ import { mkdir, writeFile } from "node:fs/promises";
 import { careerPacks } from "../src/data/careerPacks.js";
 import { allCourses } from "../src/data/programs.js";
 
-const siteUrl = "https://uncap.study";
+const siteUrl = "https://jenovate.in";
 const staticPaths = [
   "/",
   "/about",
+  "/launchpad",
+  "/mentors",
+  "/testimonials",
+  "/contact",
   "/campus-ambassador",
   "/courses",
   "/courses/uncap-ai-systems-engineer",
   "/career-packs",
   "/make-your-own-pack",
   "/privacy-policy",
-  "/terms-and-condition",
-  "/payment-and-refund-policy",
+  "/terms-of-service",
+  "/refund-policy",
 ];
 const paths = [
   ...staticPaths,

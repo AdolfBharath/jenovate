@@ -237,7 +237,7 @@ function MegaMenu({ isOpen, onClose }) {
               <p>Get personalized advice on which course fits your ambitions.</p>
             </div>
             <a
-              href="https://wa.me/918904626494"
+              href="https://wa.me/919579598632?text=Hi%20Jenovate%20team%2C%20I%27d%20like%20advice%20on%20which%20course%20fits%20my%20goals."
               target="_blank"
               rel="noopener noreferrer"
               className="mega-advisor-btn"

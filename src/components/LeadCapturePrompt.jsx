@@ -1,12 +1,12 @@
 import { useEffect, useRef, useState } from "react";
-import { ArrowRight, Bot, Check, ChevronDown, Mail, PhoneCall, Sparkles, X } from "lucide-react";
+import { ArrowRight, Bot, Check, Mail, PhoneCall, Sparkles, X } from "lucide-react";
 import { Link, useLocation } from "react-router-dom";
 import callbackBannerImage from "../assets/Stay Curious · Keep Growing.png";
+import { companyInfo, getWhatsAppUrl } from "../data/jenovateData.js";
 import "./LeadCapturePrompt.css";
 
 const promptDelay = 30000;
 const promptSeenKey = "uncap_lead_prompt_seen";
-const contactEmail = "info@uncapacademy.com";
 
 function LeadCapturePrompt() {
   const { pathname } = useLocation();
@@ -76,11 +76,8 @@ function LeadCapturePrompt() {
   function handleSubmit(event) {
     event.preventDefault();
 
-    const subject = encodeURIComponent(`Jenovate enquiry: ${form.interest || source}`);
-    const body = encodeURIComponent(
-      `Name: ${form.name}\nEmail: ${form.email}\nPhone: ${form.phone}\nInterest: ${form.interest || source}\nViewed: ${source}`,
-    );
-    window.location.href = `mailto:${contactEmail}?subject=${subject}&body=${body}`;
+    const message = `Hi Jenovate team, I'd like a callback.\nName: ${form.name}\nEmail: ${form.email}\nPhone: ${form.phone}\nInterest: ${form.interest || source}`;
+    window.open(getWhatsAppUrl(message), "_blank", "noopener,noreferrer");
     setSubmitted(true);
   }
 
@@ -138,7 +135,7 @@ function LeadCapturePrompt() {
               {submitted ? (
                 <div className="uncap-lead-success">
                   <p><Check size={17} /> Your enquiry is ready</p>
-                  <span>Your email app should open with your details addressed to {contactEmail}. If it didn’t, write to us directly.</span>
+                  <span>WhatsApp should open with your details addressed to our team ({companyInfo.phoneDisplay}). You can also call us directly anytime.</span>
                   <button type="button" onClick={() => setIsOpen(false)}>Close</button>
                 </div>
               ) : (
@@ -146,7 +143,7 @@ function LeadCapturePrompt() {
                   <label><span>Full name <b>*</b></span><input required autoComplete="name" value={form.name} onChange={(event) => setForm({ ...form, name: event.target.value })} className={fieldClass} placeholder="Enter your full name" /></label>
                   <label><span>Email ID <b>*</b></span><input required type="email" autoComplete="email" value={form.email} onChange={(event) => setForm({ ...form, email: event.target.value })} className={fieldClass} placeholder="you@example.com" /></label>
                   <label><span>Mobile number <b>*</b></span><input required type="tel" autoComplete="tel" value={form.phone} onChange={(event) => setForm({ ...form, phone: event.target.value })} className={fieldClass} placeholder="Enter your phone number" /></label>
-                  <label><span>Which program are you interested in? <b>*</b></span><div className="uncap-lead-select-wrap"><select required value={form.interest} onChange={(event) => setForm({ ...form, interest: event.target.value })} className={fieldClass}><option value="" disabled>Choose a program</option><optgroup label="Career programs"><option>Computer Science &amp; IT</option><option>Jenovate AI Systems Engineer</option><option>Electronics &amp; Communication Engineering</option><option>Mech &amp; Civil Eng</option><option>Business &amp; Finance</option><option>Creative &amp; Design</option><option>Life Sciences</option></optgroup><optgroup label="Career support"><option>Career Packs</option><option>Resume Builder</option><option>Campus Ambassador Program</option><option>Not sure yet</option></optgroup></select><ChevronDown size={16} aria-hidden="true" /></div></label>
+                  <label><span>Which program are you interested in? <b>*</b></span><div className="uncap-lead-select-wrap"><select required value={form.interest} onChange={(event) => setForm({ ...form, interest: event.target.value })} className={fieldClass}><option value="" disabled>Choose a program</option><optgroup label="Career programs"><option>Computer Science &amp; IT</option><option>Jenovate AI Systems Engineer</option><option>Electronics &amp; Communication Engineering</option><option>Mech &amp; Civil Eng</option><option>Business &amp; Finance</option><option>Creative &amp; Design</option><option>Life Sciences</option></optgroup><optgroup label="Career support"><option>Career Packs</option><option>Resume Builder</option><option>Campus Ambassador Program</option><option>Not sure yet</option></optgroup></select></div></label>
                   <label className="uncap-lead-consent"><input required type="checkbox" /><span>I agree that Jenovate may contact me about this enquiry. See our <Link to="/privacy-policy" onClick={() => setIsOpen(false)}>Privacy Policy</Link>.</span></label>
                   <button type="submit" className="uncap-lead-submit">Request a callback <ArrowRight size={16} /></button>
                   <p className="uncap-lead-privacy"><Mail size={12} /> Your details will only be used to follow up about this enquiry.</p>

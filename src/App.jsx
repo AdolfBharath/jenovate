@@ -1,4 +1,4 @@
-import { useLayoutEffect } from "react";
+import { lazy, Suspense, useLayoutEffect } from "react";
 import { Navigate, Route, Routes, useLocation } from "react-router-dom";
 import CareerPackPage from "./pages/CareerPackPage.jsx";
 import CareerPacksPage from "./pages/CareerPacksPage.jsx";
@@ -18,6 +18,17 @@ import ResumeBuilderPage from "./pages/ResumeBuilderPage.jsx";
 import ResumeEditorPage from "./pages/ResumeEditorPage.jsx";
 import TestimonialsPage from "./pages/TestimonialsPage.jsx";
 import UncapAiSystemsEngineerPage from "./pages/UncapAiSystemsEngineerPage.jsx";
+import { LmsAuthProvider } from "./lms/context/LmsAuthContext.jsx";
+import ProtectedRoute from "./lms/components/ProtectedRoute.jsx";
+import { LmsLoadingState } from "./lms/components/LmsSharedUI.jsx";
+
+const LmsLoginPage = lazy(() => import("./lms/pages/auth/LmsLoginPage.jsx"));
+const LmsRegisterPage = lazy(() => import("./lms/pages/auth/LmsRegisterPage.jsx"));
+const LmsResetPasswordPage = lazy(() => import("./lms/pages/auth/LmsResetPasswordPage.jsx"));
+const LmsUnauthorizedPage = lazy(() => import("./lms/pages/auth/LmsUnauthorizedPage.jsx"));
+const StudentPortal = lazy(() => import("./lms/pages/student/StudentPortal.jsx"));
+const MentorPortal = lazy(() => import("./lms/pages/mentor/MentorPortal.jsx"));
+const AdminPortal = lazy(() => import("./lms/pages/admin/AdminPortal.jsx"));
 
 function ScrollToTop() {
   const { pathname, hash } = useLocation();
@@ -29,40 +40,94 @@ function ScrollToTop() {
   return null;
 }
 
-function App() {
+function PublicChrome() {
+  const { pathname } = useLocation();
+  if (pathname.startsWith("/lms")) return null;
   return (
     <>
-      <ScrollToTop />
-      <RouteMetadata />
       <FloatingSocialRail />
       <LeadCapturePrompt />
-      <Routes>
-        <Route path="/" element={<HomePage />} />
-        <Route path="/about" element={<AboutPage />} />
-        <Route path="/campus-ambassador" element={<CampusAmbassadorPage />} />
-        <Route path="/launchpad" element={<LaunchpadPage />} />
-        <Route path="/mentors" element={<MentorsPage />} />
-        <Route path="/testimonials" element={<TestimonialsPage />} />
-        <Route path="/contact" element={<ContactPage />} />
-        <Route path="/privacy-policy" element={<InformationPage />} />
-        <Route path="/terms-of-service" element={<InformationPage />} />
-        <Route path="/terms-and-condition" element={<InformationPage />} />
-        <Route path="/refund-policy" element={<InformationPage />} />
-        <Route path="/payment-and-refund-policy" element={<InformationPage />} />
-        <Route path="/support" element={<InformationPage />} />
-        <Route path="/faq" element={<InformationPage />} />
-        <Route path="/career-packs" element={<CareerPacksPage />} />
-        <Route path="/career-pack/:packId" element={<CareerPackPage />} />
-        <Route path="/make-your-own-pack" element={<CareerPackPage forceCustom />} />
-        <Route path="/resume-builder" element={<ResumeBuilderPage />} />
-        <Route path="/resume-builder/start" element={<ResumeBuilderPage />} />
-        <Route path="/resume-builder/editor" element={<ResumeEditorPage />} />
-        <Route path="/courses" element={<CoursesPage />} />
-        <Route path="/courses/uncap-ai-systems-engineer" element={<UncapAiSystemsEngineerPage />} />
-        <Route path="/programs/:programId" element={<ProgramPage />} />
-        <Route path="*" element={<Navigate to="/" replace />} />
-      </Routes>
     </>
+  );
+}
+
+function App() {
+  return (
+    <LmsAuthProvider>
+      <ScrollToTop />
+      <RouteMetadata />
+      <PublicChrome />
+      <Suspense fallback={<LmsLoadingState fullScreen label="Loading Jenovate..." />}>
+        <Routes>
+          <Route path="/" element={<HomePage />} />
+          <Route path="/about" element={<AboutPage />} />
+          <Route path="/campus-ambassador" element={<CampusAmbassadorPage />} />
+          <Route path="/launchpad" element={<LaunchpadPage />} />
+          <Route path="/mentors" element={<MentorsPage />} />
+          <Route path="/testimonials" element={<TestimonialsPage />} />
+          <Route path="/contact" element={<ContactPage />} />
+          <Route path="/privacy-policy" element={<InformationPage />} />
+          <Route path="/terms-of-service" element={<InformationPage />} />
+          <Route path="/terms-and-condition" element={<InformationPage />} />
+          <Route path="/refund-policy" element={<InformationPage />} />
+          <Route path="/payment-and-refund-policy" element={<InformationPage />} />
+          <Route path="/support" element={<InformationPage />} />
+          <Route path="/faq" element={<InformationPage />} />
+          <Route path="/career-packs" element={<CareerPacksPage />} />
+          <Route path="/career-pack/:packId" element={<CareerPackPage />} />
+          <Route path="/make-your-own-pack" element={<CareerPackPage forceCustom />} />
+          <Route path="/resume-builder" element={<ResumeBuilderPage />} />
+          <Route path="/resume-builder/start" element={<ResumeBuilderPage />} />
+          <Route path="/resume-builder/editor" element={<ResumeEditorPage />} />
+          <Route path="/courses" element={<CoursesPage />} />
+          <Route path="/courses/uncap-ai-systems-engineer" element={<UncapAiSystemsEngineerPage />} />
+          <Route path="/programs/:programId" element={<ProgramPage />} />
+
+          {/* Unified Jenovate LMS Routes */}
+          <Route path="/lms" element={<Navigate to="/lms/login" replace />} />
+          <Route path="/lms/login" element={<LmsLoginPage />} />
+          <Route path="/lms/register" element={<LmsRegisterPage />} />
+          <Route path="/lms/forgot-password" element={<LmsResetPasswordPage />} />
+          <Route path="/lms/reset-password" element={<LmsResetPasswordPage />} />
+          <Route path="/lms/unauthorized" element={<LmsUnauthorizedPage />} />
+
+          <Route
+            path="/lms/student/*"
+            element={
+              <ProtectedRoute allowedRoles={["student"]}>
+                <StudentPortal />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/lms/mentor/*"
+            element={
+              <ProtectedRoute allowedRoles={["mentor"]}>
+                <MentorPortal />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/lms/admin/*"
+            element={
+              <ProtectedRoute allowedRoles={["admin"]}>
+                <AdminPortal />
+              </ProtectedRoute>
+            }
+          />
+
+          {/* Legacy HTML deep-link redirects */}
+          <Route path="/login.html" element={<Navigate to="/lms/login" replace />} />
+          <Route path="/reset-password.html" element={<Navigate to="/lms/reset-password" replace />} />
+          <Route path="/student.html" element={<Navigate to="/lms/student" replace />} />
+          <Route path="/mentor.html" element={<Navigate to="/lms/mentor" replace />} />
+          <Route path="/admin.html" element={<Navigate to="/lms/admin" replace />} />
+          <Route path="/unauthorized.html" element={<Navigate to="/lms/unauthorized" replace />} />
+
+          <Route path="*" element={<Navigate to="/" replace />} />
+        </Routes>
+      </Suspense>
+    </LmsAuthProvider>
   );
 }
 

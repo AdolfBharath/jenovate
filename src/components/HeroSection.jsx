@@ -245,7 +245,13 @@ function HeroSection() {
               </div>
             )}
           </div>
-          <div className="relative">
+          <div className="relative flex items-center gap-2.5">
+            <Link
+              to="/lms/login"
+              className="hidden sm:inline-flex min-h-[44px] items-center gap-1.5 rounded-full border border-[#c5d6ec] bg-white px-4 text-[13px] font-bold text-[#086bd8] transition hover:border-[#086bd8] hover:bg-[#edf4ff]"
+            >
+              LMS Login
+            </Link>
             <button ref={menuButtonRef} className="menu-button" onClick={() => setMenuOpen(!menuOpen)} aria-expanded={menuOpen} aria-controls="main-navigation-drawer" aria-label={menuOpen ? "Close menu" : "Open menu"}>
               <span>Menu</span>{menuOpen ? <X size={17} /> : <Menu size={17} />}
             </button>
@@ -288,6 +294,14 @@ function HeroSection() {
               </div>
               <p className="mb-3 mt-8 px-2 text-[12px] font-bold uppercase tracking-[0.16em] text-[#7185a0]">Explore Jenovate</p>
               <nav className="grid gap-2" aria-label="Main navigation">
+                <Link onClick={() => setMenuOpen(false)} to="/lms/login" className="group flex min-h-16 items-center gap-3.5 rounded-2xl border border-[#dce6f4] bg-[#edf4ff]/60 px-3.5 transition hover:border-[#086bd8] hover:bg-[#edf4ff] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#086bd8]">
+                  <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-[#086bd8] text-white"><GraduationCap size={20} /></span>
+                  <span className="min-w-0 flex-1">
+                    <span className="block text-[15.5px] font-bold text-[#10254a]">LMS Portal Login</span>
+                    <span className="mt-0.5 block text-[13px] text-[#596d86]">Student, Mentor &amp; Admin Portal</span>
+                  </span>
+                  <ChevronRight size={18} className="text-[#086bd8] transition group-hover:translate-x-0.5" />
+                </Link>
                 <Link onClick={() => setMenuOpen(false)} to="/" className="group flex min-h-16 items-center gap-3.5 rounded-2xl border border-transparent px-3.5 transition hover:border-[#e1e6ee] hover:bg-[#f0f3f8] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#086bd8]">
                   <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-[#ebf3fd] text-[#086bd8]"><Home size={20} /></span>
                   <span className="min-w-0 flex-1">

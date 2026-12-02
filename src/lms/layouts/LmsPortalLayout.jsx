@@ -1,0 +1,296 @@
+import React, { useEffect, useRef, useState } from "react";
+import {
+  Bell,
+  ChevronDown,
+  Coins,
+  Flame,
+  LogOut,
+  Menu,
+  PanelLeftClose,
+  PanelLeftOpen,
+  RefreshCw,
+  Search,
+  Settings,
+  X,
+} from "lucide-react";
+import { Link, useNavigate } from "react-router-dom";
+import JenovateLogo from "../../components/JenovateLogo.jsx";
+import { useLmsAuth } from "../context/LmsAuthContext.jsx";
+import { initialsFor } from "../services/portalUtils.js";
+
+export default function LmsPortalLayout({
+  portalLabel,
+  navItems,
+  activeView,
+  onSelectView,
+  pageTitle,
+  onRefresh,
+  refreshing = false,
+  searchQuery,
+  onSearchChange,
+  searchPlaceholder = "Quick search...",
+  notifications = [],
+  headerActions,
+  children,
+}) {
+  const { user, signOut } = useLmsAuth();
+  const navigate = useNavigate();
+  const [sidebarOpen, setSidebarOpen] = useState(false);
+  const [collapsed, setCollapsed] = useState(false);
+  const [profileOpen, setProfileOpen] = useState(false);
+  const [notifOpen, setNotifOpen] = useState(false);
+  const dropdownRef = useRef(null);
+
+  useEffect(() => {
+    function handleOutside(e) {
+      if (dropdownRef.current && !dropdownRef.current.contains(e.target)) {
+        setProfileOpen(false);
+        setNotifOpen(false);
+      }
+    }
+    document.addEventListener("mousedown", handleOutside);
+    return () => document.removeEventListener("mousedown", handleOutside);
+  }, []);
+
+  async function handleLogout() {
+    await signOut();
+    navigate("/lms/login", { replace: true });
+  }
+
+  function handleNavClick(id) {
+    onSelectView(id);
+    setSidebarOpen(false);
+  }
+
+  return (
+    <div className={`lms-shell ${collapsed ? "is-collapsed" : ""}`}>
+      {sidebarOpen && (
+        <button
+          type="button"
+          className="lms-sidebar-backdrop"
+          onClick={() => setSidebarOpen(false)}
+          aria-label="Close sidebar"
+        />
+      )}
+
+      <aside className={`lms-sidebar ${sidebarOpen ? "is-open" : ""}`} aria-label={`${portalLabel} navigation`}>
+        <div className="lms-sidebar-brand">
+          <Link to="/" className="lms-brand-link" aria-label="Jenovate public site">
+            <JenovateLogo style={{ height: collapsed ? "26px" : "32px" }} />
+          </Link>
+          <span className={`lms-role-pill role-${portalLabel.toLowerCase()}`}>{portalLabel}</span>
+          <button
+            type="button"
+            className="lms-collapse-btn"
+            onClick={() => setCollapsed((c) => !c)}
+            aria-label={collapsed ? "Expand sidebar" : "Collapse sidebar"}
+            title={collapsed ? "Expand sidebar" : "Collapse sidebar"}
+          >
+            {collapsed ? <PanelLeftOpen size={15} /> : <PanelLeftClose size={15} />}
+          </button>
+          <button
+            type="button"
+            className="lms-sidebar-close"
+            onClick={() => setSidebarOpen(false)}
+            aria-label="Close navigation"
+          >
+            <X size={18} />
+          </button>
+        </div>
+
+        <div className="lms-sidebar-section-label">Menu</div>
+        <nav className="lms-sidebar-nav">
+          {navItems.map((item) => {
+            const Icon = item.icon;
+            const active = activeView === item.id;
+            return (
+              <button
+                key={item.id}
+                type="button"
+                className={`lms-nav-item ${active ? "is-active" : ""}`}
+                onClick={() => handleNavClick(item.id)}
+                title={collapsed ? item.label : undefined}
+              >
+                {Icon && (
+                  <span className="lms-nav-icon">
+                    <Icon size={17} />
+                  </span>
+                )}
+                <span className="lms-nav-label">{item.label}</span>
+                {item.badge ? <em className="lms-nav-badge">{item.badge}</em> : null}
+              </button>
+            );
+          })}
+        </nav>
+
+        <div className="lms-sidebar-footer">
+          <div className="lms-user-mini">
+            <span className="lms-avatar">{initialsFor(user?.name || user?.email)}</span>
+            <div className="lms-user-mini-copy">
+              <strong>{user?.name || "Jenovate User"}</strong>
+              <small>{user?.email}</small>
+            </div>
+          </div>
+          <button type="button" className="lms-logout-btn" onClick={handleLogout} title="Sign out">
+            <LogOut size={15} />
+            <span className="lms-logout-label">Sign out</span>
+          </button>
+        </div>
+      </aside>
+
+      <div className="lms-main">
+        <header className="lms-topbar">
+          <div className="lms-topbar-left">
+            <button
+              type="button"
+              className="lms-mobile-menu-btn"
+              onClick={() => setSidebarOpen(true)}
+              aria-label="Open navigation menu"
+            >
+              <Menu size={19} />
+            </button>
+            <div>
+              <div className="lms-breadcrumb">
+                <span>Jenovate</span>
+                <span>/</span>
+                <span>{portalLabel}</span>
+                <span>/</span>
+                <span>{pageTitle}</span>
+              </div>
+              <h1>{pageTitle}</h1>
+            </div>
+          </div>
+
+          <div className="lms-topbar-right" ref={dropdownRef}>
+            {onSearchChange && (
+              <div className="lms-topbar-search">
+                <Search size={15} />
+                <input
+                  type="search"
+                  value={searchQuery || ""}
+                  onChange={(e) => onSearchChange(e.target.value)}
+                  placeholder={searchPlaceholder}
+                />
+              </div>
+            )}
+
+            {user?.role === "student" && (
+              <div className="lms-student-pills">
+                <span className="lms-metric-pill coins" title="Jenovate Coins">
+                  <Coins size={15} />
+                  <strong>{Number(user.coins || 0).toLocaleString("en-IN")}</strong>
+                </span>
+                <span className="lms-metric-pill streak" title="Daily Streak">
+                  <Flame size={15} />
+                  <strong>{Number(user.streak_count || 0)}d</strong>
+                </span>
+              </div>
+            )}
+
+            {headerActions}
+
+            <div className="lms-dropdown-wrap">
+              <button
+                type="button"
+                className="lms-icon-btn"
+                onClick={() => {
+                  setNotifOpen((v) => !v);
+                  setProfileOpen(false);
+                }}
+                aria-label="Notifications"
+                title="Notifications"
+              >
+                <Bell size={16} />
+                {notifications.length > 0 && <span className="lms-notif-dot" />}
+              </button>
+
+              {notifOpen && (
+                <div className="lms-dropdown-menu" role="menu">
+                  <div style={{ padding: "6px 10px", fontSize: 11.5, fontWeight: 800, color: "#8992A5" }}>
+                    RECENT UPDATES
+                  </div>
+                  {notifications.length ? (
+                    notifications.slice(0, 4).map((n, idx) => (
+                      <button
+                        key={n.id || idx}
+                        type="button"
+                        className="lms-dropdown-item"
+                        onClick={() => {
+                          setNotifOpen(false);
+                          if (n.view) onSelectView(n.view);
+                        }}
+                      >
+                        <div style={{ minWidth: 0 }}>
+                          <div style={{ fontSize: 12.5, fontWeight: 700, overflow: "hidden", textOverflow: "ellipsis" }}>
+                            {n.title}
+                          </div>
+                          <div style={{ fontSize: 11, color: "#8992A5" }}>{n.subtitle}</div>
+                        </div>
+                      </button>
+                    ))
+                  ) : (
+                    <div style={{ padding: "12px 10px", fontSize: 12.5, color: "#8992A5" }}>No new notifications</div>
+                  )}
+                </div>
+              )}
+            </div>
+
+            {onRefresh && (
+              <button
+                type="button"
+                className="lms-icon-btn"
+                onClick={onRefresh}
+                disabled={refreshing}
+                aria-label="Refresh portal data"
+                title="Refresh"
+              >
+                <RefreshCw size={15} className={refreshing ? "lms-spin" : ""} />
+              </button>
+            )}
+
+            <div className="lms-dropdown-wrap">
+              <button
+                type="button"
+                className="lms-profile-trigger"
+                onClick={() => {
+                  setProfileOpen((v) => !v);
+                  setNotifOpen(false);
+                }}
+                aria-expanded={profileOpen}
+              >
+                <span className="lms-avatar" style={{ width: 28, height: 28, fontSize: 11 }}>
+                  {initialsFor(user?.name || user?.email)}
+                </span>
+                <ChevronDown size={14} />
+              </button>
+
+              {profileOpen && (
+                <div className="lms-dropdown-menu" role="menu">
+                  <div style={{ padding: "8px 10px", borderBottom: "1px solid #E9ECF3", marginBottom: 4 }}>
+                    <div style={{ fontSize: 13, fontWeight: 700 }}>{user?.name || "User"}</div>
+                    <div style={{ fontSize: 11, color: "#8992A5", wordBreak: "break-all" }}>{user?.email}</div>
+                  </div>
+                  <button
+                    type="button"
+                    className="lms-dropdown-item"
+                    onClick={() => {
+                      setProfileOpen(false);
+                      onSelectView("profile");
+                    }}
+                  >
+                    <Settings size={14} /> Profile &amp; Settings
+                  </button>
+                  <button type="button" className="lms-dropdown-item danger" onClick={handleLogout}>
+                    <LogOut size={14} /> Sign out
+                  </button>
+                </div>
+              )}
+            </div>
+          </div>
+        </header>
+
+        <main className="lms-content">{children}</main>
+      </div>
+    </div>
+  );
+}

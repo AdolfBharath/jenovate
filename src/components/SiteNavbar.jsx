@@ -78,6 +78,9 @@ function SiteNavbar() {
         </nav>
 
         <div className="site-navbar-actions">
+          <Link to="/lms/login" className="site-navbar-link" style={{ marginRight: "4px" }}>
+            LMS Login
+          </Link>
           <Link to="/launchpad" className="site-navbar-cta-pill">
             <span>Join Launchpad</span>
             <ArrowRight size={14} />

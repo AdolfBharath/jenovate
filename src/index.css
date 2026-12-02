@@ -1,5 +1,6 @@
 @import "tailwindcss";
 @import "./design-system.css";
+@import "./lms/styles/lms-portal.css";
 
 :root {
   font-family: "DM Sans", sans-serif;

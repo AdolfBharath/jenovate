@@ -101,6 +101,8 @@ function SiteFooter() {
           {/* Section 4: Resources */}
           <nav className="jv-footer-col" aria-label="Learner Resources">
             <h3>Resources</h3>
+            <Link to="/lms/login">LMS Portal Login</Link>
+            <Link to="/lms/register">Student Registration</Link>
             <Link to="/resume-builder">Resume Builder</Link>
             <Link to="/make-your-own-pack">Build Custom Pack</Link>
             <Link to="/faq">FAQs</Link>

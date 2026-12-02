@@ -23,6 +23,7 @@ import {
 import { Link, Navigate, useParams } from "react-router-dom";
 import SiteFooter from "../components/SiteFooter.jsx";
 import SiteNavbar from "../components/SiteNavbar.jsx";
+import CoursePurchaseModal from "../lms/components/CoursePurchaseModal.jsx";
 import { allCourses } from "../data/programs.js";
 import { programArtwork } from "../data/programArtwork.js";
 import heroAi from "../assets/Master New Skills · Track Your Progress.webp";
@@ -229,6 +230,7 @@ function ProgramPage() {
   const course = allCourses.find((item) => item.id === programId);
   const [selectedPlan, setSelectedPlan] = useState("");
   const [applicationSubmitted, setApplicationSubmitted] = useState(false);
+  const [purchaseOpen, setPurchaseOpen] = useState(false);
 
   useEffect(() => {
     if (!course) return undefined;
@@ -291,8 +293,15 @@ function ProgramPage() {
               <h1 className="max-w-[720px] font-display text-4xl font-bold leading-[1.05] text-[#10254a] sm:text-5xl lg:text-[58px]">{course.title}</h1>
               <p className="mt-5 max-w-[620px] text-base leading-7 text-[#566882]">{content.description}</p>
               <div className="mt-7 flex flex-wrap gap-3">
-                <a href="#pricing" data-lead-intent={`Pricing: ${course.title}`} className="group inline-flex min-h-12 items-center justify-center gap-3 rounded-full bg-[#086bd8] px-6 text-sm font-semibold text-white shadow-[0_4px_0_#1b2129] transition hover:translate-y-0.5 hover:bg-[#0557b5] hover:shadow-[0_2px_0_#1b2129]">
-                  {content.applyCta} <ArrowRight size={17} className="transition-transform group-hover:translate-x-1" />
+                <button
+                  type="button"
+                  onClick={() => setPurchaseOpen(true)}
+                  className="group inline-flex min-h-12 items-center justify-center gap-3 rounded-full bg-[#086bd8] px-6 text-sm font-semibold text-white shadow-[0_4px_0_#1b2129] transition hover:translate-y-0.5 hover:bg-[#0557b5] hover:shadow-[0_2px_0_#1b2129]"
+                >
+                  Buy Now <ArrowRight size={17} className="transition-transform group-hover:translate-x-1" />
+                </button>
+                <a href="#pricing" data-lead-intent={`Pricing: ${course.title}`} className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full border border-[#ced5df] bg-white px-5 text-sm font-semibold text-[#272f3b] transition hover:border-[#086bd8] hover:text-[#086bd8]">
+                  {content.applyCta}
                 </a>
                 <button type="button" onClick={() => downloadBrochure(course, content)} className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full border border-[#ced5df] bg-white px-5 text-sm font-semibold text-[#272f3b] transition hover:border-[#086bd8] hover:text-[#086bd8]">
                   <Download size={16} /> {content.brochureCta}
@@ -525,6 +534,21 @@ function ProgramPage() {
         </div>
       </main>
       <SiteFooter />
+      <CoursePurchaseModal
+        isOpen={purchaseOpen}
+        courseSlugOrId={course.id}
+        initialCourseSnapshot={{
+          id: course.id,
+          slug: course.id,
+          title: course.title,
+          category: course.category,
+          level: course.level,
+          amount: 5999,
+          final_amount: 5999,
+          thumbnail_url: artwork,
+        }}
+        onClose={() => setPurchaseOpen(false)}
+      />
     </>
   );
 }

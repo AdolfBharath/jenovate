@@ -1,0 +1,35 @@
+/* Student and mentor workspaces share the admin design language. */
+:is(.lms-shell-student, .lms-shell-mentor) { --lms-bg: #f8f8fa; --lms-surface: #fff; --lms-border: #e9ebf0; --lms-text: #202733; --lms-text-muted: #8995a5; --lms-accent: #355ce9; --lms-accent-2: #35b5e8; --lms-accent-soft: #eef3ff; grid-template-columns: 224px minmax(0,1fr); background: var(--lms-bg); }
+:is(.lms-shell-student, .lms-shell-mentor).is-collapsed { grid-template-columns: 78px minmax(0,1fr); }
+:is(.lms-shell-student, .lms-shell-mentor) .lms-sidebar { background: #fff; border-color: #edf0f3; }
+:is(.lms-shell-student, .lms-shell-mentor) .lms-sidebar-brand { min-height: 64px; padding: 13px 16px; }
+:is(.lms-shell-student, .lms-shell-mentor) .lms-role-pill { display: none; }
+:is(.lms-shell-student, .lms-shell-mentor) .lms-sidebar-section-label { color: #a0a8b3; font-size: 10px; letter-spacing: .04em; }
+:is(.lms-shell-student, .lms-shell-mentor) .lms-sidebar-nav { gap: 2px; padding: 4px 10px 14px; }
+:is(.lms-shell-student, .lms-shell-mentor) .lms-nav-item { min-height: 36px; padding: 7px 9px; border-radius: 7px; color: #737982; font-size: 12px; font-weight: 500; }
+:is(.lms-shell-student, .lms-shell-mentor) .lms-nav-icon svg { width: 15px; height: 15px; }
+:is(.lms-shell-student, .lms-shell-mentor) .lms-nav-item.is-active { color: #222831; background: #eff0f2; font-weight: 700; }
+:is(.lms-shell-student, .lms-shell-mentor) .lms-nav-item.is-active .lms-nav-icon { color: #222831; }
+:is(.lms-shell-student, .lms-shell-mentor) .lms-avatar { border-radius: 50%; background: #e9edf3; color: #38475a; }
+:is(.lms-shell-student, .lms-shell-mentor) .lms-logout-btn { border: 0; background: #f7f7f8; color: #757e89; font-size: 11px; }
+:is(.lms-shell-student, .lms-shell-mentor) .lms-topbar { min-height: 58px; padding: 10px 30px; background: rgba(255,255,255,.96); border-color: #edf0f3; }
+:is(.lms-shell-student, .lms-shell-mentor) .lms-topbar-left h1 { font-size: 14px; font-weight: 700; }
+:is(.lms-shell-student, .lms-shell-mentor) .lms-breadcrumb { font-size: 11px; font-weight: 500; }
+:is(.lms-shell-student, .lms-shell-mentor) .lms-content { max-width: 1600px; gap: 20px; padding: 28px 32px 48px; align-content: start; }
+.role-dashboard-welcome h2 { margin: 0 0 5px; font-size: 24px; letter-spacing: -.03em; color: #202733; }
+.role-dashboard-welcome p { margin: 0; color: #8995a5; font-size: 12px; }
+:is(.lms-shell-student, .lms-shell-mentor) .lms-card { border: 0; border-radius: 12px; box-shadow: 0 8px 24px #26344c0a; }
+:is(.lms-shell-student, .lms-shell-mentor) .lms-card-header { padding: 20px 20px 12px; border-bottom: 0; }
+:is(.lms-shell-student, .lms-shell-mentor) .lms-card-header h3 { font-size: 14px; font-weight: 700; }
+:is(.lms-shell-student, .lms-shell-mentor) .lms-card-body { padding: 8px 20px 20px; }
+:is(.lms-shell-student, .lms-shell-mentor) .lms-stat-card { border: 0; border-radius: 12px; padding: 20px; box-shadow: 0 8px 24px #26344c0a; }
+:is(.lms-shell-student, .lms-shell-mentor).lms-view-dashboard .lms-stat-card:first-child { background: #355ce9; box-shadow: 0 10px 22px #355ce94a; }
+:is(.lms-shell-student, .lms-shell-mentor).lms-view-dashboard .lms-stat-card:first-child :is(.lms-stat-value,.lms-stat-label,.lms-stat-hint) { color: #fff; }
+:is(.lms-shell-student, .lms-shell-mentor) .lms-stat-icon { width: 44px; height: 44px; background: #f2f5ff !important; color: #355ce9 !important; }
+:is(.lms-shell-student, .lms-shell-mentor) .lms-stat-value { font-size: 22px; }
+:is(.lms-shell-student, .lms-shell-mentor) .lms-btn-primary { background: #355ce9; border-color: #355ce9; border-radius: 7px; box-shadow: none; }
+:is(.lms-shell-student, .lms-shell-mentor) .lms-table th { background: #f5f6f8; color: #8a94a1; font-size: 11px; text-transform: none; letter-spacing: 0; }
+:is(.lms-shell-student, .lms-shell-mentor) .lms-table td { font-size: 12px; border-color: #f0f2f5; }
+@media (min-width: 1025px) { :is(.lms-shell-student, .lms-shell-mentor).is-collapsed .lms-sidebar-brand { justify-content: center; padding-inline: 0; } :is(.lms-shell-student, .lms-shell-mentor).is-collapsed .lms-brand-link { display: none; } :is(.lms-shell-student, .lms-shell-mentor).is-collapsed .lms-nav-item { justify-content: center; padding: 8px; } :is(.lms-shell-student, .lms-shell-mentor).is-collapsed .lms-user-mini { justify-content: center; } }
+@media (max-width: 1024px) { :is(.lms-shell-student, .lms-shell-mentor), :is(.lms-shell-student, .lms-shell-mentor).is-collapsed { grid-template-columns: minmax(0,1fr); } }
+@media (max-width: 640px) { :is(.lms-shell-student, .lms-shell-mentor) .lms-content { padding: 20px 16px 36px; } :is(.lms-shell-student, .lms-shell-mentor) .lms-topbar { padding: 10px 16px; } }

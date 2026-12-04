@@ -517,6 +517,7 @@ export default function MentorPortal() {
         <>
           {activeView === "dashboard" && (
             <>
+              <div className="role-dashboard-welcome"><h2>Your teaching, at a glance.</h2><p>Keep up with your courses, learners and reviews.</p></div>
               <div className="lms-stats-grid">
                 <LmsStatCard icon={BookOpen} label="Assigned Courses" value={assignedCourses.length} tone="purple" />
                 <LmsStatCard icon={Users} label="Assigned Batches" value={assignedBatches.length} tone="navy" />

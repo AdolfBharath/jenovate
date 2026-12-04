@@ -738,6 +738,7 @@ export default function StudentPortal() {
         <>
           {activeView === "dashboard" && (
             <>
+              <div className="role-dashboard-welcome"><h2>Your learning, at a glance.</h2><p>Track your progress and pick up where you left off.</p></div>
               <div className="lms-stats-grid">
                 <LmsStatCard icon={BookOpen} label="Enrolled Courses" value={myCourses.length} hint="Active programs" tone="purple" />
                 <LmsStatCard

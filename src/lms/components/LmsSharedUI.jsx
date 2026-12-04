@@ -207,6 +207,7 @@ export function LmsDataTable({
   emptyTitle = "No records found",
   emptyDetail = "",
   extraFilters = null,
+  compactPagination = false,
 }) {
   const [query, setQuery] = useState("");
   const [sortKey, setSortKey] = useState("");
@@ -298,28 +299,31 @@ export function LmsDataTable({
             </table>
           </div>
 
-          {totalPages > 1 && (
+          {(compactPagination || totalPages > 1) && (
             <div className="lms-pagination">
               <span>
                 Showing {(safePage - 1) * pageSize + 1}–{Math.min(safePage * pageSize, filtered.length)} of{" "}
-                {filtered.length}
+                {filtered.length}{compactPagination ? " users" : ""}
               </span>
               <div style={{ display: "flex", gap: 6 }}>
                 <button
                   type="button"
                   className="lms-btn-secondary"
                   disabled={safePage <= 1}
-                  onClick={() => setPage((p) => Math.max(1, p - 1))}
+                  onClick={() => setPage(Math.max(1, safePage - 1))}
+                  aria-label="Previous page"
                 >
-                  <ChevronLeft size={14} /> Prev
+                  <ChevronLeft size={14} />{!compactPagination && " Prev"}
                 </button>
+                {compactPagination && <span className="lms-current-page" aria-label={`Page ${safePage} of ${totalPages}`} aria-current="page">{safePage}</span>}
                 <button
                   type="button"
                   className="lms-btn-secondary"
                   disabled={safePage >= totalPages}
-                  onClick={() => setPage((p) => Math.min(totalPages, p + 1))}
+                  onClick={() => setPage(Math.min(totalPages, safePage + 1))}
+                  aria-label="Next page"
                 >
-                  Next <ChevronRight size={14} />
+                  {!compactPagination && "Next "}<ChevronRight size={14} />
                 </button>
               </div>
             </div>

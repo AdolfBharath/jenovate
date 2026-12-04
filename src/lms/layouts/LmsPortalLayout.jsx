@@ -15,6 +15,7 @@ import {
 } from "lucide-react";
 import { Link, useNavigate } from "react-router-dom";
 import JenovateLogo from "../../components/JenovateLogo.jsx";
+import "../styles/role-portal.css";
 import { useLmsAuth } from "../context/LmsAuthContext.jsx";
 import { initialsFor } from "../services/portalUtils.js";
 
@@ -42,6 +43,16 @@ export default function LmsPortalLayout({
   const dropdownRef = useRef(null);
 
   useEffect(() => {
+    const mobile = window.matchMedia("(max-width: 1024px)");
+    function resetCollapsed(event) {
+      if (event.matches) setCollapsed(false);
+    }
+    resetCollapsed(mobile);
+    mobile.addEventListener("change", resetCollapsed);
+    return () => mobile.removeEventListener("change", resetCollapsed);
+  }, []);
+
+  useEffect(() => {
     function handleOutside(e) {
       if (dropdownRef.current && !dropdownRef.current.contains(e.target)) {
         setProfileOpen(false);
@@ -63,7 +74,7 @@ export default function LmsPortalLayout({
   }
 
   return (
-    <div className={`lms-shell ${collapsed ? "is-collapsed" : ""}`}>
+    <div className={`lms-shell lms-shell-${portalLabel.toLowerCase()} lms-view-${activeView} ${collapsed ? "is-collapsed" : ""}`}>
       {sidebarOpen && (
         <button
           type="button"
@@ -84,6 +95,7 @@ export default function LmsPortalLayout({
             className="lms-collapse-btn"
             onClick={() => setCollapsed((c) => !c)}
             aria-label={collapsed ? "Expand sidebar" : "Collapse sidebar"}
+            aria-expanded={!collapsed}
             title={collapsed ? "Expand sidebar" : "Collapse sidebar"}
           >
             {collapsed ? <PanelLeftOpen size={15} /> : <PanelLeftClose size={15} />}
@@ -98,16 +110,18 @@ export default function LmsPortalLayout({
           </button>
         </div>
 
-        <div className="lms-sidebar-section-label">Menu</div>
+        {portalLabel !== "Admin" && <div className="lms-sidebar-section-label">Menu</div>}
         <nav className="lms-sidebar-nav">
           {navItems.map((item) => {
             const Icon = item.icon;
             const active = activeView === item.id;
             return (
+              <React.Fragment key={item.id}>
+              {item.section && <div className="lms-sidebar-section-label">{item.section}</div>}
               <button
-                key={item.id}
                 type="button"
                 className={`lms-nav-item ${active ? "is-active" : ""}`}
+                aria-current={active ? "page" : undefined}
                 onClick={() => handleNavClick(item.id)}
                 title={collapsed ? item.label : undefined}
               >
@@ -119,6 +133,7 @@ export default function LmsPortalLayout({
                 <span className="lms-nav-label">{item.label}</span>
                 {item.badge ? <em className="lms-nav-badge">{item.badge}</em> : null}
               </button>
+              </React.Fragment>
             );
           })}
         </nav>

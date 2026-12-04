@@ -42,17 +42,18 @@ import {
   userFriendlyError,
 } from "../../services/portalUtils.js";
 import { getLmsPlatformClient } from "../../services/supabaseClient.js";
+import "./AdminPortal.css";
 
 const NAV_ITEMS = [
-  { id: "dashboard", label: "Dashboard & Payments", icon: LayoutDashboard },
+  { id: "dashboard", label: "Dashboard", icon: LayoutDashboard, section: "Workspace" },
   { id: "users", label: "Users & Mentors", icon: Users },
   { id: "enrollments", label: "Enrollments", icon: GraduationCap },
   { id: "courses", label: "Courses", icon: BookOpen },
   { id: "batches", label: "Batches", icon: Users },
-  { id: "tasks", label: "Tasks", icon: ClipboardList },
+  { id: "tasks", label: "Tasks", icon: ClipboardList, section: "Learning" },
   { id: "chat", label: "Batch Chat", icon: MessageSquare },
   { id: "announcements", label: "Announcements", icon: Megaphone },
-  { id: "support", label: "Support Tickets", icon: LifeBuoy },
+  { id: "support", label: "Support Tickets", icon: LifeBuoy, section: "Platform" },
   { id: "reviews", label: "Reviews & Q&A", icon: Star },
   { id: "shop", label: "Shop & Rewards", icon: ShoppingBag },
   { id: "profile", label: "Admin Settings", icon: Settings },
@@ -492,7 +493,12 @@ export default function AdminPortal() {
         <>
           {activeView === "dashboard" && (
             <>
-              <div className="lms-stats-grid">
+              <div className="admin-welcome">
+                <div><span className="admin-eyebrow">PLATFORM OVERVIEW</span><h2>Welcome back{user?.name ? `, ${user.name.split(" ")[0]}` : ""}.</h2><p>Here’s what’s happening across your learning platform.</p></div>
+                <button type="button" className="lms-btn-primary" onClick={() => selectView("users")}><Users size={15} /> Manage users</button>
+              </div>
+              <div className="admin-dashboard-overview">
+                <div className="admin-overview-stats"><div className="lms-stats-grid">
                 <LmsStatCard
                   icon={Users}
                   label="Total Users"
@@ -521,10 +527,20 @@ export default function AdminPortal() {
                   hint={`${paidOrders.length} paid of ${orders.length} orders`}
                   tone="gold"
                 />
+              </div></div>
+                <div className="admin-overview-roles"><LmsCard title="Platform Role Breakdown" subtitle="Active accounts by role">
+                  <LmsDonutChart
+                    centerLabel="Users"
+                    centerValue={String(users.length)}
+                    segments={[
+                      { label: "Students", value: students.length, color: "#355dec" },
+                      { label: "Mentors", value: mentors.length, color: "#36b8ec" },
+                      { label: "Admins", value: admins.length, color: "#a6c5ff" },
+                    ]}
+                  />
+                </LmsCard></div>
               </div>
-
-              <div className="lms-analytics-grid">
-                <LmsCard title="Course Enrollment Distribution" subtitle="Enrollments per course">
+              <div className="admin-dashboard-insights"><div><LmsCard title="Course Enrollment Distribution" subtitle="Enrollments per course">
                   <LmsBarChart
                     items={courses.slice(0, 6).map((c) => {
                       const count = enrollments.filter((e) => sameId(e.course_id, c.id)).length;
@@ -538,51 +554,29 @@ export default function AdminPortal() {
                     })}
                     emptyLabel="No course enrollments yet."
                   />
-                </LmsCard>
-
-                <LmsCard title="Platform Role Breakdown" subtitle="Active accounts by role">
-                  <LmsDonutChart
-                    centerLabel="Users"
-                    centerValue={String(users.length)}
-                    segments={[
-                      { label: "Students", value: students.length, color: "#6D4AFF" },
-                      { label: "Mentors", value: mentors.length, color: "#172554" },
-                      { label: "Admins", value: admins.length, color: "#F0A43A" },
-                    ]}
-                  />
-                </LmsCard>
-              </div>
-
-              <LmsCard title="Recent Cashfree Course Orders & Payments" subtitle="Verified server-side order records">
+                </LmsCard></div><div><LmsCard title="Courses" subtitle="Your learning catalog at a glance" actions={<button type="button" className="lms-btn-link" onClick={() => selectView("courses")}>View all →</button>}>
+                {courses.length ? <div className="admin-course-grid">{courses.slice(0, 4).map((course) => (
+                  <button className="admin-course-card" type="button" key={course.id} onClick={() => selectView("courses")}>
+                    <span className="admin-course-art">{course.thumbnail_url ? <img src={course.thumbnail_url} alt="" /> : <BookOpen size={28} strokeWidth={1.4} />}</span>
+                    <strong>{course.title || "Untitled course"}</strong>
+                    <small>{enrollments.filter((entry) => sameId(entry.course_id, course.id)).length} enrolled</small>
+                  </button>
+                ))}</div> : <LmsEmptyState icon={BookOpen} title="No courses yet" detail="Courses will appear here when they are added." action={<button type="button" className="lms-btn-secondary" onClick={() => selectView("courses")}>Manage courses</button>} />}
+              </LmsCard></div></div>
+              <div className="admin-dashboard-payments"><LmsCard title="Recent payments" subtitle="Latest course orders and payment activity" >
                 {orders.length ? (
-                  <div className="lms-list">
-                    {orders.slice(0, 15).map((order) => {
+                  <div className="lms-table-wrap"><table className="lms-table admin-orders-table"><thead><tr><th>Student</th><th>Course</th><th>Date</th><th>Status</th><th>Amount</th></tr></thead><tbody>
+                    {orders.slice(0, 6).map((order) => {
                       const stu = users.find((u) => sameId(u.id, order.user_id));
                       const course = courses.find((c) => sameId(c.id, order.course_id));
                       const payment = paymentByOrder.get(String(order.id));
                       const status = payment?.status || order.status || "pending";
-                      return (
-                        <div key={order.id} className="lms-list-row">
-                          <div>
-                            <strong>
-                              {stu?.name || stu?.email || "Student"} — {course?.title || "Course"}
-                            </strong>
-                            <small>
-                              {order.provider || "cashfree"} · {payment?.provider_payment_id || order.provider_order_id || order.id} ·{" "}
-                              {formatDateTime(payment?.verified_at || order.updated_at || order.created_at)}
-                            </small>
-                          </div>
-                          <LmsBadge tone={status === "success" ? "success" : status === "failed" ? "danger" : "warning"}>
-                            {status} · {formatMoney(order.amount, order.currency)}
-                          </LmsBadge>
-                        </div>
-                      );
+                      return <tr key={order.id}><td><strong>{stu?.name || stu?.email || "Student"}</strong></td><td>{course?.title || "Course"}</td><td>{formatDateTime(payment?.verified_at || order.updated_at || order.created_at)}</td><td><LmsBadge tone={status === "success" ? "success" : status === "failed" ? "danger" : "warning"}>{status}</LmsBadge></td><td>{formatMoney(order.amount, order.currency)}</td></tr>;
                     })}
-                  </div>
-                ) : (
-                  <LmsEmptyState icon={CreditCard} title="No payment orders yet" />
-                )}
-              </LmsCard>
+                  </tbody></table></div>
+                ) : <LmsEmptyState icon={CreditCard} title="No payment orders yet" detail="Course payments will appear here as they come in." />}
+              </LmsCard></div>
+
             </>
           )}
 
@@ -609,6 +603,7 @@ export default function AdminPortal() {
                 rows={users}
                 searchPlaceholder="Search by name, email, or role..."
                 pageSize={10}
+                compactPagination
                 columns={[
                   {
                     key: "name",

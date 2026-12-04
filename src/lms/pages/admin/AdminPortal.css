@@ -1,0 +1,119 @@
+/* Admin workspace: compact, neutral surfaces and clear hierarchy. */
+.lms-shell-admin { --lms-bg: #f5f6f8; --lms-surface: #fff; --lms-border: #e8eaf0; --lms-text: #202733; --lms-text-muted: #89919d; --lms-accent: #176ee8; --lms-accent-soft: #ecf4ff; grid-template-columns: 224px minmax(0, 1fr); background: #f5f6f8; }
+.lms-shell-admin.is-collapsed { grid-template-columns: 78px minmax(0,1fr); }
+.lms-shell-admin .lms-sidebar { background: #fff; border-color: #edf0f3; }
+.lms-shell-admin .lms-sidebar-brand { min-height: 64px; padding: 13px 16px; }
+.lms-shell-admin .lms-role-pill { display: none; }
+.lms-shell-admin .lms-sidebar-section-label { color: #a0a8b3; font-size: 10px; letter-spacing: .09em; text-transform: uppercase; }
+.lms-shell-admin .lms-sidebar-nav { gap: 3px; padding: 4px 10px; }
+.lms-shell-admin .lms-nav-item { min-height: 36px; border-radius: 7px; color: #697382; font-size: 12px; font-weight: 600; }
+.lms-shell-admin .lms-nav-item.is-active { color: #176ee8; background: #edf5ff; box-shadow: none; }
+.lms-shell-admin .lms-nav-item:hover { background: #f4f6f9; }
+.lms-shell-admin .lms-sidebar-footer { border-color: #edf0f3; }
+.lms-shell-admin .lms-topbar { min-height: 64px; padding: 10px 30px; background: rgba(255,255,255,.96); border-color: #edf0f3; }
+.lms-shell-admin .lms-breadcrumb { font-size: 11px; font-weight: 500; }
+.lms-shell-admin .lms-topbar-left h1 { font-size: 14px; font-weight: 700; }
+.lms-shell-admin .lms-topbar-search input { border-radius: 7px; background: #fafbfc; border-color: #e9ecf1; }
+.lms-shell-admin .lms-content { max-width: 1600px; padding: 28px 32px 48px; gap: 18px; align-content: start; }
+.admin-welcome { display: flex; align-items: end; justify-content: space-between; gap: 20px; }
+.admin-eyebrow { color: #8996a6; font-size: 10px; font-weight: 800; letter-spacing: .12em; }
+.admin-welcome h2 { margin: 7px 0 5px; font-size: clamp(22px, 2vw, 28px); letter-spacing: -.035em; color: #202733; }
+.admin-welcome p { margin: 0; color: #84909f; font-size: 13px; }
+.lms-shell-admin .lms-btn-primary { background: #202b3b; border-color: #202b3b; border-radius: 7px; box-shadow: none; }
+.lms-shell-admin .lms-btn-primary:hover:not(:disabled) { background: #176ee8; }
+.lms-shell-admin .lms-stats-grid { grid-template-columns: repeat(4,minmax(0,1fr)); gap: 12px; }
+.lms-shell-admin .lms-stat-card { position: relative; min-width: 0; padding: 16px; border-radius: 9px; box-shadow: none; align-items: flex-start; gap: 11px; }
+.lms-shell-admin .lms-stat-icon { width: 32px; height: 32px; border-radius: 8px; background: #f2f5f9; color: #657285; }
+.lms-shell-admin .lms-stat-icon svg { width: 16px; height: 16px; }
+.lms-shell-admin .lms-stat-copy { gap: 5px; }
+.lms-shell-admin .lms-stat-value { font-size: 22px; color: #202733; }
+.lms-shell-admin .lms-stat-label, .lms-shell-admin .lms-stat-hint { font-size: 11px; }
+.lms-shell-admin .lms-card { border-radius: 10px; box-shadow: 0 2px 8px rgba(24,39,65,.025); }
+.lms-shell-admin .lms-card-header { padding: 16px 18px; border-color: #f0f2f5; }
+.lms-shell-admin .lms-card-header h3 { font-size: 14px; font-weight: 700; }
+.lms-shell-admin .lms-card-header p { font-size: 11px; }
+.lms-shell-admin .lms-card-body { padding: 16px 18px; }
+.lms-shell-admin .lms-table-wrap { border: 1px solid #eef0f3; border-radius: 7px; }
+.lms-shell-admin .lms-table th { background: #f7f8fa; color: #8a94a1; font-size: 11px; text-transform: none; letter-spacing: 0; }
+.lms-shell-admin .lms-table td { font-size: 12px; border-color: #f0f2f5; }
+.lms-shell-admin .lms-analytics-grid { gap: 14px; }
+.lms-shell-admin .lms-badge { border-radius: 5px; }
+@media (max-width: 1100px) { .lms-shell-admin .lms-stats-grid { grid-template-columns: repeat(2,minmax(0,1fr)); } }
+@media (max-width: 768px) { .lms-shell-admin, .lms-shell-admin.is-collapsed { grid-template-columns: minmax(0,1fr); } .lms-shell-admin .lms-content { padding: 20px 16px 36px; } .lms-shell-admin .lms-topbar { padding: 10px 16px; } .admin-welcome { align-items: flex-start; } .lms-shell-admin .lms-analytics-grid { grid-template-columns: 1fr; } }
+@media (max-width: 480px) { .lms-shell-admin .lms-stats-grid { gap: 8px; } .lms-shell-admin .lms-stat-card { padding: 12px; gap: 7px; } .lms-shell-admin .lms-stat-value { font-size: 18px; } .admin-welcome { flex-wrap: wrap; } }
+@media (max-width: 1024px) { .lms-shell-admin, .lms-shell-admin.is-collapsed { grid-template-columns: minmax(0,1fr); } }
+
+/* Reference-inspired admin navigation and dashboard density */
+.lms-shell-admin { --lms-text: #252a32; --lms-text-muted: #9299a3; --lms-border: #ededee; --lms-accent: #303844; --lms-accent-soft: #f0f1f3; background: #f4f4f5; }
+.lms-shell-admin .lms-sidebar-nav { padding: 4px 9px 14px; gap: 1px; }
+.lms-shell-admin .lms-sidebar-section-label { padding: 17px 10px 7px; font-size: 10px; font-weight: 600; letter-spacing: .02em; text-transform: none; }
+.lms-shell-admin .lms-nav-item { min-height: 33px; padding: 7px 9px; gap: 8px; font-weight: 500; color: #737982; }
+.lms-shell-admin .lms-nav-icon { width: 19px; height: 19px; }
+.lms-shell-admin .lms-nav-icon svg { width: 15px; height: 15px; }
+.lms-shell-admin .lms-nav-item.is-active { color: #222831; background: #eff0f2; font-weight: 700; }
+.lms-shell-admin .lms-nav-item.is-active .lms-nav-icon { color: #222831; }
+.lms-shell-admin .lms-sidebar-footer { position: relative; padding: 10px; }
+.lms-shell-admin .lms-avatar { border-radius: 50%; background: #e9edf3; color: #38475a; }
+.lms-shell-admin .lms-logout-btn { border: 0; background: #f7f7f8; color: #757e89; font-size: 11px; padding: 7px; }
+.lms-shell-admin .lms-topbar { min-height: 58px; }
+.lms-shell-admin .lms-content { gap: 14px; }
+.admin-welcome { padding: 3px 0 4px; }
+.admin-eyebrow { display: none; }
+.admin-welcome h2 { margin: 0 0 5px; font-size: 24px; }
+.lms-shell-admin .lms-stats-grid { gap: 10px; }
+.lms-shell-admin .lms-stat-card { background: white; border: 1px solid #ececee; padding: 13px; }
+.lms-shell-admin .lms-stat-card:hover { transform: none; box-shadow: none; }
+.lms-shell-admin .lms-stat-icon { background: #f4f4f5 !important; color: #555d68 !important; }
+.lms-shell-admin .lms-stat-value { font-size: 20px; font-weight: 700; }
+.lms-shell-admin .lms-card-header { padding: 14px 16px 11px; border-bottom: 0; }
+.lms-shell-admin .lms-card-body { padding: 4px 16px 16px; }
+.lms-shell-admin .lms-table-wrap { border: 0; }
+.lms-shell-admin .lms-table th { background: #f5f5f6; font-weight: 600; }
+.lms-shell-admin .lms-table td { padding: 11px 12px; }
+.admin-course-grid { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 10px; }
+.admin-course-card { min-width: 0; display: flex; flex-direction: column; gap: 5px; text-align: left; padding: 8px; background: #fff; border: 1px solid #eceef0; border-radius: 7px; color: #303740; font: inherit; cursor: pointer; }
+.admin-course-card:hover { border-color: #cbd7e8; background: #fafcff; }
+.admin-course-card:focus-visible { outline: 2px solid #176ee8; outline-offset: 2px; }
+.admin-course-art { height: 105px; width: 100%; display: grid; place-items: center; border-radius: 5px; background: #f5f6f8; color: #9fa8b5; overflow: hidden; }
+.admin-course-art img { width: 100%; height: 100%; object-fit: cover; }
+.admin-course-card strong { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 12px; }
+.admin-course-card small { color: #929aa5; font-size: 11px; }
+@media (max-width: 850px) { .admin-course-grid { grid-template-columns: repeat(2, minmax(0,1fr)); } }
+@media (max-width: 480px) { .admin-course-art { height: 80px; } }
+
+/* Keep the collapse control centered and unobstructed in the narrow rail. */
+@media (min-width: 1025px) {
+  .lms-shell-admin.is-collapsed .lms-sidebar-brand { justify-content: center; padding-inline: 0; }
+  .lms-shell-admin.is-collapsed .lms-brand-link { display: none; }
+  .lms-shell-admin.is-collapsed .lms-sidebar-nav { align-items: center; }
+  .lms-shell-admin.is-collapsed .lms-nav-item { justify-content: center; padding: 8px; width: 100%; }
+  .lms-shell-admin.is-collapsed .lms-user-mini { justify-content: center; }
+}
+
+/* Dashboard composition based on the selected analytics reference. */
+.lms-shell-admin .lms-main { background: #f8f8fa; }
+.lms-shell-admin .lms-content { gap: 20px; }
+.lms-shell-admin .admin-welcome { margin-bottom: 2px; }
+.lms-shell-admin .admin-welcome h2 { font-size: 24px; font-weight: 750; }
+.lms-shell-admin .admin-welcome p { font-size: 12px; }
+.lms-shell-admin .admin-welcome .lms-btn-primary { background: #355ce9; border-color: #355ce9; padding: 12px 18px; box-shadow: 0 8px 18px #355ce933; }
+.admin-dashboard-overview, .admin-dashboard-insights { display: grid; grid-template-columns: minmax(0, 2.15fr) minmax(250px, 1fr); gap: 20px; align-items: stretch; }
+.lms-shell-admin .admin-overview-stats .lms-stats-grid { grid-template-columns: repeat(2, minmax(0,1fr)); gap: 16px; height: 100%; }
+.lms-shell-admin .admin-overview-stats .lms-stat-card { align-items: center; padding: 20px; border: 0; border-radius: 12px; min-height: 100px; box-shadow: 0 8px 24px #26344c0a; }
+.lms-shell-admin .admin-overview-stats .lms-stat-card:first-child { background: #355ce9; color: white; box-shadow: 0 10px 22px #355ce94a; }
+.lms-shell-admin .admin-overview-stats .lms-stat-card:first-child .lms-stat-value, .lms-shell-admin .admin-overview-stats .lms-stat-card:first-child .lms-stat-label, .lms-shell-admin .admin-overview-stats .lms-stat-card:first-child .lms-stat-hint { color: #fff; }
+.lms-shell-admin .admin-overview-stats .lms-stat-icon { width: 44px; height: 44px; background: #f2f5ff !important; color: #355ce9 !important; }
+.lms-shell-admin .admin-overview-stats .lms-stat-value { font-size: 22px; }
+.lms-shell-admin .admin-overview-stats .lms-stat-label { font-size: 13px; }
+.lms-shell-admin .admin-dashboard-overview .lms-card, .lms-shell-admin .admin-dashboard-insights .lms-card, .lms-shell-admin .admin-dashboard-payments .lms-card { height: 100%; border: 0; border-radius: 12px; box-shadow: 0 8px 24px #26344c0a; }
+.lms-shell-admin .admin-dashboard-overview .lms-card-header, .lms-shell-admin .admin-dashboard-insights .lms-card-header, .lms-shell-admin .admin-dashboard-payments .lms-card-header { padding: 20px 20px 12px; }
+.lms-shell-admin .admin-dashboard-overview .lms-card-body, .lms-shell-admin .admin-dashboard-insights .lms-card-body, .lms-shell-admin .admin-dashboard-payments .lms-card-body { padding: 8px 20px 20px; }
+.lms-shell-admin .admin-overview-roles .lms-donut-wrap { justify-content: center; flex-wrap: wrap; }
+.lms-shell-admin .admin-dashboard-insights .admin-course-grid { grid-template-columns: repeat(2, minmax(0,1fr)); }
+.lms-shell-admin .admin-dashboard-insights .admin-course-art { height: 80px; }
+.lms-shell-admin .admin-dashboard-payments .lms-empty-state { padding: 24px 12px; }
+@media (max-width: 1100px) { .admin-dashboard-overview, .admin-dashboard-insights { grid-template-columns: minmax(0,1.4fr) minmax(230px,1fr); } }
+@media (max-width: 700px) { .admin-dashboard-overview, .admin-dashboard-insights { grid-template-columns: 1fr; } .lms-shell-admin .admin-overview-stats .lms-stat-card { padding: 14px; min-height: 92px; } .lms-shell-admin .admin-overview-stats .lms-stat-icon { width: 36px; height: 36px; } }
+@media (max-width: 400px) { .lms-shell-admin .admin-overview-stats .lms-stats-grid { grid-template-columns: 1fr; gap: 10px; } }
+.lms-shell-admin .lms-current-page { display: grid; place-items: center; min-width: 34px; height: 34px; border-radius: 8px; background: #355ce9; color: #fff; font-size: 12px; font-weight: 700; }
+.lms-shell-admin .lms-pagination .lms-btn-secondary { min-width: 34px; height: 34px; padding: 0; border-radius: 8px; }

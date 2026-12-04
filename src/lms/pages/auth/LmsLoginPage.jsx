@@ -119,41 +119,29 @@ export default function LmsLoginPage() {
           {/* Left Editorial Section */}
           <section className="prism-editorial" aria-label="Jenovate LMS introduction">
             <span className="prism-kicker">
-              <Sparkles size={13} /> Built for Gen Z · Designed for Growth
+              <Sparkles size={13} /> A little progress every day
             </span>
 
             <h2 className="prism-editorial-title">
-              Your Future
-              <span>Starts Here.</span>
+              A brighter future
+              <span>starts with learning.</span>
             </h2>
 
             <p className="prism-editorial-sub">
-              Learn. Build. Grow. Let&apos;s land your dream job together.
+              Grow your skills, build real-world knowledge, and unlock new opportunities with Jenovate.
             </p>
 
-            <div className="prism-stats-glass">
-              <div>
-                <strong>780+</strong>
-                <span>Learners</span>
-              </div>
-              <i aria-hidden="true" />
-              <div>
-                <strong>24+</strong>
-                <span>Programs</span>
-              </div>
-              <i aria-hidden="true" />
-              <div>
-                <strong>120+</strong>
-                <span>Mentors</span>
-              </div>
+            <div className="learning-illustration" aria-hidden="true">
+              <img src="/learning-illustration.png" alt="" />
             </div>
           </section>
 
           {/* Right Frosted Glass Login Card */}
           <main className="prism-card">
             <div className="prism-card-head">
-              <h1>Welcome Back</h1>
-              <p>Sign in to your Student, Mentor, or Admin workspace.</p>
+              <span className="prism-card-kicker">YOUR LEARNING SPACE</span>
+              <h1>Welcome back<span className="prism-wave">✦</span></h1>
+              <p>Your next chapter is waiting. Let’s get started.</p>
             </div>
 
             <form onSubmit={handleSubmit} className="prism-form">

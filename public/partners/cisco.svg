@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 150 48" width="150" height="48" fill="none">
+  <rect x="10" y="19" width="3" height="8" rx="1.5" fill="#049FD9"/>
+  <rect x="16" y="15" width="3" height="14" rx="1.5" fill="#049FD9"/>
+  <rect x="22" y="11" width="3" height="20" rx="1.5" fill="#049FD9"/>
+  <rect x="28" y="15" width="3" height="14" rx="1.5" fill="#049FD9"/>
+  <rect x="34" y="19" width="3" height="8" rx="1.5" fill="#049FD9"/>
+  <text x="45" y="31" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="20" font-weight="800" fill="#049FD9" letter-spacing="1.2">CISCO</text>
+</svg>

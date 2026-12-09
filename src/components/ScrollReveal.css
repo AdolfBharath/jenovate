@@ -1,34 +1,187 @@
 .scroll-reveal {
   opacity: 0;
-  transform: translateY(22px);
-  transition: opacity .65s ease, transform .65s cubic-bezier(.2,.75,.25,1);
+  transform: translateY(52px) scale(0.97);
+  transition:
+    opacity 0.85s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.85s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: opacity, transform;
 }
-.scroll-reveal.is-visible { opacity: 1; transform: translateY(0); }
+.scroll-reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+.scroll-reveal.is-visible :is(h2, .community-heading h2, .career-section-heading h2) {
+  animation: heading-mask-rise 0.8s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+@keyframes heading-mask-rise {
+  from {
+    opacity: 0;
+    clip-path: inset(0 0 100% 0);
+    transform: translateY(28px);
+  }
+  to {
+    opacity: 1;
+    clip-path: inset(0 0 0 0);
+    transform: translateY(0);
+  }
+}
 .scroll-reveal.is-visible .community-stat,
 .scroll-reveal.is-visible .course-card,
 .scroll-reveal.is-visible .career-step-card,
 .scroll-reveal.is-visible .learner-story-card,
-.scroll-reveal.is-visible .alumni-company-card {
-  animation: content-rise .5s cubic-bezier(.2,.75,.25,1) both;
+.scroll-reveal.is-visible .alumni-company-card,
+.scroll-reveal.is-visible .uncap-tier-card {
+  animation: content-rise 0.72s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
-.scroll-reveal.is-visible :is(.community-stat, .course-card, .career-step-card, .learner-story-card, .alumni-company-card):nth-child(2) { animation-delay: 60ms; }
-.scroll-reveal.is-visible :is(.community-stat, .course-card, .career-step-card, .learner-story-card, .alumni-company-card):nth-child(3) { animation-delay: 120ms; }
-.scroll-reveal.is-visible :is(.community-stat, .course-card, .career-step-card, .learner-story-card, .alumni-company-card):nth-child(4) { animation-delay: 180ms; }
-.scroll-reveal.is-visible :is(.community-stat, .course-card, .career-step-card, .learner-story-card, .alumni-company-card):nth-child(5) { animation-delay: 240ms; }
+.scroll-reveal.is-visible :is(.community-stat, .course-card, .career-step-card, .learner-story-card, .alumni-company-card, .uncap-tier-card):nth-child(2) { animation-delay: 80ms; }
+.scroll-reveal.is-visible :is(.community-stat, .course-card, .career-step-card, .learner-story-card, .alumni-company-card, .uncap-tier-card):nth-child(3) { animation-delay: 160ms; }
+.scroll-reveal.is-visible :is(.community-stat, .course-card, .career-step-card, .learner-story-card, .alumni-company-card, .uncap-tier-card):nth-child(4) { animation-delay: 240ms; }
+.scroll-reveal.is-visible :is(.community-stat, .course-card, .career-step-card, .learner-story-card, .alumni-company-card, .uncap-tier-card):nth-child(5) { animation-delay: 320ms; }
+.scroll-reveal.is-visible :is(.community-stat, .course-card, .career-step-card, .learner-story-card, .alumni-company-card, .uncap-tier-card):nth-child(6) { animation-delay: 400ms; }
+.scroll-reveal.is-visible :is(.community-stat, .course-card, .career-step-card, .learner-story-card, .alumni-company-card, .uncap-tier-card):nth-child(7) { animation-delay: 480ms; }
+.scroll-reveal.is-visible :is(.community-stat, .course-card, .career-step-card, .learner-story-card, .alumni-company-card, .uncap-tier-card):nth-child(8) { animation-delay: 560ms; }
 @keyframes content-rise {
-  from { opacity: 0; transform: translateY(12px); }
-  to { opacity: 1; transform: translateY(0); }
+  from { opacity: 0; transform: translateY(34px) scale(0.96); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
 }
+
+/* Full-website Unlox-style scroll progress bar, parallax & universal section reveals */
+html {
+  scroll-behavior: smooth;
+}
+.site-scroll-progress-track {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  z-index: 120;
+  pointer-events: none;
+  background: rgba(3, 115, 255, 0.08);
+}
+.site-scroll-progress-bar {
+  display: block;
+  width: 100%;
+  height: 100%;
+  transform-origin: left center;
+  transform: scaleX(0);
+  background: linear-gradient(90deg, #0373FF 0%, #60A5FA 55%, #6D4AFF 100%);
+  box-shadow: 0 0 12px rgba(3, 115, 255, 0.55);
+  transition: transform 40ms linear;
+}
+.site-scroll-top-pill {
+  position: fixed;
+  left: 20px;
+  bottom: 22px;
+  z-index: 95;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 6px 6px 13px;
+  border: 1px solid rgba(3, 115, 255, 0.28);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(12px);
+  color: #0f172a;
+  font-size: 12px;
+  font-weight: 800;
+  box-shadow: 0 10px 28px rgba(3, 115, 255, 0.16);
+  cursor: pointer;
+  opacity: 0;
+  transform: translateY(16px);
+  pointer-events: none;
+  transition: opacity 0.25s ease, transform 0.25s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+.site-scroll-top-pill.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+.site-scroll-top-pill:hover {
+  border-color: #0373FF;
+  box-shadow: 0 14px 34px rgba(3, 115, 255, 0.26);
+}
+.site-scroll-top-pct {
+  color: #0373FF;
+  font-variant-numeric: tabular-nums;
+}
+.site-scroll-top-icon {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: #0373FF;
+  color: #ffffff;
+}
+
+.unlox-scroll-target {
+  opacity: 0;
+  transform: translateY(48px) scale(0.97);
+  transition:
+    opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.unlox-scroll-target.is-revealed {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+.unlox-scroll-target.is-revealed :is(h1, h2, h3) {
+  animation: heading-mask-rise 0.72s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.home-hero-frame .slide-photo-container {
+  transform: translateY(calc(var(--hero-parallax, 0px) * -0.45)) scale(var(--hero-scale, 1));
+  will-change: transform;
+}
+.home-hero-frame .landing-sky {
+  transform: translateY(calc(var(--hero-parallax, 0px) * 0.65));
+  will-change: transform;
+}
+.community-inner,
+.uncap-ai-showcase-visual,
+.uncap-featured-device,
+.career-steps-grid,
+.alumni-logo-row {
+  transform: translateY(var(--scroll-shift, 0px));
+  transition: transform 80ms linear;
+}
+
+@media (max-width: 768px) {
+  .site-scroll-top-pill {
+    left: 12px;
+    bottom: 74px;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .scroll-reveal, .scroll-reveal.is-visible,
+  html { scroll-behavior: auto; }
+  .site-scroll-progress-track,
+  .site-scroll-top-pill { display: none; }
+  .scroll-reveal,
+  .scroll-reveal.is-visible,
   .scroll-reveal.is-visible .community-stat,
   .scroll-reveal.is-visible .course-card,
   .scroll-reveal.is-visible .career-step-card,
   .scroll-reveal.is-visible .learner-story-card,
-  .scroll-reveal.is-visible .alumni-company-card {
+  .scroll-reveal.is-visible .alumni-company-card,
+  .scroll-reveal.is-visible .uncap-tier-card,
+  .unlox-scroll-target,
+  .unlox-scroll-target.is-revealed,
+  .unlox-scroll-target.is-revealed :is(h1, h2, h3) {
     animation: none;
     opacity: 1;
     transform: none;
     transition: none;
+    clip-path: none;
+  }
+  .home-hero-frame .slide-photo-container,
+  .home-hero-frame .landing-sky,
+  .community-inner,
+  .uncap-ai-showcase-visual,
+  .uncap-featured-device,
+  .career-steps-grid,
+  .alumni-logo-row {
+    transform: none;
   }
 }

@@ -78,7 +78,7 @@ function SiteNavbar() {
         </nav>
 
         <div className="site-navbar-actions">
-          <Link to="/lms/login" className="site-navbar-link" style={{ marginRight: "4px" }}>
+          <Link to="/lms/login" className="site-navbar-link" style={{ marginRight: "4px", whiteSpace: "nowrap" }}>
             LMS Login
           </Link>
           <Link to="/launchpad" className="site-navbar-cta-pill">

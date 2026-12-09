@@ -41,10 +41,28 @@
   pointer-events: none;
 }
 .home-hero-frame .hero-shell {
+  position: relative;
+  overflow: hidden;
   background: radial-gradient(ellipse at 82% -10%, #a7ccff 0%, transparent 48%),
     radial-gradient(ellipse at 70% 56%, #eff5ff 10%, transparent 66%),
     linear-gradient(142deg, #e7f0ff, #fff 42%, #e6efff 84%, #c2dafa);
 }
+.home-hero-frame .hero-shell::before,
+.home-hero-frame .hero-shell::after {
+  position: absolute;
+  left: 50%;
+  width: 118%;
+  height: 190%;
+  border-radius: 50%;
+  transform: translateX(-50%);
+  background: radial-gradient(circle, rgba(3, 115, 255, 0) 42%, rgba(145, 194, 255, 0.34) 100%);
+  mask-image: linear-gradient(to bottom, #000 0%, transparent 44%, transparent 56%, #000 100%);
+  pointer-events: none;
+  z-index: 0;
+  content: "";
+}
+.home-hero-frame .hero-shell::before { top: -148%; }
+.home-hero-frame .hero-shell::after { top: 48%; opacity: 0.55; }
 @media (min-width: 981px) {
   .home-hero-frame .hero-shell {
     min-height: max(750px, 100svh);
@@ -69,12 +87,13 @@
 
 
 .hero-copy .rating-pill {
-  min-height: 27px;
-  padding: 2px 11px;
-  border: 1px solid #244377;
+  min-height: 28px;
+  padding: 2px 12px;
+  border: 1px solid #0373FF;
   border-radius: 999px;
-  background: #ffffffeb;
-  color: #122f5a;
+  background: #ffffff;
+  color: #002B6B;
+  box-shadow: 0 4px 14px rgba(3, 115, 255, 0.14);
   flex-shrink: 0;
 }
 .hero-rating-caption {
@@ -104,8 +123,21 @@
   white-space: nowrap;
 }
 .hero-program-actions .primary-button {
-  background: linear-gradient(108deg, #0565d7, #354ad7 62%, #622bd5);
-  box-shadow: 0 4px 12px #264db51c;
+  background: linear-gradient(108deg, #0373FF, #0066FF 55%, #4F46E5);
+  box-shadow: 0 8px 20px rgba(3, 115, 255, 0.24);
+  transition: transform .22s cubic-bezier(.16, 1, .3, 1), box-shadow .22s ease, filter .22s ease;
+}
+.hero-program-actions .primary-button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 28px rgba(3, 115, 255, 0.34);
+  filter: brightness(1.04);
+}
+.home-hero-frame .slide-photo-container {
+  transition: transform .4s cubic-bezier(.16, 1, .3, 1), box-shadow .4s ease;
+}
+.home-hero-frame .slide-photo-container:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 26px 56px rgba(16, 40, 88, 0.2);
 }
 .hero-program-actions .free-course-button {
   color: #17335d;

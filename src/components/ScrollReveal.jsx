@@ -14,27 +14,35 @@ function ScrollReveal({ children }) {
       return undefined;
     }
 
-    let fallbackTimeout = window.setTimeout(() => setIsVisible(true), 800);
-    const reveal = () => {
-      window.clearTimeout(fallbackTimeout);
+    const rect = element.getBoundingClientRect();
+    if (rect.top < window.innerHeight * 0.86) {
       setIsVisible(true);
-    };
+      return undefined;
+    }
 
-    const observer = new IntersectionObserver(([entry]) => {
-      if (entry.isIntersecting) {
-        reveal();
-        observer.unobserve(entry.target);
-      }
-    }, { threshold: 0.12, rootMargin: "0px 0px -5% 0px" });
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setIsVisible(true);
+          observer.unobserve(entry.target);
+        }
+      },
+      { threshold: 0.14, rootMargin: "0px 0px -8% 0px" },
+    );
 
     observer.observe(element);
+    const safetyTimer = window.setTimeout(() => setIsVisible(true), 2400);
     return () => {
-      window.clearTimeout(fallbackTimeout);
+      window.clearTimeout(safetyTimer);
       observer.disconnect();
     };
   }, []);
 
-  return <div className={`scroll-reveal ${isVisible ? "is-visible" : ""}`} ref={elementRef}>{children}</div>;
+  return (
+    <div className={`scroll-reveal ${isVisible ? "is-visible" : ""}`} ref={elementRef}>
+      {children}
+    </div>
+  );
 }
 
 export default ScrollReveal;

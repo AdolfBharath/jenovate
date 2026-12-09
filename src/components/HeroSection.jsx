@@ -248,7 +248,7 @@ function HeroSection() {
           <div className="relative flex items-center gap-2.5">
             <Link
               to="/lms/login"
-              className="hidden sm:inline-flex min-h-[44px] items-center gap-1.5 rounded-full border border-[#c5d6ec] bg-white px-4 text-[13px] font-bold text-[#086bd8] transition hover:border-[#086bd8] hover:bg-[#edf4ff]"
+              className="hidden sm:inline-flex min-h-[44px] shrink-0 whitespace-nowrap items-center gap-1.5 rounded-full border border-[#c5d6ec] bg-white px-4 text-[13px] font-bold text-[#086bd8] transition hover:border-[#0373FF] hover:bg-[#edf4ff]"
             >
               LMS Login
             </Link>

@@ -1,5 +1,4 @@
-const partnerLogo = (fileName) =>
-  `https://www.mindenious.com/assets/images/companyCollab/${fileName}`;
+const partnerLogo = (fileName) => `/partners/${fileName.toLowerCase()}`;
 
 const certificationPartners = [
   { name: "Microsoft", logo: partnerLogo("Microsoft.svg") },
@@ -26,6 +25,12 @@ function CommunitySection() {
 
   return (
     <section className="community-section" id="about-us" aria-labelledby="community-title">
+      <div className="community-ripple-backdrop" aria-hidden="true">
+        <span className="community-ripple-ring is-ring-4" />
+        <span className="community-ripple-ring is-ring-3" />
+        <span className="community-ripple-ring is-ring-2" />
+        <span className="community-ripple-ring is-ring-1" />
+      </div>
       <div className="community-inner">
         <header className="community-heading">
           <p className="community-eyebrow">RECOGNITIONS &amp; PARTNERS</p>

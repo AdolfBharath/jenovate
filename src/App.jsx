@@ -12,6 +12,7 @@ import LaunchpadPage from "./pages/LaunchpadPage.jsx";
 import MentorsPage from "./pages/MentorsPage.jsx";
 import RouteMetadata from "./components/RouteMetadata.jsx";
 import FloatingSocialRail from "./components/FloatingSocialRail.jsx";
+import GlobalScrollEffects from "./components/GlobalScrollEffects.jsx";
 import LeadCapturePrompt from "./components/LeadCapturePrompt.jsx";
 import ProgramPage from "./pages/ProgramPage.jsx";
 import ResumeBuilderPage from "./pages/ResumeBuilderPage.jsx";
@@ -45,6 +46,7 @@ function PublicChrome() {
   if (pathname.startsWith("/lms")) return null;
   return (
     <>
+      <GlobalScrollEffects />
       <FloatingSocialRail />
       <LeadCapturePrompt />
     </>

@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 48" width="180" height="48" fill="none">
+  <path d="M10 36L20.5 12H27.5L38 36H30.5L24 20.5L17.5 36H10Z" fill="#0696D7"/>
+  <path d="M18 29H30L27 23H21L18 29Z" fill="#111827"/>
+  <text x="45" y="31" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="18" font-weight="800" fill="#111827" letter-spacing="0.6">AUTODESK</text>
+</svg>

@@ -1,3 +1,4 @@
+import { useEffect, useRef, useState } from "react";
 import {
   ArrowDownRight,
   ArrowRight,
@@ -38,8 +39,38 @@ const stages = [
 ];
 
 function UncapAiShowcase() {
+  const showcaseRef = useRef(null);
+  const [activeStage, setActiveStage] = useState(0);
+
+  useEffect(() => {
+    const el = showcaseRef.current;
+    if (!el) return undefined;
+    let rafId = 0;
+
+    const updateScroll = () => {
+      rafId = 0;
+      const rect = el.getBoundingClientRect();
+      const total = window.innerHeight + rect.height;
+      const progress = Math.max(0, Math.min(1, (window.innerHeight - rect.top) / total));
+      el.style.setProperty("--ai-scroll", progress.toFixed(3));
+      const stageIdx = progress < 0.42 ? 0 : progress < 0.62 ? 1 : 2;
+      setActiveStage((prev) => (prev === stageIdx ? prev : stageIdx));
+    };
+
+    const onScroll = () => {
+      if (!rafId) rafId = window.requestAnimationFrame(updateScroll);
+    };
+
+    updateScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      if (rafId) window.cancelAnimationFrame(rafId);
+    };
+  }, []);
+
   return (
-    <section className="uncap-ai-showcase" aria-labelledby="uncap-ai-showcase-title">
+    <section ref={showcaseRef} className="uncap-ai-showcase" aria-labelledby="uncap-ai-showcase-title">
       <div className="uncap-ai-showcase-glow" aria-hidden="true" />
       <div className="uncap-ai-showcase-shell">
         <div className="uncap-ai-showcase-main">
@@ -93,7 +124,7 @@ function UncapAiShowcase() {
 
         <div className="uncap-ai-stages" aria-label="Learn, Build, Prove">
           {stages.map(({ number, title, description, icon: Icon, items }, index) => (
-            <article className="uncap-ai-stage" key={title}>
+            <article className={`uncap-ai-stage ${activeStage >= index ? "is-lit" : ""}`} key={title}>
               <div className="uncap-ai-stage-top">
                 <span className="uncap-ai-stage-number">{number}<i /></span>
                 <span className="uncap-ai-stage-icon"><Icon size={18} /></span>

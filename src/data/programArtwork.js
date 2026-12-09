@@ -1,7 +1,7 @@
 import creativeArtwork from "../assets/Stay Curious · Keep Growing.webp";
 
 const unsplashPhoto = (photoId) =>
-  `https://images.unsplash.com/${photoId}?auto=format&fit=crop&w=1200&q=82`;
+  `https://images.unsplash.com/${photoId}?auto=format&fit=crop&w=640&q=75&fm=webp`;
 
 export const programArtwork = {
   "artificial-intelligence": unsplashPhoto("photo-1677442136019-21780ecad995"),
@@ -34,7 +34,7 @@ export const programArtwork = {
   "graphic-design": unsplashPhoto("photo-1541701494587-cb58502866ab"),
   "genetics-nano-technology": unsplashPhoto("photo-1532187643603-ba119ca4109e"),
   "clinical-research-trials": unsplashPhoto("photo-1576091160399-112ba8d25d1d"),
-  "counselling-psychology": unsplashPhoto("photo-1516549656520-1b6b9d926d57"),
+  "counselling-psychology": unsplashPhoto("photo-1573497620053-ea5300f94f21"),
   "forensic-psychology": unsplashPhoto("photo-1529156069898-49953e39b3ac"),
   "neurobiology-brain-sciences": unsplashPhoto("photo-1535320903710-d993d3d77d29"),
   "biostatistics-for-life-sciences": unsplashPhoto("photo-1559757175-5700dde675bc"),

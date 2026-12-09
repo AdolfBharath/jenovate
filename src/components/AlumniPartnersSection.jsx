@@ -1,7 +1,7 @@
 import { useState } from "react";
 
 const alumniCompanies = [
-  { name: "TCS", domain: "tcs.com" },
+  { name: "TCS", domain: "tcs.com", logo: "/partners/tcs.svg" },
   { name: "Infosys", domain: "infosys.com" },
   { name: "Google", domain: "google.com" },
   { name: "Microsoft", domain: "microsoft.com" },
@@ -21,7 +21,7 @@ function AlumniCompany({ company }) {
       <span className="alumni-company-mark">
         {!logoUnavailable ? (
           <img
-            src={`https://www.google.com/s2/favicons?domain=${company.domain}&sz=128`}
+            src={company.logo || `https://www.google.com/s2/favicons?domain=${company.domain}&sz=128`}
             alt=""
             width={48}
             height={48}

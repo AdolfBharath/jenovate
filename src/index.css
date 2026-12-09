@@ -620,13 +620,64 @@ button { cursor: pointer; }
 }
 
 .community-section {
+  position: relative;
   padding: 76px clamp(20px, 5vw, 72px) 80px;
   border-top: 1px solid #e3e8ee;
   background: linear-gradient(180deg, #eaf2ff 0%, #f6faff 100%);
   max-width: 100%;
-  overflow-x: hidden;
+  overflow: hidden;
+}
+.community-ripple-backdrop {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+  z-index: 0;
+}
+.community-ripple-ring {
+  position: absolute;
+  border-radius: 50%;
+  border: 1px solid rgba(176, 208, 255, 0.45);
+  background: rgba(3, 115, 255, 0.03);
+}
+.community-ripple-ring.is-ring-4 {
+  width: min(1098px, 95vw);
+  height: min(1098px, 95vw);
+  animation: unlox-ripple 7s ease-in-out infinite 900ms;
+}
+.community-ripple-ring.is-ring-3 {
+  width: min(902px, 78vw);
+  height: min(902px, 78vw);
+  border-color: rgba(138, 185, 255, 0.45);
+  background: rgba(3, 115, 255, 0.04);
+  animation: unlox-ripple 7s ease-in-out infinite 600ms;
+}
+.community-ripple-ring.is-ring-2 {
+  width: min(670px, 58vw);
+  height: min(670px, 58vw);
+  border-color: rgba(138, 185, 255, 0.55);
+  background: rgba(3, 115, 255, 0.05);
+  animation: unlox-ripple 7s ease-in-out infinite 300ms;
+}
+.community-ripple-ring.is-ring-1 {
+  width: min(438px, 38vw);
+  height: min(438px, 38vw);
+  border-color: rgba(3, 115, 255, 0.28);
+  background: rgba(3, 115, 255, 0.08);
+  animation: unlox-heartbeat 4.8s ease-in-out infinite;
+}
+@keyframes unlox-ripple {
+  0%, 100% { transform: scale(1); opacity: 0.72; }
+  50% { transform: scale(1.035); opacity: 1; }
+}
+@keyframes unlox-heartbeat {
+  0%, 100% { transform: scale(1); opacity: 0.78; }
+  50% { transform: scale(1.06); opacity: 1; }
 }
 .community-inner {
+  position: relative;
+  z-index: 1;
   max-width: 1180px;
   margin: 0 auto;
   min-width: 0;

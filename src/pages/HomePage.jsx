@@ -1,3 +1,5 @@
+import { Sparkles } from "lucide-react";
+import { Link } from "react-router-dom";
 import CommunitySection from "../components/CommunitySection.jsx";
 import CoursesSection from "../components/CoursesSection.jsx";
 import AlumniPartnersSection from "../components/AlumniPartnersSection.jsx";
@@ -29,6 +31,16 @@ function HomePage() {
         <ScrollReveal><CareerFinalCta /></ScrollReveal>
       </main>
       <SiteFooter />
+      <Link
+        to="/wrapped/2026"
+        className="wrapped-2026-fab"
+        aria-label="Explore Jenovate Wrapped 2026"
+      >
+        <span className="wrapped-2026-fab-orb" aria-hidden="true">
+          <Sparkles size={15} />
+        </span>
+        <span className="wrapped-2026-fab-label">2026 WRAPPED ✨</span>
+      </Link>
     </>
   );
 }

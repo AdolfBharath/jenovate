@@ -87,3 +87,42 @@ test("security invariants: Supabase auth storageKey, no secrets in frontend, ser
   assert.match(protectedRouteSrc, /allowedRoles/);
   assert.match(protectedRouteSrc, /\/lms\/unauthorized/);
 });
+
+
+test("wrapped2026Service aggregates 2026 monthly stats, deduplicates records, and marks untracked metrics unavailable", async () => {
+  const { aggregateWrapped2026FromRecords, formatWrappedMetric } = await import("../src/services/wrapped2026Service.js");
+
+  const result = aggregateWrapped2026FromRecords({
+    users: [
+      { id: "u1", email: "alice@jenovate.com", role: "student", created_at: "2026-01-15T10:00:00Z", last_active_date: "2026-01-20" },
+      { id: "u2", email: "bob@jenovate.com", role: "student", created_at: "2026-02-10T10:00:00Z" },
+      { id: "u3", email: "test-user@jenovate.com", role: "student", created_at: "2026-01-12T10:00:00Z" },
+      { id: "u4", email: "deleted@jenovate.com", role: "student", created_at: "2026-01-12T10:00:00Z", deleted_at: "2026-01-14T00:00:00Z" },
+      { id: "u5", email: "old@jenovate.com", role: "student", created_at: "2025-12-20T10:00:00Z" },
+    ],
+    courses: [
+      { id: "c1", title: "AI Engineering", status: "active", created_at: "2026-01-05T00:00:00Z" },
+      { id: "c2", title: "Data Science", status: "active", created_at: "2026-03-01T00:00:00Z" },
+    ],
+    batches: [
+      { id: "b1", mentor_id: "m1", status: "active", created_at: "2026-01-08T00:00:00Z" },
+    ],
+    enrollments: [
+      { user_id: "u1", course_id: "c1", status: "active", enrolled_at: "2026-01-16T00:00:00Z" },
+      { user_id: "u1", course_id: "c1", status: "active", enrolled_at: "2026-01-17T00:00:00Z" }, // duplicate
+      { user_id: "u3", course_id: "c1", status: "active", enrolled_at: "2026-01-18T00:00:00Z" }, // test account
+    ],
+  });
+
+  const jan = result.months[0];
+  const feb = result.months[1];
+  assert.equal(jan.newRegistrations, 1);
+  assert.equal(feb.newRegistrations, 1);
+  assert.equal(jan.courseEnrollments, 1);
+  assert.equal(jan.topCourseTitle, "AI Engineering");
+  assert.equal(jan.newBatches, 1);
+  assert.equal(jan.sessionsConducted, null);
+  assert.equal(formatWrappedMetric(jan.sessionsConducted), "Data not available");
+  assert.equal(formatWrappedMetric(0), "0");
+  assert.equal(result.totals.totalRegistrations, 2);
+});

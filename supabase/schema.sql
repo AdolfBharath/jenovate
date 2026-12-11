@@ -899,3 +899,207 @@ CREATE POLICY lms_storage_auth_read ON storage.objects FOR SELECT TO authenticat
 DROP POLICY IF EXISTS lms_storage_auth_insert ON storage.objects;
 CREATE POLICY lms_storage_auth_insert ON storage.objects FOR INSERT TO authenticated
   WITH CHECK (bucket_id IN ('support-attachments', 'assignment-submissions', 'study-materials'));
+
+
+-- --------------------------------------------------------------------------
+-- 6. JENOVATE WRAPPED 2026 SERVER-SIDE AGGREGATION RPC (ANONYMIZED)
+-- --------------------------------------------------------------------------
+
+CREATE OR REPLACE FUNCTION public.jenovate_wrapped_2026()
+RETURNS jsonb
+LANGUAGE plpgsql
+STABLE
+SECURITY DEFINER
+SET search_path = public
+AS $$
+DECLARE
+  v_months jsonb := '[]'::jsonb;
+  v_m integer;
+  v_start timestamptz;
+  v_end timestamptz;
+  v_new_regs integer;
+  v_active_students integer;
+  v_active_mentors integer;
+  v_new_batches integer;
+  v_active_batches integer;
+  v_new_courses integer;
+  v_total_courses integer;
+  v_course_enrollments integer;
+  v_top_course_title text;
+  v_top_course_enrollments integer;
+  v_lessons_completed integer;
+  v_modules_completed integer;
+  v_assignments_submitted integer;
+  v_quizzes_attempted integer;
+  v_announcements_published integer;
+  v_milestones integer;
+BEGIN
+  FOR v_m IN 1..12 LOOP
+    v_start := make_timestamptz(2026, v_m, 1, 0, 0, 0, 'UTC');
+    v_end := v_start + interval '1 month';
+
+    SELECT count(*)::integer INTO v_new_regs
+    FROM public.users u
+    WHERE u.deleted_at IS NULL
+      AND lower(u.email) NOT LIKE '%test%'
+      AND u.created_at >= v_start AND u.created_at < v_end;
+
+    -- Active students: distinct non-test students with real activity in the month
+    SELECT count(DISTINCT s_id)::integer INTO v_active_students
+    FROM (
+      SELECT uc.user_id AS s_id FROM public.user_courses uc
+        JOIN public.users u ON u.id = uc.user_id
+        WHERE u.deleted_at IS NULL AND u.role = 'student' AND lower(u.email) NOT LIKE '%test%'
+          AND uc.status <> 'removed'
+          AND COALESCE(uc.enrolled_at, uc.created_at) >= v_start
+          AND COALESCE(uc.enrolled_at, uc.created_at) < v_end
+      UNION
+      SELECT qa.student_id AS s_id FROM public.student_quiz_attempts qa
+        JOIN public.users u ON u.id = qa.student_id
+        WHERE u.deleted_at IS NULL AND lower(u.email) NOT LIKE '%test%'
+          AND COALESCE(qa.submitted_at, qa.created_at) >= v_start
+          AND COALESCE(qa.submitted_at, qa.created_at) < v_end
+      UNION
+      SELECT ts.student_id AS s_id FROM public.task_submissions ts
+        JOIN public.users u ON u.id = ts.student_id
+        WHERE u.deleted_at IS NULL AND lower(u.email) NOT LIKE '%test%'
+          AND COALESCE(ts.submitted_at, ts.created_at) >= v_start
+          AND COALESCE(ts.submitted_at, ts.created_at) < v_end
+      UNION
+      SELECT scp.student_id AS s_id FROM public.student_course_progress scp
+        JOIN public.users u ON u.id = scp.student_id
+        WHERE u.deleted_at IS NULL AND lower(u.email) NOT LIKE '%test%'
+          AND scp.updated_at >= v_start AND scp.updated_at < v_end
+      UNION
+      SELECT u.id AS s_id FROM public.users u
+        WHERE u.deleted_at IS NULL AND u.role = 'student' AND lower(u.email) NOT LIKE '%test%'
+          AND u.last_active_date >= v_start::date AND u.last_active_date < v_end::date
+    ) active_s;
+
+    -- Active mentors: distinct mentors assigned to active batches, courses, or reviewing/announcing in month
+    SELECT count(DISTINCT m_id)::integer INTO v_active_mentors
+    FROM (
+      SELECT b.mentor_id AS m_id FROM public.batches b
+        WHERE b.deleted_at IS NULL AND b.mentor_id IS NOT NULL
+          AND b.created_at < v_end AND b.status = 'active'
+      UNION
+      SELECT a.author_id AS m_id FROM public.announcements a
+        JOIN public.users u ON u.id = a.author_id
+        WHERE a.deleted_at IS NULL AND u.role = 'mentor'
+          AND COALESCE(a.published_at, a.created_at) >= v_start
+          AND COALESCE(a.published_at, a.created_at) < v_end
+      UNION
+      SELECT ts.reviewed_by AS m_id FROM public.task_submissions ts
+        WHERE ts.reviewed_by IS NOT NULL
+          AND ts.reviewed_at >= v_start AND ts.reviewed_at < v_end
+    ) active_m;
+
+    SELECT count(*)::integer INTO v_new_batches
+    FROM public.batches b
+    WHERE b.deleted_at IS NULL AND b.created_at >= v_start AND b.created_at < v_end;
+
+    SELECT count(*)::integer INTO v_active_batches
+    FROM public.batches b
+    WHERE b.deleted_at IS NULL AND b.status = 'active' AND b.created_at < v_end;
+
+    SELECT count(*)::integer INTO v_new_courses
+    FROM public.courses c
+    WHERE c.deleted_at IS NULL AND c.created_at >= v_start AND c.created_at < v_end;
+
+    SELECT count(*)::integer INTO v_total_courses
+    FROM public.courses c
+    WHERE c.deleted_at IS NULL AND c.status = 'active' AND c.created_at < v_end;
+
+    SELECT count(*)::integer INTO v_course_enrollments
+    FROM public.user_courses uc
+    JOIN public.users u ON u.id = uc.user_id
+    WHERE u.deleted_at IS NULL AND lower(u.email) NOT LIKE '%test%'
+      AND uc.status <> 'removed'
+      AND COALESCE(uc.enrolled_at, uc.created_at) >= v_start
+      AND COALESCE(uc.enrolled_at, uc.created_at) < v_end;
+
+    SELECT c.title, count(*)::integer
+    INTO v_top_course_title, v_top_course_enrollments
+    FROM public.user_courses uc
+    JOIN public.courses c ON c.id = uc.course_id
+    JOIN public.users u ON u.id = uc.user_id
+    WHERE u.deleted_at IS NULL AND lower(u.email) NOT LIKE '%test%'
+      AND c.deleted_at IS NULL AND uc.status <> 'removed'
+      AND COALESCE(uc.enrolled_at, uc.created_at) >= v_start
+      AND COALESCE(uc.enrolled_at, uc.created_at) < v_end
+    GROUP BY c.id, c.title
+    ORDER BY count(*) DESC, c.title ASC
+    LIMIT 1;
+
+    SELECT COALESCE(sum(jsonb_array_length(COALESCE(scp.completed_lessons, '[]'::jsonb))), 0)::integer,
+           COALESCE(sum(jsonb_array_length(COALESCE(scp.completed_modules, '[]'::jsonb))), 0)::integer
+    INTO v_lessons_completed, v_modules_completed
+    FROM public.student_course_progress scp
+    JOIN public.users u ON u.id = scp.student_id
+    WHERE u.deleted_at IS NULL AND lower(u.email) NOT LIKE '%test%'
+      AND scp.updated_at >= v_start AND scp.updated_at < v_end;
+
+    SELECT count(*)::integer INTO v_assignments_submitted
+    FROM public.task_submissions ts
+    JOIN public.users u ON u.id = ts.student_id
+    WHERE u.deleted_at IS NULL AND lower(u.email) NOT LIKE '%test%'
+      AND COALESCE(ts.submitted_at, ts.created_at) >= v_start
+      AND COALESCE(ts.submitted_at, ts.created_at) < v_end;
+
+    SELECT count(*)::integer INTO v_quizzes_attempted
+    FROM public.student_quiz_attempts qa
+    JOIN public.users u ON u.id = qa.student_id
+    WHERE u.deleted_at IS NULL AND lower(u.email) NOT LIKE '%test%'
+      AND COALESCE(qa.submitted_at, qa.created_at) >= v_start
+      AND COALESCE(qa.submitted_at, qa.created_at) < v_end;
+
+    SELECT count(*)::integer INTO v_announcements_published
+    FROM public.announcements a
+    WHERE a.deleted_at IS NULL
+      AND COALESCE(a.published_at, a.created_at) >= v_start
+      AND COALESCE(a.published_at, a.created_at) < v_end;
+
+    SELECT count(*)::integer INTO v_milestones
+    FROM public.student_quiz_attempts qa
+    JOIN public.users u ON u.id = qa.student_id
+    WHERE u.deleted_at IS NULL AND lower(u.email) NOT LIKE '%test%'
+      AND qa.passed = true
+      AND COALESCE(qa.submitted_at, qa.created_at) >= v_start
+      AND COALESCE(qa.submitted_at, qa.created_at) < v_end;
+
+    v_months := v_months || jsonb_build_array(jsonb_build_object(
+      'monthIndex', v_m,
+      'newRegistrations', v_new_regs,
+      'activeStudents', v_active_students,
+      'activeMentors', v_active_mentors,
+      'newBatches', v_new_batches,
+      'activeBatches', v_active_batches,
+      'topCourseTitle', v_top_course_title,
+      'topCourseEnrollments', COALESCE(v_top_course_enrollments, 0),
+      'courseEnrollments', v_course_enrollments,
+      'newCoursesLaunched', v_new_courses,
+      'totalCoursesAvailable', v_total_courses,
+      'sessionsConducted', NULL,
+      'sessionsCompleted', NULL,
+      'mentorshipActivities', NULL,
+      'learningHours', NULL,
+      'lessonsCompleted', v_lessons_completed,
+      'modulesCompleted', v_modules_completed,
+      'assignmentsSubmitted', v_assignments_submitted,
+      'quizzesAttempted', v_quizzes_attempted,
+      'certificatesIssued', NULL,
+      'badgesAwarded', NULL,
+      'announcementsPublished', v_announcements_published,
+      'milestonesCount', v_milestones
+    ));
+  END LOOP;
+
+  RETURN jsonb_build_object(
+    'year', 2026,
+    'source', 'supabase_rpc',
+    'months', v_months
+  );
+END;
+$$;
+
+GRANT EXECUTE ON FUNCTION public.jenovate_wrapped_2026() TO anon, authenticated;

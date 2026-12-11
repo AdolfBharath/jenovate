@@ -24,6 +24,7 @@ import ProtectedRoute from "./lms/components/ProtectedRoute.jsx";
 import { LmsLoadingState } from "./lms/components/LmsSharedUI.jsx";
 
 const LmsLoginPage = lazy(() => import("./lms/pages/auth/LmsLoginPage.jsx"));
+const Wrapped2026Page = lazy(() => import("./pages/Wrapped2026Page.jsx"));
 const LmsRegisterPage = lazy(() => import("./lms/pages/auth/LmsRegisterPage.jsx"));
 const LmsResetPasswordPage = lazy(() => import("./lms/pages/auth/LmsResetPasswordPage.jsx"));
 const LmsUnauthorizedPage = lazy(() => import("./lms/pages/auth/LmsUnauthorizedPage.jsx"));
@@ -44,6 +45,7 @@ function ScrollToTop() {
 function PublicChrome() {
   const { pathname } = useLocation();
   if (pathname.startsWith("/lms")) return null;
+  if (pathname.startsWith("/wrapped")) return <GlobalScrollEffects />;
   return (
     <>
       <GlobalScrollEffects />
@@ -84,6 +86,7 @@ function App() {
           <Route path="/courses" element={<CoursesPage />} />
           <Route path="/courses/uncap-ai-systems-engineer" element={<UncapAiSystemsEngineerPage />} />
           <Route path="/programs/:programId" element={<ProgramPage />} />
+          <Route path="/wrapped/2026" element={<Wrapped2026Page />} />
 
           {/* Unified Jenovate LMS Routes */}
           <Route path="/lms" element={<Navigate to="/lms/login" replace />} />

@@ -1,12 +1,9 @@
-import { useEffect, useRef, useState } from "react";
-import { ArrowUp } from "lucide-react";
+import { useEffect, useRef } from "react";
 import { useLocation } from "react-router-dom";
 
 function GlobalScrollEffects() {
   const { pathname } = useLocation();
   const progressBarRef = useRef(null);
-  const [scrollPct, setScrollPct] = useState(0);
-  const [showTopBtn, setShowTopBtn] = useState(false);
 
   useEffect(() => {
     const reducedMotion = window.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches;
@@ -30,13 +27,6 @@ function GlobalScrollEffects() {
       document.documentElement.style.setProperty("--page-scroll", progress.toFixed(4));
       document.documentElement.style.setProperty("--hero-parallax", `${Math.min(72, scrollY * 0.14).toFixed(1)}px`);
       document.documentElement.style.setProperty("--hero-scale", `${(1 + Math.min(0.06, scrollY * 0.00012)).toFixed(4)}`);
-
-      const pct = Math.round(progress * 100);
-      setScrollPct((prev) => (prev === pct ? prev : pct));
-      setShowTopBtn((prev) => {
-        const next = scrollY > 360;
-        return prev === next ? prev : next;
-      });
 
       if (!reducedMotion) {
         const vh = window.innerHeight || 800;
@@ -125,27 +115,10 @@ function GlobalScrollEffects() {
     };
   }, [pathname]);
 
-  const scrollToTop = () => {
-    window.scrollTo({ top: 0, behavior: "smooth" });
-  };
-
   return (
-    <>
-      <div className="site-scroll-progress-track" aria-hidden="true">
-        <span ref={progressBarRef} className="site-scroll-progress-bar" />
-      </div>
-      <button
-        type="button"
-        onClick={scrollToTop}
-        className={`site-scroll-top-pill ${showTopBtn ? "is-visible" : ""}`}
-        aria-label={`Scroll back to top (${scrollPct}% read)`}
-      >
-        <span className="site-scroll-top-pct">{scrollPct}%</span>
-        <span className="site-scroll-top-icon">
-          <ArrowUp size={15} />
-        </span>
-      </button>
-    </>
+    <div className="site-scroll-progress-track" aria-hidden="true">
+      <span ref={progressBarRef} className="site-scroll-progress-bar" />
+    </div>
   );
 }
 

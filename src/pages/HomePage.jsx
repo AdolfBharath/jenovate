@@ -1,4 +1,4 @@
-import { Sparkles } from "lucide-react";
+import { MessagesSquare, GraduationCap, FolderKanban, Globe2, Sparkles } from "lucide-react";
 import { Link } from "react-router-dom";
 import CommunitySection from "../components/CommunitySection.jsx";
 import CoursesSection from "../components/CoursesSection.jsx";
@@ -22,18 +22,22 @@ function HomePage() {
         <section className="unlox-kpi-strip" aria-label="Jenovate platform highlights">
           <div className="unlox-kpi-grid">
             <div className="unlox-kpi-item">
+              <MessagesSquare aria-hidden="true" strokeWidth={1.8} />
               <strong>1:1</strong>
               <span>Mentor &amp; Career Guidance</span>
             </div>
             <div className="unlox-kpi-item">
+              <GraduationCap aria-hidden="true" strokeWidth={1.8} />
               <strong>40+</strong>
               <span>Industry-Aligned Programs</span>
             </div>
             <div className="unlox-kpi-item">
+              <FolderKanban aria-hidden="true" strokeWidth={1.8} />
               <strong>100%</strong>
               <span>Project-Based Curriculum</span>
             </div>
             <div className="unlox-kpi-item">
+              <Globe2 aria-hidden="true" strokeWidth={1.8} />
               <strong>24/7</strong>
               <span>LMS &amp; Community Access</span>
             </div>

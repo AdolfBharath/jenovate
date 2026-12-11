@@ -68,7 +68,7 @@ function MegaMenu({ isOpen, onClose }) {
         navigate(`/${path.substring(1)}`);
       } else {
         const el = document.getElementById(hash);
-        if (el) el.scrollIntoView({ behavior: "smooth" });
+        if (el) el.scrollIntoView({ behavior: "auto" });
       }
     }
   }

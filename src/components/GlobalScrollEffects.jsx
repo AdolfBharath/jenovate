@@ -1,113 +1,33 @@
-import { useEffect, useRef } from "react";
+import { useEffect } from "react";
 import { useLocation } from "react-router-dom";
 
 function GlobalScrollEffects() {
   const { pathname } = useLocation();
 
   useEffect(() => {
-    const reducedMotion = window.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches;
-    let rafId = 0;
+    if (!("IntersectionObserver" in window)) return undefined;
 
-    const parallaxNodes = Array.from(
-      document.querySelectorAll(
-        ".community-inner, .uncap-ai-showcase-visual, .uncap-featured-device, .career-steps-grid, .alumni-logo-row",
-      ),
-    );
+    const targets = Array.from(document.querySelectorAll("main > section, main > article, footer"))
+      .filter((element) => !element.closest(".hero-shell, .learning-journey-section, .scroll-reveal")
+        && !element.querySelector(".scroll-reveal")
+        && element.getBoundingClientRect().top > window.innerHeight + 64);
 
-    const updateScrollMetrics = () => {
-      rafId = 0;
-      const scrollY = window.scrollY || window.pageYOffset || 0;
-      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
-      const progress = docHeight > 0 ? Math.max(0, Math.min(1, scrollY / docHeight)) : 0;
-
-      document.documentElement.style.setProperty("--page-scroll", progress.toFixed(4));
-      document.documentElement.style.setProperty("--hero-parallax", `${Math.min(72, scrollY * 0.14).toFixed(1)}px`);
-      document.documentElement.style.setProperty("--hero-scale", `${(1 + Math.min(0.06, scrollY * 0.00012)).toFixed(4)}`);
-
-      if (!reducedMotion) {
-        const vh = window.innerHeight || 800;
-        parallaxNodes.forEach((node) => {
-          const rect = node.getBoundingClientRect();
-          const centerOffset = (rect.top + rect.height * 0.5 - vh * 0.5) / vh;
-          const clamped = Math.max(-1, Math.min(1, centerOffset));
-          node.style.setProperty("--scroll-shift", `${(clamped * -18).toFixed(1)}px`);
-        });
+    const observer = new IntersectionObserver((entries) => {
+      for (const entry of entries) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("is-revealed");
+          observer.unobserve(entry.target);
+        }
       }
-    };
+    }, { rootMargin: "0px 0px 64px 0px" });
 
-    const onScroll = () => {
-      if (!rafId) rafId = window.requestAnimationFrame(updateScrollMetrics);
-    };
-
-    updateScrollMetrics();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    window.addEventListener("resize", onScroll, { passive: true });
-
-    if (reducedMotion || !("IntersectionObserver" in window)) {
-      return () => {
-        window.removeEventListener("scroll", onScroll);
-        window.removeEventListener("resize", onScroll);
-        if (rafId) window.cancelAnimationFrame(rafId);
-      };
+    for (const target of targets) {
+      target.classList.add("unlox-scroll-target");
+      observer.observe(target);
     }
-
-    const selector = [
-      "main > section",
-      "main > article",
-      "main section",
-      "footer",
-      ".career-pack-card",
-      ".mentor-card",
-      ".testimonial-card",
-      ".faq-item",
-    ].join(", ");
-
-    const targets = Array.from(document.querySelectorAll(selector)).filter((el) => {
-      if (el.closest(".scroll-reveal")) return false;
-      if (el.closest(".learning-journey-section")) return false;
-      if (el.closest(".hero-shell")) return false;
-      if (el.classList.contains("hero-shell")) return false;
-      return true;
-    });
-
-    targets.forEach((el) => {
-      const rect = el.getBoundingClientRect();
-      if (rect.top < window.innerHeight * 0.88) {
-        el.classList.add("unlox-scroll-target", "is-revealed");
-      } else {
-        el.classList.add("unlox-scroll-target");
-        el.classList.remove("is-revealed");
-      }
-    });
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add("is-revealed");
-            observer.unobserve(entry.target);
-          }
-        });
-      },
-      { threshold: 0.12, rootMargin: "0px 0px -8% 0px" },
-    );
-
-    targets.forEach((el) => {
-      if (!el.classList.contains("is-revealed")) {
-        observer.observe(el);
-      }
-    });
-
-    const safetyTimer = window.setTimeout(() => {
-      targets.forEach((el) => el.classList.add("is-revealed"));
-    }, 2400);
-
     return () => {
-      window.clearTimeout(safetyTimer);
       observer.disconnect();
-      window.removeEventListener("scroll", onScroll);
-      window.removeEventListener("resize", onScroll);
-      if (rafId) window.cancelAnimationFrame(rafId);
+      for (const target of targets) target.classList.remove("unlox-scroll-target", "is-revealed");
     };
   }, [pathname]);
 

@@ -45,13 +45,13 @@ const steps = [
 function LearningJourneySection() {
   const sectionRef = useRef(null);
   const [activeStep, setActiveStep] = useState(0);
-  const [scrollProgress, setScrollProgress] = useState(0);
 
   useEffect(() => {
     const section = sectionRef.current;
     if (!section) return undefined;
 
     let rafId = 0;
+    let lastScrollStep = -1;
 
     const updateFromScroll = () => {
       rafId = 0;
@@ -63,10 +63,14 @@ function LearningJourneySection() {
 
       const raw = -rect.top / scrollableDistance;
       const clamped = Math.max(0, Math.min(1, raw));
-      setScrollProgress(clamped);
+
 
       const nextStep = Math.min(steps.length - 1, Math.floor(clamped * steps.length));
-      setActiveStep((prev) => (prev === nextStep ? prev : nextStep));
+      // A manual choice stays selected until scrolling enters another step.
+      if (nextStep !== lastScrollStep) {
+        lastScrollStep = nextStep;
+        setActiveStep(nextStep);
+      }
     };
 
     const handleScroll = () => {
@@ -88,18 +92,6 @@ function LearningJourneySection() {
   const handleSelectStep = (index) => {
     const bounded = Math.max(0, Math.min(steps.length - 1, index));
     setActiveStep(bounded);
-    const section = sectionRef.current;
-    if (!section || window.innerWidth < 980) return;
-
-    const scrollableDistance = section.offsetHeight - window.innerHeight;
-    if (scrollableDistance <= 40) return;
-
-    const sectionTop = window.scrollY + section.getBoundingClientRect().top;
-    const targetProgress = (bounded + 0.15) / steps.length;
-    window.scrollTo({
-      top: sectionTop + scrollableDistance * Math.min(0.95, targetProgress),
-      behavior: "smooth",
-    });
   };
 
   const step = steps[activeStep];
@@ -110,7 +102,6 @@ function LearningJourneySection() {
       className="learning-journey-section"
       id="learning-journey"
       aria-label="Learning journey"
-      style={{ "--journey-progress": scrollProgress }}
     >
       <div className="learning-journey-sticky">
         <div className="journey-section-intro">
@@ -179,19 +170,20 @@ function LearningJourneySection() {
             </div>
 
             <div className="journey-copy-mask">
-              <h3 className="journey-description" key={activeStep}>{step.description}</h3>
-            </div>
-
-            <ul className="journey-benefit-cards" key={`benefits-${activeStep}`}>
-              {step.benefits.map((benefit, idx) => (
-                <li className="journey-benefit-card" key={benefit} style={{ animationDelay: `${idx * 65}ms` }}>
-                  <span className="journey-benefit-icon">
-                    <CheckCircle2 size={17} />
-                  </span>
-                  <span>{benefit}</span>
-                </li>
+              {steps.map((item, index) => (
+                <div key={item.tag} className="journey-step-copy" aria-hidden={index !== activeStep}>
+                  <h3 className="journey-description">{item.description}</h3>
+                  <ul className="journey-benefit-cards">
+                    {item.benefits.map((benefit) => (
+                      <li className="journey-benefit-card" key={benefit}>
+                        <span className="journey-benefit-icon"><CheckCircle2 size={17} /></span>
+                        <span>{benefit}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
               ))}
-            </ul>
+            </div>
 
             <div className="journey-footer-actions">
               <div className="journey-nav-arrows">

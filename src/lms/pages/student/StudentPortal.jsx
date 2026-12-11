@@ -847,7 +847,7 @@ export default function StudentPortal() {
                         type="button"
                         className="lms-icon-btn"
                         aria-label="Slide left"
-                        onClick={() => sliderRef.current?.scrollBy({ left: -300, behavior: "smooth" })}
+                        onClick={() => sliderRef.current?.scrollBy({ left: -300, behavior: "auto" })}
                       >
                         <ChevronLeft size={16} />
                       </button>
@@ -855,7 +855,7 @@ export default function StudentPortal() {
                         type="button"
                         className="lms-icon-btn"
                         aria-label="Slide right"
-                        onClick={() => sliderRef.current?.scrollBy({ left: 300, behavior: "smooth" })}
+                        onClick={() => sliderRef.current?.scrollBy({ left: 300, behavior: "auto" })}
                       >
                         <ChevronRight size={16} />
                       </button>

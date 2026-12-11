@@ -171,43 +171,61 @@
 
 /* Unlox-style Executive KPI Strip */
 .unlox-kpi-strip {
-  background: #ffffff;
-  border-top: 1px solid #e2e8f0;
-  border-bottom: 1px solid #e2e8f0;
-  padding: 44px clamp(18px, 6vw, 88px);
+  background: linear-gradient(110deg, #f3f8ff, #fff 48%, #f3f8ff);
+  border-block: 1px solid #e1ebf8;
+  padding: clamp(26px, 3vw, 42px) clamp(16px, 5vw, 76px);
 }
 .unlox-kpi-grid {
   max-width: 1180px;
-  margin: 0 auto;
+  margin-inline: auto;
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 24px;
-  text-align: center;
 }
 .unlox-kpi-item {
-  display: flex;
-  flex-direction: column;
+  display: grid;
+  grid-template-columns: auto auto;
   align-items: center;
-  gap: 6px;
+  justify-content: center;
+  gap: 9px 12px;
+  padding-inline: 8px;
+  font-family: var(--jv-font-sans);
+}
+.unlox-kpi-item + .unlox-kpi-item { border-left: 1px solid #d9e5f5; }
+.unlox-kpi-item svg {
+  justify-self: end;
+  width: 36px;
+  height: 36px;
+  padding: 7px;
+  border-radius: 11px;
+  background: #e6f1ff;
+  color: #076bdc;
 }
 .unlox-kpi-item strong {
-  font-family: var(--font-display);
-  font-size: clamp(2.4rem, 4.2vw, 3.8rem);
+  font-family: var(--jv-font-display);
+  font-size: clamp(32px, 3vw, 44px);
   font-weight: 800;
-  line-height: 1;
-  letter-spacing: -0.04em;
-  color: #133759;
+  line-height: 1.12;
+  letter-spacing: -.045em;
+  color: #10294d;
 }
 .unlox-kpi-item span {
-  font-size: 14px;
+  grid-column: 1 / -1;
+  text-align: center;
+  text-wrap: balance;
+  color: #445b78;
+  font-size: clamp(13px, 1vw, 15px);
   font-weight: 600;
-  color: #6c7787;
+  line-height: 1.45;
 }
-@media (max-width: 768px) {
-  .unlox-kpi-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 28px 16px;
-  }
+@media (max-width: 900px) {
+  .unlox-kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 26px; }
+  .unlox-kpi-item:nth-child(odd) { border-left: 0; }
+}
+@media (max-width: 540px) {
+  .unlox-kpi-item { gap: 7px; align-content: start; }
+  .unlox-kpi-item svg { width: 29px; height: 29px; padding: 5px; border-radius: 9px; }
+  .unlox-kpi-item strong { font-size: clamp(25px, 7vw, 32px); }
+  .unlox-kpi-item span { font-size: 12px; }
 }
 
 /* Unlox-style Architectural Border-Divided Feature Columns */

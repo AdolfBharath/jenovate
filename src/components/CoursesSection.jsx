@@ -24,6 +24,12 @@ import { categoryArtwork, programArtwork } from "../data/programArtwork.js";
 import catalogArtwork from "../assets/Build Skills That Move You.webp";
 import "./CoursesSection.css";
 
+// Curate the homepage across disciplines while keeping each catalog rating intact.
+const homepagePrograms = [
+  "artificial-intelligence", "clinical-research-trials", "web-development", "counselling-psychology",
+  "embedded-systems", "robotics", "forensic-psychology", "digital-marketing",
+].map((id) => allCourses.find((course) => course.id === id)).filter(Boolean);
+
 const categoryIcons = {
   "All Courses": Grid2X2,
   "Computer Science & IT": Code2,
@@ -177,7 +183,8 @@ function CoursesSection({ fullPage = false }) {
 
   // On homepage with "All Courses" and no search, show a balanced selection of 8 featured courses
   const displayedCourses = useMemo(() => {
-    const sortedCourses = [...filteredCourses];
+    const showHighlights = !fullPage && activeCategory === "All Courses" && !searchTerm.trim();
+    const sortedCourses = [...(showHighlights ? homepagePrograms : filteredCourses)];
     if (sortOrder === "top-rated") {
       sortedCourses.sort((first, second) => Number(second.rating) - Number(first.rating));
     } else if (sortOrder === "fewest-lessons") {
@@ -186,10 +193,7 @@ function CoursesSection({ fullPage = false }) {
       sortedCourses.sort((first, second) => Number(second.featured) - Number(first.featured));
     }
 
-    if (fullPage || activeCategory !== "All Courses" || searchTerm.trim()) {
-      return sortedCourses;
-    }
-    return sortedCourses.filter((course) => course.featured).slice(0, 8);
+    return sortedCourses;
   }, [fullPage, filteredCourses, activeCategory, searchTerm, sortOrder]);
 
   const hasCourseCarousel = activeCategory !== "All Courses" && displayedCourses.length > 3;
@@ -226,7 +230,7 @@ function CoursesSection({ fullPage = false }) {
       const nextScrollLeft = carousel.scrollLeft + firstCard.getBoundingClientRect().width + gap;
       carousel.scrollTo({
         left: nextScrollLeft >= maxScrollLeft - 2 ? 0 : nextScrollLeft,
-        behavior: "smooth",
+        behavior: "auto",
       });
     }, 3500);
 

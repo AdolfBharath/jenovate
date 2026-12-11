@@ -15,7 +15,7 @@ function ScrollReveal({ children }) {
     }
 
     const rect = element.getBoundingClientRect();
-    if (rect.top < window.innerHeight * 0.86) {
+    if (rect.top < window.innerHeight + 64) {
       setIsVisible(true);
       return undefined;
     }
@@ -27,15 +27,11 @@ function ScrollReveal({ children }) {
           observer.unobserve(entry.target);
         }
       },
-      { threshold: 0.14, rootMargin: "0px 0px -8% 0px" },
+      { threshold: 0, rootMargin: "0px 0px 64px 0px" },
     );
 
     observer.observe(element);
-    const safetyTimer = window.setTimeout(() => setIsVisible(true), 2400);
-    return () => {
-      window.clearTimeout(safetyTimer);
-      observer.disconnect();
-    };
+    return () => observer.disconnect();
   }, []);
 
   return (

@@ -432,7 +432,7 @@ function ProgramPage() {
                 <p className="mt-2 max-w-2xl text-sm leading-6 text-[#4c5c73]">{content.certificateDescription}</p>
               </div>
             </div>
-            <button type="button" onClick={() => document.getElementById("pricing")?.scrollIntoView({ behavior: "smooth" })} className="inline-flex min-h-11 items-center justify-center gap-2 rounded-full border border-[#bfc8d4] bg-white px-5 text-sm font-semibold text-[#086bd8] transition hover:border-[#086bd8]">
+            <button type="button" onClick={() => document.getElementById("pricing")?.scrollIntoView({ behavior: "auto" })} className="inline-flex min-h-11 items-center justify-center gap-2 rounded-full border border-[#bfc8d4] bg-white px-5 text-sm font-semibold text-[#086bd8] transition hover:border-[#086bd8]">
               {content.certificateButton} <ArrowRight size={16} />
             </button>
           </section>
@@ -479,7 +479,7 @@ function ProgramPage() {
                       {plan.features.map((feature) => <li key={feature} className="flex items-start gap-2 text-[11px] leading-[1.55] text-[#404d60] sm:text-xs"><span className="mt-0.5 grid size-4 shrink-0 place-items-center rounded-full bg-[#e8edf3] text-[#30496b]"><Check size={10} strokeWidth={2.7} /></span>{feature}</li>)}
                     </ul>
                     {plan.addOn && <div className="mb-5 flex items-center gap-3 rounded-xl border border-dashed border-[#cbd2dc] bg-[#f8fafc] px-3.5 py-3"><span className="grid size-9 shrink-0 place-items-center rounded-lg bg-white text-[#305389] shadow-sm"><Laptop size={17} /></span><span className="min-w-0"><span className="block text-[8px] font-bold uppercase tracking-[0.13em] text-[#627693]">Optional add-on</span><span className="mt-0.5 block text-[11px] font-semibold text-[#323d4c]">{plan.addOn}</span></span><ArrowRight size={14} className="ml-auto shrink-0 text-[#7a8ca6]" /></div>}
-                    <button type="button" data-lead-intent={`Plan: ${plan.name} / ${course.title}`} onClick={() => { setSelectedPlan(plan.name); setApplicationSubmitted(false); document.getElementById("application")?.scrollIntoView({ behavior: "smooth" }); }} className={`group/register inline-flex min-h-12 items-center justify-center gap-2 rounded-lg px-5 text-sm font-semibold transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#086bd8] focus-visible:ring-offset-2 ${plan.featured ? "bg-[#086bd8] text-white shadow-[0_8px_20px_rgba(6, 107, 216,0.16)] hover:bg-[#0557b5]" : "border border-[#d3d9e2] bg-white text-[#086bd8] hover:border-[#086bd8] hover:bg-[#f2f7ff]"}`}>
+                    <button type="button" data-lead-intent={`Plan: ${plan.name} / ${course.title}`} onClick={() => { setSelectedPlan(plan.name); setApplicationSubmitted(false); document.getElementById("application")?.scrollIntoView({ behavior: "auto" }); }} className={`group/register inline-flex min-h-12 items-center justify-center gap-2 rounded-lg px-5 text-sm font-semibold transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#086bd8] focus-visible:ring-offset-2 ${plan.featured ? "bg-[#086bd8] text-white shadow-[0_8px_20px_rgba(6, 107, 216,0.16)] hover:bg-[#0557b5]" : "border border-[#d3d9e2] bg-white text-[#086bd8] hover:border-[#086bd8] hover:bg-[#f2f7ff]"}`}>
                       {isSelected ? content.selectedPlanLabel : "Register Now"} <ArrowRight size={15} className="transition-transform group-hover/register:translate-x-1" />
                     </button>
                   </article>

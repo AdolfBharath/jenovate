@@ -21,16 +21,13 @@ const otherPartners = [
 ];
 
 function CommunitySection() {
-  const partnerRows = [certificationPartners.slice(0, 6), certificationPartners.slice(6)];
-
   return (
     <section className="community-section" id="about-us" aria-labelledby="community-title">
-      <div className="community-ripple-backdrop" aria-hidden="true">
-        <span className="community-ripple-ring is-ring-4" />
-        <span className="community-ripple-ring is-ring-3" />
-        <span className="community-ripple-ring is-ring-2" />
-        <span className="community-ripple-ring is-ring-1" />
-      </div>
+      <svg className="community-ripple-backdrop" viewBox="0 0 500 500" aria-hidden="true">
+        {[240, 190, 140, 90].map((radius) => (
+          <circle key={radius} cx="250" cy="250" r={radius} vectorEffect="non-scaling-stroke" />
+        ))}
+      </svg>
       <div className="community-inner">
         <header className="community-heading">
           <p className="community-eyebrow">RECOGNITIONS &amp; PARTNERS</p>
@@ -43,29 +40,25 @@ function CommunitySection() {
             <h3>Our Official Certification Partners</h3>
             <span aria-hidden="true"></span>
           </div>
-          <div className="community-partner-marquee" aria-label="Official certification partners">
-            {partnerRows.map((partners, rowIndex) => (
-              <div className={`community-partner-row ${rowIndex === 1 ? "is-reversed" : ""}`} key={rowIndex}>
-                <div className="community-partner-track">
-                  {[0, 1].map((copyIndex) => (
-                    <div className="community-partner-set" role="list" aria-hidden={copyIndex === 1} key={copyIndex}>
-                      {partners.map((partner) => (
-                        <div className="community-partner-mark" role="listitem" key={partner.name}>
-                          {partner.logo ? (
-                            <img src={partner.logo} alt={partner.name} width={140} height={48} loading={copyIndex === 0 ? "eager" : "lazy"} decoding="async" />
-                          ) : (
-                            <span className="google-education-mark" role="img" aria-label={partner.name}>
-                              <strong>G</strong><span>Google<small>for Education</small></span>
-                            </span>
-                          )}
-                        </div>
-                      ))}
+          {[certificationPartners.slice(0, 6), certificationPartners.slice(6)].map((partners, row) => (
+            <div className="community-partner-marquee" key={row}>
+              {[0, 1].map((copy) => (
+                <div className="community-partner-grid" key={copy} aria-hidden={copy === 1} role="list" aria-label="Official certification partners">
+                  {partners.map((partner) => (
+                    <div className="community-partner-mark" role="listitem" key={partner.name}>
+                      {partner.logo ? (
+                        <img src={partner.logo} alt={partner.name} width={140} height={48} decoding="async" />
+                      ) : (
+                        <span className="google-education-mark" role="img" aria-label={partner.name}>
+                          <strong>G</strong><span>Google<small>for Education</small></span>
+                        </span>
+                      )}
                     </div>
                   ))}
                 </div>
-              </div>
-            ))}
-          </div>
+              ))}
+            </div>
+          ))}
         </div>
 
         <div className="community-partner-group is-other-partners">

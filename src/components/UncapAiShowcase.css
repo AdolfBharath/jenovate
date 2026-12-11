@@ -283,18 +283,12 @@
 .uncap-ai-showcase-footer i { width: 2px; height: 2px; border-radius: 50%; background: rgba(255,255,255,.35); }
 
 @media (max-width: 900px) {
-  .uncap-ai-showcase-main { gap: 34px; grid-template-columns: minmax(0,.95fr) minmax(310px,1.05fr); }
-  .uncap-ai-showcase-visual { min-height: 370px; }
-  .uncap-ai-stage { padding-right: 16px; padding-left: 16px; }
-}
-
-@media (max-width: 720px) {
-  .uncap-ai-showcase { padding: 34px 16px; }
-  .uncap-ai-showcase-shell { border-radius: 20px; padding: 31px 24px; }
+  .uncap-ai-showcase { padding: 40px 18px; }
+  .uncap-ai-showcase-shell { border-radius: 20px; padding: 32px 24px; }
   .uncap-ai-showcase-main { gap: 28px; grid-template-columns: minmax(0,1fr); }
-  .uncap-ai-showcase-copy { max-width: 620px; }
-  .uncap-ai-showcase h2 { font-size: clamp(48px, 11vw, 72px); }
-  .uncap-ai-showcase-visual { min-height: 390px; }
+  .uncap-ai-showcase-copy { max-width: 640px; }
+  .uncap-ai-showcase h2 { font-size: clamp(44px, 9vw, 68px); }
+  .uncap-ai-showcase-visual { min-height: 360px; }
   .uncap-ai-roadmap-heading { align-items: start; }
   .uncap-ai-stages { grid-template-columns: minmax(0,1fr); }
   .uncap-ai-stage { padding: 19px 20px 21px; }

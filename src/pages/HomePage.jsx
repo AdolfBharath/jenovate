@@ -17,8 +17,28 @@ import UncapPlansSection from "../components/UncapPlansSection.jsx";
 function HomePage() {
   return (
     <>
-      <main className="home-page min-h-screen bg-[#eff5fe] text-[#10254a]">
+      <main className="home-page min-h-screen bg-[#fafafa] text-[#1e304f]">
         <div className="home-hero-frame"><HeroSection /></div>
+        <section className="unlox-kpi-strip" aria-label="Jenovate platform highlights">
+          <div className="unlox-kpi-grid">
+            <div className="unlox-kpi-item">
+              <strong>1:1</strong>
+              <span>Mentor &amp; Career Guidance</span>
+            </div>
+            <div className="unlox-kpi-item">
+              <strong>40+</strong>
+              <span>Industry-Aligned Programs</span>
+            </div>
+            <div className="unlox-kpi-item">
+              <strong>100%</strong>
+              <span>Project-Based Curriculum</span>
+            </div>
+            <div className="unlox-kpi-item">
+              <strong>24/7</strong>
+              <span>LMS &amp; Community Access</span>
+            </div>
+          </div>
+        </section>
         <ScrollReveal><CommunitySection /></ScrollReveal>
         <ScrollReveal><UncapAiShowcase /></ScrollReveal>
         <ScrollReveal><CoursesSection /></ScrollReveal>

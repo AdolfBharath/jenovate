@@ -45,29 +45,9 @@
   to { opacity: 1; transform: translateY(0) scale(1); }
 }
 
-/* Full-website Unlox-style scroll progress bar, parallax & universal section reveals */
+/* Full-website Unlox-style parallax & universal section reveals */
 html {
   scroll-behavior: smooth;
-}
-.site-scroll-progress-track {
-  position: fixed;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: 4px;
-  z-index: 120;
-  pointer-events: none;
-  background: rgba(3, 115, 255, 0.08);
-}
-.site-scroll-progress-bar {
-  display: block;
-  width: 100%;
-  height: 100%;
-  transform-origin: left center;
-  transform: scaleX(0);
-  background: linear-gradient(90deg, #0373FF 0%, #60A5FA 55%, #6D4AFF 100%);
-  box-shadow: 0 0 12px rgba(3, 115, 255, 0.55);
-  transition: transform 40ms linear;
 }
 .site-scroll-top-pill {
   position: fixed;
@@ -234,12 +214,14 @@ html {
 @media (max-width: 768px) {
   .wrapped-2026-fab {
     left: 12px;
-    bottom: 16px;
-    padding: 8px 14px 8px 10px;
-    font-size: 11.5px;
+    bottom: 14px;
+    padding: 8px 13px 8px 10px;
+    font-size: 11px;
   }
-  #root:has(.wrapped-2026-fab) .site-scroll-top-pill {
-    bottom: 68px;
+}
+@media (max-width: 359px) {
+  .wrapped-2026-fab {
+    bottom: 70px;
   }
 }
 @media (prefers-reduced-motion: reduce) {

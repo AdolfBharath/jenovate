@@ -76,7 +76,7 @@ function CourseCard({ course, index }) {
             alt=""
             width={400}
             height={240}
-            loading={index < 4 ? "eager" : "lazy"}
+            loading={index < 2 ? "eager" : "lazy"}
             decoding="async"
             onError={() => setImageFailed(true)}
             className="absolute inset-0 h-full w-full object-cover"

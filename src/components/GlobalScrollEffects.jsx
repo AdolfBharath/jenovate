@@ -3,7 +3,6 @@ import { useLocation } from "react-router-dom";
 
 function GlobalScrollEffects() {
   const { pathname } = useLocation();
-  const progressBarRef = useRef(null);
 
   useEffect(() => {
     const reducedMotion = window.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches;
@@ -21,9 +20,6 @@ function GlobalScrollEffects() {
       const docHeight = document.documentElement.scrollHeight - window.innerHeight;
       const progress = docHeight > 0 ? Math.max(0, Math.min(1, scrollY / docHeight)) : 0;
 
-      if (progressBarRef.current) {
-        progressBarRef.current.style.transform = `scaleX(${progress})`;
-      }
       document.documentElement.style.setProperty("--page-scroll", progress.toFixed(4));
       document.documentElement.style.setProperty("--hero-parallax", `${Math.min(72, scrollY * 0.14).toFixed(1)}px`);
       document.documentElement.style.setProperty("--hero-scale", `${(1 + Math.min(0.06, scrollY * 0.00012)).toFixed(4)}`);
@@ -115,11 +111,7 @@ function GlobalScrollEffects() {
     };
   }, [pathname]);
 
-  return (
-    <div className="site-scroll-progress-track" aria-hidden="true">
-      <span ref={progressBarRef} className="site-scroll-progress-bar" />
-    </div>
-  );
+  return null;
 }
 
 export default GlobalScrollEffects;

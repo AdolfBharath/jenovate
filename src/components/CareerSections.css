@@ -139,7 +139,8 @@
 .career-proof-points span { display: inline-flex; align-items: center; gap: 9px; white-space: nowrap; font-weight: 550; }
 .career-proof-points svg { color: #dfc47c; }
 @media (max-width: 1000px) {
-  .career-steps-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .career-steps-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .alumni-logo-row { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .career-final-cta { grid-template-columns: 1fr; }
   .career-proof-points { display: flex; flex-wrap: wrap; gap: 12px 20px; }
 }
@@ -165,4 +166,167 @@
   .learner-stories-row { overflow-x: auto; }
   .learner-stories-track { width: max-content; animation: none; }
   .learner-stories-set[aria-hidden="true"] { display: none; }
+}
+
+
+/* Unlox-style Executive KPI Strip */
+.unlox-kpi-strip {
+  background: #ffffff;
+  border-top: 1px solid #e2e8f0;
+  border-bottom: 1px solid #e2e8f0;
+  padding: 44px clamp(18px, 6vw, 88px);
+}
+.unlox-kpi-grid {
+  max-width: 1180px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 24px;
+  text-align: center;
+}
+.unlox-kpi-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+.unlox-kpi-item strong {
+  font-family: var(--font-display);
+  font-size: clamp(2.4rem, 4.2vw, 3.8rem);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.04em;
+  color: #133759;
+}
+.unlox-kpi-item span {
+  font-size: 14px;
+  font-weight: 600;
+  color: #6c7787;
+}
+@media (max-width: 768px) {
+  .unlox-kpi-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 28px 16px;
+  }
+}
+
+/* Unlox-style Architectural Border-Divided Feature Columns */
+.career-steps-grid.is-architectural {
+  gap: 0;
+  border-top: 1px solid #e2e8f0;
+  border-bottom: 1px solid #e2e8f0;
+  border-left: 1px solid #e2e8f0;
+  border-radius: 16px;
+  overflow: hidden;
+  background: #ffffff;
+}
+.career-steps-grid.is-architectural .career-step-card {
+  border: none;
+  border-right: 1px solid #e2e8f0;
+  border-radius: 0;
+  box-shadow: none;
+  padding: 28px 22px;
+}
+.career-steps-grid.is-architectural .career-step-card:hover {
+  transform: none;
+  background: linear-gradient(to bottom, #ffffff 10%, rgba(158, 201, 255, 0.34));
+  box-shadow: none;
+}
+@media (max-width: 1000px) {
+  .career-steps-grid.is-architectural {
+    border-left: none;
+    gap: 12px;
+    border-top: none;
+    border-bottom: none;
+    background: transparent;
+  }
+  .career-steps-grid.is-architectural .career-step-card {
+    border: 1px solid #e2e8f0;
+    border-radius: 14px;
+  }
+}
+
+/* Unlox-style Comparison Table */
+.unlox-comparison-wrap {
+  max-width: 920px;
+  margin: 64px auto 0;
+}
+.unlox-comparison-head {
+  text-align: center;
+  margin-bottom: 24px;
+}
+.unlox-comparison-head h3 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(26px, 3vw, 34px);
+  font-weight: 800;
+  color: #1e304f;
+}
+.unlox-comparison-table-shell {
+  border-radius: 16px;
+  border: 1px solid #cbd5e1;
+  overflow: hidden;
+  background: #ffffff;
+  box-shadow: 0 14px 36px rgba(15, 23, 42, 0.05);
+}
+.unlox-comparison-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+.unlox-comparison-table thead tr {
+  background: #0373ff;
+  color: #ffffff;
+}
+.unlox-comparison-table th {
+  padding: 16px 20px;
+  font-size: 13.5px;
+  font-weight: 700;
+}
+.unlox-comparison-table th:not(:first-child),
+.unlox-comparison-table td:not(:first-child) {
+  text-align: center;
+  width: 180px;
+}
+.unlox-comparison-table tbody tr {
+  border-top: 1px solid #e2e8f0;
+}
+.unlox-comparison-table tbody tr:nth-child(even) {
+  background: rgba(29, 29, 31, 0.035);
+}
+.unlox-comparison-table td {
+  padding: 15px 20px;
+  font-size: 14.5px;
+  font-weight: 600;
+  color: #1e304f;
+}
+.unlox-cmp-yes {
+  display: inline-grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: rgba(3, 115, 255, 0.12);
+  color: #0373ff;
+}
+.unlox-cmp-no {
+  display: inline-grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: rgba(100, 116, 139, 0.12);
+  color: #64748b;
+}
+@media (max-width: 640px) {
+  .unlox-comparison-table th:not(:first-child),
+  .unlox-comparison-table td:not(:first-child) {
+    width: auto;
+    padding: 12px 10px;
+  }
+  .unlox-comparison-table td:first-child,
+  .unlox-comparison-table th:first-child {
+    padding: 12px 12px;
+    font-size: 13px;
+  }
 }

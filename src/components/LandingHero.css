@@ -26,10 +26,11 @@
   background: linear-gradient(20deg, #101d3deb, #101d3d48 48%, transparent 74%);
 }
 @media (max-width: 980px) {
-  .home-hero-frame .hero-shell { grid-template-rows: auto 80px auto auto auto; }
-  .home-hero-frame .visual-panel { grid-row: 4; }
+  .home-hero-frame .hero-shell { grid-template-rows: auto 72px auto auto auto; min-height: auto; }
+  .home-hero-frame .content-panel { min-height: auto !important; padding-top: 12px; padding-bottom: 18px; }
+  .home-hero-frame .visual-panel { grid-row: 4; padding: 8px 16px 12px; }
   .home-hero-frame .hero-footer { grid-row: 5; }
-  .home-hero-frame .hero-copy { padding-top: 14px; }
+  .home-hero-frame .hero-copy { padding-top: 10px; }
 }
 
 /* The sky occupies the full hero, behind its navigation, copy and media. */
@@ -43,9 +44,9 @@
 .home-hero-frame .hero-shell {
   position: relative;
   overflow: hidden;
-  background: radial-gradient(ellipse at 82% -10%, #a7ccff 0%, transparent 48%),
-    radial-gradient(ellipse at 70% 56%, #eff5ff 10%, transparent 66%),
-    linear-gradient(142deg, #e7f0ff, #fff 42%, #e6efff 84%, #c2dafa);
+  background: radial-gradient(ellipse at 82% -10%, rgba(145, 194, 255, 0.34) 0%, transparent 48%),
+    radial-gradient(ellipse at 18% 90%, rgba(219, 234, 254, 0.45) 0%, transparent 52%),
+    linear-gradient(180deg, #ffffff 0%, #f8fbff 60%, #ffffff 100%);
 }
 .home-hero-frame .hero-shell::before,
 .home-hero-frame .hero-shell::after {

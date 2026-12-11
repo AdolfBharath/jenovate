@@ -1,7 +1,7 @@
 import creativeArtwork from "../assets/Stay Curious · Keep Growing.webp";
 
 const unsplashPhoto = (photoId) =>
-  `https://images.unsplash.com/${photoId}?auto=format&fit=crop&w=640&q=75&fm=webp`;
+  `https://images.unsplash.com/${photoId}?auto=format&fit=crop&w=440&q=65&fm=webp`;
 
 export const programArtwork = {
   "artificial-intelligence": unsplashPhoto("photo-1677442136019-21780ecad995"),

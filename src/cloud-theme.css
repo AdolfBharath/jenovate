@@ -1,12 +1,12 @@
-/* Clean, light-themed editorial surfaces for Jenovate */
+/* Clean, Unlox-inspired executive SaaS surfaces for Jenovate */
 :root {
   --sky-paper: #ffffff;
-  --sky-mist: #f4f8fd;
-  --sky-line: #dce6f4;
-  --sky-ink: #0f2342;
-  --sky-muted: #465c77;
-  --sky-night: #0c1d38;
-  --sky-wash: #f7faff;
+  --sky-mist: #fafafa;
+  --sky-line: #e2e8f0;
+  --sky-ink: #1e304f;
+  --sky-muted: #6c7787;
+  --sky-night: #07132a;
+  --sky-wash: #fafafa;
 }
 
 .home-page .community-section,
@@ -27,11 +27,11 @@
 }
 
 .career-final-cta {
-  background: linear-gradient(112deg, #0c264d, #086bd8 78%, #1d5bc4);
+  background: linear-gradient(112deg, #07132a, #0373ff 78%, #1d5bc4);
 }
 
 .uncap-lead-field:focus,
 .lead-capture-field:focus {
-  border-color: var(--brand);
-  box-shadow: 0 0 0 3px rgb(8 107 216 / 12%);
+  border-color: #0373ff;
+  box-shadow: 0 0 0 3px rgb(3 115 255 / 12%);
 }

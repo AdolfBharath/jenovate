@@ -4,9 +4,9 @@ import WhatsAppIcon from "./WhatsAppIcon.jsx";
 import { companyInfo, getWhatsAppUrl } from "../data/jenovateData.js";
 import "./FloatingSocialRail.css";
 
-function FloatingSocialRail() {
+function FloatingSocialRail({ inline = false }) {
   return (
-    <aside className="floating-social-rail" aria-label="Quick contact and tools">
+    <aside className={inline ? "floating-social-rail home-inline-tools" : "floating-social-rail"} aria-label="Quick contact and tools">
       <Link
         to="/resume-builder"
         className="floating-social-booking"

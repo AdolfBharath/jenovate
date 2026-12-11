@@ -210,7 +210,7 @@ function HeroSection() {
                 }
                 if (event.key === "Escape") setSearchOpen(false);
               }}
-              placeholder="Search courses or skills..."
+              placeholder="Search courses"
               aria-label="Search for a course"
               aria-autocomplete="list"
               aria-expanded={searchOpen}

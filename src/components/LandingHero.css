@@ -151,3 +151,40 @@
   .hero-copy .hero-program-actions a { flex: 1 1 auto; font-size: 13px; padding-inline: 10px; }
   .hero-program-actions { gap: 8px; }
 }
+
+.home-inline-callback, .home-quick-actions .home-inline-tools { display: none; }
+
+@media (max-width: 760px) {
+  .home-hero-frame .hero-shell { grid-template-rows: auto 0 auto auto auto; }
+  .home-hero-frame .hero-copy { padding: 16px 18px 18px; }
+  .home-hero-frame .review-line { margin-bottom: 12px; }
+  .home-hero-frame .hero-rating-caption { letter-spacing: .07em; }
+  .home-hero-frame .hero-program-actions { margin-top: 16px; }
+  .home-hero-frame .visual-panel { padding: 4px 16px 12px; }
+  .home-hero-frame .search-control input { font-size: 16px; padding-inline: 8px; }
+  .home-hero-frame .search-submit-button { width: 44px; height: 44px; }
+  .home-hero-frame .ac-trigger-btn { min-width: 44px; min-height: 44px; }
+  #root:has(.home-quick-actions) > .floating-social-rail,
+  #root:has(.home-quick-actions) .uncap-callback-bar { display: none; }
+  #root:has(.home-quick-actions) { padding-bottom: 0; }
+  .home-quick-actions {
+    display: flex; align-items: center; justify-content: center; flex-wrap: wrap;
+    gap: 10px; padding: 16px; background: #f6f9ff;
+  }
+  .home-inline-callback {
+    position: static; display: inline-flex; width: auto; height: auto; min-height: 44px;
+    align-items: center; justify-content: center; gap: 6px; padding: 8px 12px;
+    border-radius: 12px; box-shadow: none; font-size: 12px;
+  }
+  .home-inline-callback { background: #133660; color: white; font-weight: 700; }
+  .home-quick-actions .home-inline-tools {
+    position: static; display: flex; flex-direction: row; align-items: center;
+    justify-content: center; flex-basis: 100%; gap: 8px; transform: none;
+  }
+  .home-inline-tools .floating-social-links { padding: 0; }
+  .home-inline-tools :is(.floating-social-booking,.floating-social-links a) { width: 44px; height: 44px; }
+}
+@media (max-width: 440px) {
+  .home-hero-frame .ac-trigger-btn { padding-inline: 8px; }
+  .home-hero-frame .ac-trigger-label { display: none; }
+}

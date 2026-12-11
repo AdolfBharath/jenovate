@@ -6,6 +6,7 @@ import AlumniPartnersSection from "../components/AlumniPartnersSection.jsx";
 import CareerFinalCta from "../components/CareerFinalCta.jsx";
 import CareerStepsSection from "../components/CareerStepsSection.jsx";
 import UncapAiShowcase from "../components/UncapAiShowcase.jsx";
+import FloatingSocialRail from "../components/FloatingSocialRail.jsx";
 import HeroSection from "../components/HeroSection.jsx";
 import LearningJourneySection from "../components/LearningJourneySection.jsx";
 import LearnerStoriesSection from "../components/LearnerStoriesSection.jsx";
@@ -19,6 +20,12 @@ function HomePage() {
     <>
       <main className="home-page min-h-screen bg-[#fafafa] text-[#1e304f]">
         <div className="home-hero-frame"><HeroSection /></div>
+        <div className="home-quick-actions">
+          <button className="home-inline-callback" type="button" onClick={() => window.dispatchEvent(new CustomEvent("uncap:open-lead-prompt", { detail: { source: "Callback request" } }))}>
+            Request a callback
+          </button>
+          <FloatingSocialRail inline />
+        </div>
         <section className="unlox-kpi-strip" aria-label="Jenovate platform highlights">
           <div className="unlox-kpi-grid">
             <div className="unlox-kpi-item">

@@ -10,7 +10,6 @@ const staticPaths = [
   "/mentors",
   "/testimonials",
   "/contact",
-  "/campus-ambassador",
   "/courses",
   "/courses/uncap-ai-systems-engineer",
   "/career-packs",

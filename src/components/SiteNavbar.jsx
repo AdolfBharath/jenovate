@@ -25,7 +25,6 @@ const desktopLinks = [
   { label: "Courses", to: "/courses" },
   { label: "Launchpad", to: "/launchpad" },
   { label: "Mentors", to: "/mentors" },
-  { label: "Campus Ambassador", to: "/campus-ambassador" },
   { label: "About Us", to: "/about" },
   { label: "Contact", to: "/contact" },
 ];
@@ -147,11 +146,6 @@ function SiteNavbar() {
               <Link onClick={closeMenu} to="/resume-builder" className="site-drawer-link">
                 <span className="site-drawer-icon is-green"><FileText size={18} /></span>
                 <span className="site-drawer-link-copy"><strong>Resume Builder</strong><small>Create and download an ATS-friendly resume</small></span>
-                <ChevronRight size={17} />
-              </Link>
-              <Link onClick={closeMenu} to="/campus-ambassador" className="site-drawer-link">
-                <span className="site-drawer-icon is-lilac"><GraduationCap size={18} /></span>
-                <span className="site-drawer-link-copy"><strong>Campus Ambassador</strong><small>Lead your campus with Jenovate</small></span>
                 <ChevronRight size={17} />
               </Link>
               <Link onClick={closeMenu} to="/testimonials" className="site-drawer-link">

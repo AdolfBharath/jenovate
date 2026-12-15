@@ -19,6 +19,7 @@ import {
   PanelsTopLeft,
   Menu,
   Search,
+  Sparkles,
   Star,
   X,
 } from "lucide-react";
@@ -116,143 +117,38 @@ function HeroSection() {
   }
 
   return (
-    <div className="hero-shell mx-auto overflow-hidden" id="home">
-      <LandingSky />
-      <section className="visual-panel relative overflow-hidden" aria-label="Jenovate learning media">
-        <div className="absolute inset-0 visual-grain" aria-hidden="true" />
-        <div
-          className="slide-photo-container slide-image-motion"
-        >
-          {playPreviewVideo ? (
-            <video
-              className="slide-photo-img hero-loop-video"
-              src={heroLoopVideo}
-              poster={heroPoster}
-              aria-label="Jenovate learning program preview video"
-              muted
-              autoPlay
-              loop
-              playsInline
-              preload="none"
-            />
-          ) : (
-            <OptimizedImage
-              className="slide-photo-img"
-              src={heroPoster}
-              alt="Students building practical career skills with Jenovate"
-              width={1200}
-              height={900}
-              priority
-              decoding="sync"
-            />
-          )}
-          <button
-            type="button"
-            onClick={() => setPlayPreviewVideo((current) => !current)}
-            className="absolute right-4 top-4 z-20 inline-flex items-center gap-1.5 rounded-full border border-white/30 bg-[#0f2342]/75 px-3.5 py-1.5 text-[11px] font-bold text-white backdrop-blur-md transition hover:bg-[#086bd8]"
-            aria-pressed={playPreviewVideo}
-          >
-            {playPreviewVideo ? "Show image" : "Play preview"}
-          </button>
-          <div className="hero-visual-note" aria-hidden="true">
-          <span className="hero-visual-note-kicker">JENOVATE / LEARNING IN ACTION</span>
-          <span className="hero-visual-note-title">Learn by doing.<br />Build with <em>purpose.</em></span>
-            <span className="hero-visual-note-meta"><span /> Guided lessons <i /> Hands-on projects</span>
-          </div>
-        </div>
-      </section>
-
-      <section className="content-panel relative flex min-h-[650px] flex-col px-5 pb-6 pt-5 sm:px-8 sm:pb-8 sm:pt-6 xl:px-10">
-        <header className="topbar flex items-center justify-between gap-3">
+    <div className="hero-shell unlox-hero-shell mx-auto overflow-hidden" id="home">
+      <section className="content-panel unlox-hero-content relative flex flex-col px-5 pb-6 pt-4 sm:px-8 sm:pb-8 sm:pt-5 xl:px-10">
+        <header className="topbar unlox-topbar flex items-center justify-between gap-4">
           <Link className="brand-lockup inline-flex shrink-0 items-center" to="/" aria-label="Jenovate home">
-            <JenovateLogo className="h-12 w-auto max-w-[190px] object-contain object-left" />
+            <JenovateLogo className="h-11 w-auto max-w-[180px] object-contain object-left" />
           </Link>
-          <div
-            className="search-control relative flex min-w-0 flex-1 items-center rounded-xl border border-[#dfe4ea] bg-white"
-            onBlur={(event) => {
-              if (!event.currentTarget.contains(event.relatedTarget)) {
-                setSearchOpen(false);
-              }
-            }}
-          >
-            <AllCoursesMegaMenu
-              currentCategory={category}
-              onSelectCategory={(catName) => {
-                setCategory(catName);
-                if (catName !== "All Courses") {
-                  setQuery(catName);
-                }
-              }}
-            />
-            <span className="search-divider" />
-            <Search size={16} className="ml-3 shrink-0 text-[#596d86]" aria-hidden="true" />
-            <input
-              id="home-course-search"
-              value={query}
-              onChange={(event) => { setQuery(event.target.value); setActiveSearchIndex(-1); setSearchOpen(true); }}
-              onFocus={() => { setSearchOpen(true); }}
-              onKeyDown={(event) => {
-                if (event.key === "ArrowDown" && suggestions.length) {
-                  event.preventDefault();
-                  setActiveSearchIndex((current) => (current + 1) % suggestions.length);
-                }
-                if (event.key === "ArrowUp" && suggestions.length) {
-                  event.preventDefault();
-                  setActiveSearchIndex((current) => (current <= 0 ? suggestions.length - 1 : current - 1));
-                }
-                if (event.key === "Enter") {
-                  const selected = activeSearchIndex >= 0 ? suggestions[activeSearchIndex] : query.trim() ? suggestions[0] : null;
-                  if (selected) {
-                    handleSelectSuggestion(selected);
-                  } else {
-                    handleSearchSubmit();
-                  }
-                }
-                if (event.key === "Escape") setSearchOpen(false);
-              }}
-              placeholder="Search courses"
-              aria-label="Search for a course"
-              aria-autocomplete="list"
-              aria-expanded={searchOpen}
-              aria-controls="home-search-results"
-              aria-activedescendant={activeSearchIndex >= 0 ? `home-search-option-${activeSearchIndex}` : undefined}
-              className="min-w-0 flex-1 bg-transparent px-3 py-3 text-[14px] outline-none placeholder:text-[#687a90]"
-            />
-            {query && <button type="button" className="search-clear-button" onClick={() => { setQuery(""); setActiveSearchIndex(-1); setSearchOpen(true); }} aria-label="Clear course search"><X size={15} /></button>}
-            <button type="button" className="search-submit-button" onClick={handleSearchSubmit} aria-label="Search courses"><ArrowRight size={17} /></button>
-            {searchOpen && (
-              <div id="home-search-results" className="search-suggestions absolute left-0 right-0 top-[calc(100%+8px)] z-30 rounded-2xl border border-[#dfe4ea] bg-white p-2.5 shadow-2xl" role="listbox" aria-label={query ? "Search suggestions" : "Popular searches"}>
-                <p className="search-suggestions-heading">{query ? "Suggested matches" : "Popular searches"}</p>
-                {suggestions.length ? suggestions.map((item, index) => (
-                  <button
-                    id={`home-search-option-${index}`}
-                    key={`${item.type}-${item.label}`}
-                    type="button"
-                    role="option"
-                    aria-selected={activeSearchIndex === index}
-                    className={`search-suggestion ${activeSearchIndex === index ? "is-active" : ""}`}
-                    onMouseDown={(event) => event.preventDefault()}
-                    onMouseEnter={() => setActiveSearchIndex(index)}
-                    onClick={() => handleSelectSuggestion(item)}
-                  >
-                    <span className="search-suggestion-copy"><strong>{item.label}</strong><small>{item.type === "category" ? "Browse learning field" : item.category.replace(/ Programs$/, "")}</small></span>
-                    <ArrowRight size={15} />
-                  </button>
-                )) : <p className="search-no-results">No matches yet. Try a course title or learning field.</p>}
-                <button type="button" onMouseDown={(event) => event.preventDefault()} onClick={handleSearchSubmit} className="search-all-results">
-                  {query.trim() ? `Search all programs for “${query.trim()}”` : "Browse all programs"}<ArrowRight size={14} />
-                </button>
-              </div>
-            )}
-          </div>
-          <div className="relative flex items-center gap-2.5">
+
+          <nav className="unlox-top-nav hidden lg:flex items-center gap-1" aria-label="Primary navigation">
+            <Link to="/courses" className="unlox-nav-item">Programs</Link>
+            <Link to="/career-packs" className="unlox-nav-item">Career Packs</Link>
+            <Link to="/launchpad" className="unlox-nav-item">Launchpad</Link>
+            <Link to="/mentors" className="unlox-nav-item">Mentors</Link>
+            <Link to="/wrapped/2026" className="unlox-nav-item">
+              2026 Wrapped <span className="unlox-nav-new">(New)</span>
+            </Link>
+            <Link to="/about" className="unlox-nav-item">About</Link>
+          </nav>
+
+          <div className="relative flex items-center gap-2.5 shrink-0">
             <Link
               to="/lms/login"
-              className="hidden sm:inline-flex min-h-[44px] shrink-0 whitespace-nowrap items-center gap-1.5 rounded-full border border-[#c5d6ec] bg-white px-4 text-[13px] font-bold text-[#086bd8] transition hover:border-[#0373FF] hover:bg-[#edf4ff]"
+              className="inline-flex min-h-[40px] shrink-0 whitespace-nowrap items-center gap-1.5 rounded-lg bg-[#0373FF] px-4 text-[13px] font-bold text-white shadow-[0_6px_18px_rgba(3,115,255,0.25)] transition hover:bg-[#0066FF]"
             >
               LMS Login
             </Link>
-            <button ref={menuButtonRef} className="menu-button" onClick={() => setMenuOpen(!menuOpen)} aria-expanded={menuOpen} aria-controls="main-navigation-drawer" aria-label={menuOpen ? "Close menu" : "Open menu"}>
+            <Link
+              to="/launchpad"
+              className="hidden sm:inline-flex min-h-[40px] shrink-0 whitespace-nowrap items-center rounded-lg border border-[#cbd5e1] bg-white px-4 text-[13px] font-bold text-[#1E304F] transition hover:border-[#0373FF] hover:text-[#0373FF]"
+            >
+              Join Launchpad
+            </Link>
+            <button ref={menuButtonRef} className="menu-button lg:hidden" onClick={() => setMenuOpen(!menuOpen)} aria-expanded={menuOpen} aria-controls="main-navigation-drawer" aria-label={menuOpen ? "Close menu" : "Open menu"}>
               <span>Menu</span>{menuOpen ? <X size={17} /> : <Menu size={17} />}
             </button>
           </div>
@@ -350,14 +246,6 @@ function HeroSection() {
                   </span>
                   <ChevronRight size={18} className="text-[#687a90] transition group-hover:translate-x-0.5 group-hover:text-[#086bd8]" />
                 </Link>
-                <Link onClick={() => setMenuOpen(false)} to="/campus-ambassador" className="group flex min-h-16 items-center gap-3.5 rounded-2xl border border-transparent px-3.5 transition hover:border-[#e1e6ee] hover:bg-[#f0f3f8] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#086bd8]">
-                  <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-[#ebf3fd] text-[#086bd8]"><GraduationCap size={20} /></span>
-                  <span className="min-w-0 flex-1">
-                    <span className="block text-[15.5px] font-bold text-[#10254a]">Campus Ambassador</span>
-                    <span className="mt-0.5 block text-[13px] text-[#596d86]">Bring career learning to your campus</span>
-                  </span>
-                  <ChevronRight size={18} className="text-[#687a90] transition group-hover:translate-x-0.5 group-hover:text-[#086bd8]" />
-                </Link>
                 <Link onClick={() => setMenuOpen(false)} to="/about" className="group flex min-h-16 items-center gap-3.5 rounded-2xl border border-transparent px-3.5 transition hover:border-[#e1e6ee] hover:bg-[#f0f3f8] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#086bd8]">
                   <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-[#eaf0f4] text-[#345b73]"><Info size={20} /></span>
                   <span className="min-w-0 flex-1">
@@ -380,14 +268,43 @@ function HeroSection() {
           document.body,
         )}
 
-        <div className="hero-copy slide-content-motion">
-          <div className="review-line mb-5 flex items-center gap-2.5">
+        <div className="hero-copy unlox-hero-centered slide-content-motion">
+          <div className="relative mb-3 inline-flex flex-wrap items-center justify-center gap-2 rounded-full border border-[#f59e0b]/45 bg-gradient-to-r from-[#fffbeb] via-[#ffffff] to-[#eff6ff] px-4 py-1.5 text-[12px] font-bold text-[#92400e] shadow-[0_6px_18px_rgba(245,158,11,0.14)]">
+            <Sparkles size={13} className="text-[#d97706]" />
+            <span>Christmas &amp; New Year Offer: <strong className="text-[#0373FF]">Flat ₹1,000 OFF</strong> on all programs</span>
+            <Link to="/courses" className="ml-1 inline-flex items-center gap-1 text-[#0373FF] underline underline-offset-2">
+              View Offer <ArrowRight size={12} />
+            </Link>
+            <svg className="festive-pill-ticks" viewBox="0 0 28 24" width="22" height="19" aria-hidden="true">
+              <path d="M4,18 L10,6 M13,20 L22,12 M18,23 L26,20" stroke="#DC2626" strokeWidth="2.4" strokeLinecap="round" />
+            </svg>
+          </div>
+          <div className="review-line mb-5 flex items-center justify-center gap-2.5">
             <span className="rating-pill"><Star size={13} fill="currentColor" />{slide.rating}</span>
             <span className="hero-rating-caption">{slide.eyebrow}</span>
           </div>
-          <h1 className="max-w-[720px] font-display text-[clamp(2.6rem,4.4vw,4.3rem)] font-extrabold leading-[1.12] tracking-[-0.045em] text-[#10254a]">{slide.headlineTop}<br /><span className="hero-headline-accent">{slide.headlineBottom}</span></h1>
-          <p className="mt-5 max-w-[600px] text-[16px] leading-[1.7] text-[#54657d] sm:text-[17px]">{slide.description}</p>
-          <div className="hero-program-actions mt-8">
+          <h1 className="festive-hero-h1 max-w-[820px] font-display text-[clamp(2.3rem,4.8vw,4.35rem)] font-bold leading-[1.08] tracking-[-0.04em] text-[#1E304F]">
+            <span className="relative inline-block">
+              <img
+                src="/festive/santa-hat.png"
+                alt=""
+                aria-hidden="true"
+                className="festive-santa-hat"
+                width="62"
+                height="54"
+              />
+              {slide.headlineTop}
+            </span>
+            <br />
+            <span className="hero-headline-accent relative inline-block">
+              {slide.headlineBottom}
+              <svg className="festive-next-swash" viewBox="0 0 180 14" preserveAspectRatio="none" aria-hidden="true">
+                <path d="M4,9 Q90,2 176,8" fill="none" stroke="#0373FF" strokeWidth="3.2" strokeLinecap="round" />
+              </svg>
+            </span>
+          </h1>
+          <p className="mt-5 max-w-[640px] text-[16px] leading-[1.68] text-[#6C7787] sm:text-[18px]">{slide.description}</p>
+          <div className="hero-program-actions mt-7 justify-center">
             <Link id="course-cta" className="primary-button group" to="/courses">
               {slide.primaryCta} <ArrowRight size={18} className="transition-transform group-hover:translate-x-1" />
             </Link>
@@ -401,17 +318,174 @@ function HeroSection() {
               {slide.secondaryCta}
             </a>
           </div>
-        </div>
 
-        <footer className="hero-footer">
-          <span className="hero-footer-index" aria-hidden="true">01</span>
-          <p className="hero-footer-copy">
-            <span>THE Jenovate APPROACH</span>
-            {slide.noteTop} {slide.noteBottom}
-          </p>
-          <span className="hero-footer-tag"><BookOpen size={15} /> LEARN · BUILD · GROW</span>
-        </footer>
+          <div
+            className="search-control unlox-hero-search relative mt-6 flex w-full max-w-[600px] items-center rounded-full border border-[#dbe4f0] bg-white"
+            onBlur={(event) => {
+              if (!event.currentTarget.contains(event.relatedTarget)) {
+                setSearchOpen(false);
+              }
+            }}
+          >
+            <AllCoursesMegaMenu
+              currentCategory={category}
+              onSelectCategory={(catName) => {
+                setCategory(catName);
+                if (catName !== "All Courses") {
+                  setQuery(catName);
+                }
+              }}
+            />
+            <span className="search-divider" />
+            <Search size={16} className="ml-3 shrink-0 text-[#596d86]" aria-hidden="true" />
+            <input
+              id="home-course-search"
+              value={query}
+              onChange={(event) => { setQuery(event.target.value); setActiveSearchIndex(-1); setSearchOpen(true); }}
+              onFocus={() => { setSearchOpen(true); }}
+              onKeyDown={(event) => {
+                if (event.key === "ArrowDown" && suggestions.length) {
+                  event.preventDefault();
+                  setActiveSearchIndex((current) => (current + 1) % suggestions.length);
+                }
+                if (event.key === "ArrowUp" && suggestions.length) {
+                  event.preventDefault();
+                  setActiveSearchIndex((current) => (current <= 0 ? suggestions.length - 1 : current - 1));
+                }
+                if (event.key === "Enter") {
+                  const selected = activeSearchIndex >= 0 ? suggestions[activeSearchIndex] : query.trim() ? suggestions[0] : null;
+                  if (selected) {
+                    handleSelectSuggestion(selected);
+                  } else {
+                    handleSearchSubmit();
+                  }
+                }
+                if (event.key === "Escape") setSearchOpen(false);
+              }}
+              placeholder="Search courses or skills..."
+              aria-label="Search for a course"
+              aria-autocomplete="list"
+              aria-expanded={searchOpen}
+              aria-controls="home-search-results"
+              aria-activedescendant={activeSearchIndex >= 0 ? `home-search-option-${activeSearchIndex}` : undefined}
+              className="min-w-0 flex-1 bg-transparent px-3 py-3 text-[14px] outline-none placeholder:text-[#687a90]"
+            />
+            {query && <button type="button" className="search-clear-button" onClick={() => { setQuery(""); setActiveSearchIndex(-1); setSearchOpen(true); }} aria-label="Clear course search"><X size={15} /></button>}
+            <button type="button" className="search-submit-button" onClick={handleSearchSubmit} aria-label="Search courses"><ArrowRight size={17} /></button>
+            {searchOpen && (
+              <div id="home-search-results" className="search-suggestions absolute left-0 right-0 top-[calc(100%+8px)] z-30 rounded-2xl border border-[#dfe4ea] bg-white p-2.5 text-left shadow-2xl" role="listbox" aria-label={query ? "Search suggestions" : "Popular searches"}>
+                <p className="search-suggestions-heading">{query ? "Suggested matches" : "Popular searches"}</p>
+                {suggestions.length ? suggestions.map((item, index) => (
+                  <button
+                    id={`home-search-option-${index}`}
+                    key={`${item.type}-${item.label}`}
+                    type="button"
+                    role="option"
+                    aria-selected={activeSearchIndex === index}
+                    className={`search-suggestion ${activeSearchIndex === index ? "is-active" : ""}`}
+                    onMouseDown={(event) => event.preventDefault()}
+                    onMouseEnter={() => setActiveSearchIndex(index)}
+                    onClick={() => handleSelectSuggestion(item)}
+                  >
+                    <span className="search-suggestion-copy"><strong>{item.label}</strong><small>{item.type === "category" ? "Browse learning field" : item.category.replace(/ Programs$/, "")}</small></span>
+                    <ArrowRight size={15} />
+                  </button>
+                )) : <p className="search-no-results">No matches yet. Try a course title or learning field.</p>}
+                <button type="button" onMouseDown={(event) => event.preventDefault()} onClick={handleSearchSubmit} className="search-all-results">
+                  {query.trim() ? `Search all programs for “${query.trim()}”` : "Browse all programs"}<ArrowRight size={14} />
+                </button>
+              </div>
+            )}
+          </div>
+
+          <div className="mt-4 flex flex-wrap items-center justify-center gap-2" aria-label="Popular career tracks">
+            {[
+              { label: "AI & Data Science", category: "Computer Science & IT" },
+              { label: "Embedded & IoT", category: "Electronics & Communication Engineering" },
+              { label: "Design & Creative", category: "Creative & Design Programs" },
+              { label: "Business & Finance", category: "Business & Finance Programs" },
+            ].map((track) => (
+              <Link
+                key={track.label}
+                to={`/courses?category=${encodeURIComponent(track.category)}`}
+                className="inline-flex items-center gap-1.5 rounded-full border border-[#e2e8f0] bg-white/90 px-3.5 py-1.5 text-[12px] font-semibold text-[#475569] shadow-sm transition hover:border-[#0373FF] hover:text-[#0373FF]"
+              >
+                <span>{track.label}</span>
+                <ArrowRight size={12} />
+              </Link>
+            ))}
+          </div>
+        </div>
       </section>
+
+      <section className="visual-panel unlox-hero-showcase relative" aria-label="Jenovate learning media">
+        <div className="slide-photo-container slide-image-motion">
+          {playPreviewVideo ? (
+            <video
+              className="slide-photo-img hero-loop-video"
+              src={heroLoopVideo}
+              poster={heroPoster}
+              aria-label="Jenovate learning program preview video"
+              muted
+              autoPlay
+              loop
+              playsInline
+              preload="none"
+            />
+          ) : (
+            <OptimizedImage
+              className="slide-photo-img"
+              src={heroPoster}
+              alt="Students building practical career skills with Jenovate"
+              width={1200}
+              height={900}
+              priority
+              decoding="sync"
+            />
+          )}
+          <button
+            type="button"
+            onClick={() => setPlayPreviewVideo((current) => !current)}
+            className="absolute right-4 top-4 z-20 inline-flex items-center gap-1.5 rounded-full border border-white/30 bg-[#0f2342]/75 px-3.5 py-1.5 text-[11px] font-bold text-white backdrop-blur-md transition hover:bg-[#0373FF]"
+            aria-pressed={playPreviewVideo}
+          >
+            {playPreviewVideo ? "Show image" : "Play preview"}
+          </button>
+          <div className="hero-visual-note" aria-hidden="true">
+            <span className="hero-visual-note-kicker">JENOVATE / LEARNING IN ACTION</span>
+            <span className="hero-visual-note-title">Learn by doing.<br />Build with <em>purpose.</em></span>
+            <span className="hero-visual-note-meta"><span /> Guided lessons <i /> Hands-on projects</span>
+          </div>
+        </div>
+      </section>
+
+      {/* Festive Winter Landscape, Snowflakes, Gift Box & Lit Trees */}
+      <div className="festive-snowfall" aria-hidden="true">
+        <span /><span /><span /><span /><span /><span /><span /><span />
+      </div>
+      <div className="festive-winter-floor" aria-hidden="true">
+        <svg className="festive-snow-hills" viewBox="0 0 1440 160" preserveAspectRatio="none">
+          <path d="M0,78 C240,18 460,126 760,64 C1040,8 1240,104 1440,56 L1440,160 L0,160 Z" fill="#F0F7FF" opacity="0.95" />
+          <path d="M0,108 C320,56 580,148 920,92 C1180,48 1320,120 1440,94 L1440,160 L0,160 Z" fill="#FFFFFF" />
+        </svg>
+
+        <img
+          src="/festive/gift-box.png"
+          alt=""
+          className="festive-gift-decor"
+          width="174"
+          height="83"
+          loading="lazy"
+        />
+        <img
+          src="/festive/christmas-trees.png"
+          alt=""
+          className="festive-trees-decor"
+          width="215"
+          height="137"
+          loading="lazy"
+        />
+      </div>
     </div>
   );
 }

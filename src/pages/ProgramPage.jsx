@@ -11,11 +11,13 @@ import {
   Clock3,
   Download,
   FileText,
+  Gift,
   GraduationCap,
   Lightbulb,
   ListChecks,
   Laptop,
   Rocket,
+  Sparkles,
   Star,
   Target,
   UsersRound,
@@ -35,6 +37,7 @@ const defaultProgramPlans = [
   {
     name: "Jenovate Job Bridge Edge",
     description: "Career-focused, project-based learning",
+    originalPrice: "₹9,999/-",
     price: "₹8,999/-",
     features: [
       "40+ live sessions with top industry mentors",
@@ -52,6 +55,7 @@ const defaultProgramPlans = [
   {
     name: "Jenovate Career Accelerator",
     description: "More expert guidance and hands-on practice",
+    originalPrice: "₹12,999/-",
     price: "₹11,999/-",
     features: [
       "40+ live sessions with top industry mentors",
@@ -447,7 +451,23 @@ function ProgramPage() {
               <p className="mx-auto mt-4 max-w-2xl text-sm leading-6 text-[#716c76] sm:text-base">{content.pricingDescription}</p>
               <p className="mt-4 inline-flex items-center gap-2 text-[11px] font-semibold text-[#5a5260]"><Check size={14} className="text-[#324e76]" />Clear one-time pricing <span className="text-[#b6c0ce]">·</span> Choose the level of support that fits you</p>
             </div>
-            <div className="mt-9 grid items-stretch gap-5 lg:grid-cols-2 lg:gap-6">
+            <div className="festive-program-callout mx-auto max-w-4xl" role="note" aria-label="Christmas and New Year Offer">
+              <div className="festive-program-callout-left">
+                <span className="festive-program-icon"><Gift size={19} /></span>
+                <div>
+                  <strong className="block text-[14px] font-extrabold text-[#1E304F]">
+                    Christmas &amp; New Year Offer — Flat ₹1,000 OFF Applied!
+                  </strong>
+                  <span className="text-[12.5px] text-[#475569]">
+                    Regular fee increased by ₹1,000 and discounted by ₹1,000 for the festive season.
+                  </span>
+                </div>
+              </div>
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-[#0373FF] px-3.5 py-1.5 text-[11.5px] font-extrabold text-white shadow-[0_6px_16px_rgba(3,115,255,0.28)]">
+                <Sparkles size={13} /> SAVE ₹1,000 TODAY
+              </span>
+            </div>
+            <div className="mt-7 grid items-stretch gap-5 lg:grid-cols-2 lg:gap-6">
               {plans.map((plan) => {
                 const isSelected = activePlan === plan.name;
                 return (
@@ -466,8 +486,15 @@ function ProgramPage() {
                     </div>
                     <div className="mt-5 flex flex-wrap items-end justify-between gap-3 rounded-xl border border-[#e9f2ff] bg-[#f9fafc] px-4 py-3.5">
                       <div>
-                        <span className="block text-[8px] font-bold uppercase tracking-[0.15em] text-[#5f738f]">Program fee</span>
-                        <strong className="mt-1 block font-display text-3xl font-bold tracking-tight text-[#182231] sm:text-4xl">{plan.price}</strong>
+                        <span className="inline-flex items-center gap-1 rounded-full bg-[#0373FF]/10 px-2 py-0.5 text-[9px] font-extrabold uppercase tracking-[0.12em] text-[#0373FF]">
+                          Christmas &amp; New Year Offer · Save ₹1,000
+                        </span>
+                        <div className="mt-1.5 flex items-baseline gap-2.5">
+                          <strong className="font-display text-3xl font-bold tracking-tight text-[#182231] sm:text-4xl">{plan.price}</strong>
+                          {plan.originalPrice && (
+                            <span className="text-sm font-semibold text-[#64748b] line-through">{plan.originalPrice}</span>
+                          )}
+                        </div>
                       </div>
                       <span className="mb-1 inline-flex items-center gap-1.5 rounded-full border border-[#dee3e9] bg-white px-2.5 py-1.5 text-[9px] font-semibold text-[#4d5d73]"><BadgeCheck size={13} className="text-[#34527d]" /> One-time payment</span>
                     </div>

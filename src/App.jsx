@@ -3,7 +3,6 @@ import { Navigate, Route, Routes, useLocation } from "react-router-dom";
 import CareerPackPage from "./pages/CareerPackPage.jsx";
 import CareerPacksPage from "./pages/CareerPacksPage.jsx";
 import AboutPage from "./pages/AboutPage.jsx";
-import CampusAmbassadorPage from "./pages/CampusAmbassadorPage.jsx";
 import ContactPage from "./pages/ContactPage.jsx";
 import CoursesPage from "./pages/CoursesPage.jsx";
 import HomePage from "./pages/HomePage.jsx";
@@ -12,6 +11,8 @@ import LaunchpadPage from "./pages/LaunchpadPage.jsx";
 import MentorsPage from "./pages/MentorsPage.jsx";
 import RouteMetadata from "./components/RouteMetadata.jsx";
 import FloatingSocialRail from "./components/FloatingSocialRail.jsx";
+import FestiveOfferBanner from "./components/FestiveOfferBanner.jsx";
+import FestiveSnowfall from "./components/FestiveSnowfall.jsx";
 import GlobalScrollEffects from "./components/GlobalScrollEffects.jsx";
 import LeadCapturePrompt from "./components/LeadCapturePrompt.jsx";
 import ProgramPage from "./pages/ProgramPage.jsx";
@@ -48,6 +49,8 @@ function PublicChrome() {
   if (pathname.startsWith("/wrapped")) return <GlobalScrollEffects />;
   return (
     <>
+      <FestiveOfferBanner />
+      <FestiveSnowfall />
       <GlobalScrollEffects />
       <FloatingSocialRail />
       <LeadCapturePrompt />
@@ -65,7 +68,6 @@ function App() {
         <Routes>
           <Route path="/" element={<HomePage />} />
           <Route path="/about" element={<AboutPage />} />
-          <Route path="/campus-ambassador" element={<CampusAmbassadorPage />} />
           <Route path="/launchpad" element={<LaunchpadPage />} />
           <Route path="/mentors" element={<MentorsPage />} />
           <Route path="/testimonials" element={<TestimonialsPage />} />

@@ -43,6 +43,12 @@ function UncapPlansSection() {
           <div className="uncap-plans-tier-grid">
             {launchpadPlans.map((plan) => {
               const displayPrice = currency === "INR" ? plan.priceInr : plan.priceUsd;
+              const numericInr = Number(String(plan.priceInr || "").replace(/[^\d]/g, "")) || 0;
+              const numericUsd = Number(String(plan.priceUsd || "").replace(/[^\d]/g, "")) || 0;
+              const anchorPrice =
+                currency === "INR"
+                  ? `₹${(numericInr + 1000).toLocaleString("en-IN")}`
+                  : `$${numericUsd + 12}`;
               const whatsappUrl = getWhatsAppUrl(
                 `Hi Jenovate team, I want to get started with ${plan.fullName} (${displayPrice}).`,
               );
@@ -76,7 +82,13 @@ function UncapPlansSection() {
                   </div>
 
                   <div className="uncap-tier-price-box">
-                    <span className="uncap-tier-price">{displayPrice}</span>
+                    <div className="mb-1.5 inline-flex items-center gap-1 rounded-full bg-[#0373FF]/12 px-2.5 py-0.5 text-[10.5px] font-extrabold tracking-wide text-[#0373FF]">
+                      Christmas &amp; New Year · ₹1,000 OFF
+                    </div>
+                    <div className="flex items-baseline gap-2.5">
+                      <span className="uncap-tier-price">{displayPrice}</span>
+                      <span className="text-sm font-semibold opacity-60 line-through">{anchorPrice}</span>
+                    </div>
                     <span className="mt-1.5 block text-xs font-semibold text-[#596d86]">
                       {plan.duration} · {plan.tracksCount} · {plan.projectsCount}
                     </span>

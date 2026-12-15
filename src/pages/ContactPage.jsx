@@ -135,7 +135,6 @@ function ContactPage() {
                   className={inputClass}
                 >
                   <option>Courses &amp; Launchpad</option>
-                  <option>Campus Ambassador</option>
                   <option>Mentorship</option>
                   <option>Payment &amp; Rescheduling</option>
                   <option>Other Inquiry</option>

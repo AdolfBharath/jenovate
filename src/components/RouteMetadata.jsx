@@ -30,10 +30,6 @@ const staticMetadata = {
     title: "Contact Us | Jenovate",
     description: "Contact Jenovate in Bengaluru or chat with our advisors on WhatsApp (+91 9579598632).",
   },
-  "/campus-ambassador": {
-    title: "Campus Ambassador Program | Jenovate",
-    description: "Represent Jenovate at your college, build leadership experience, and help your student community discover career-focused learning.",
-  },
   "/courses": {
     title: "Online Courses and Career Programs | Jenovate",
     description: "Explore Jenovate online courses in technology, engineering, business, finance, and creative fields. Find a practical program for your next career step.",

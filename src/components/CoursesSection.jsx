@@ -106,6 +106,15 @@ function CourseCard({ course, index }) {
           <span>{course.level}</span>
           <span>{course.tasks} Tasks</span>
         </p>
+        <div className="mt-3 flex items-center justify-between gap-2 rounded-lg bg-[#f8fbff] px-2.5 py-1.5 border border-[#e2ecfa]">
+          <div className="flex items-baseline gap-1.5">
+            <strong className="text-[14px] font-extrabold text-[#1E304F]">₹8,999</strong>
+            <span className="text-[11px] font-medium text-[#94A3B8] line-through">₹9,999</span>
+          </div>
+          <span className="rounded-full bg-[#0373FF]/10 px-2 py-0.5 text-[10px] font-extrabold text-[#0373FF] whitespace-nowrap">
+            ₹1,000 OFF
+          </span>
+        </div>
         <div className="course-card-footer">
           <span className="course-rating">
             <Star size={13} fill="currentColor" />

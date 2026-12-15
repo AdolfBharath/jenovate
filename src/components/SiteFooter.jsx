@@ -93,7 +93,6 @@ function SiteFooter() {
           <nav className="jv-footer-col" aria-label="Jenovate Programs">
             <h3>Programs</h3>
             <Link to="/launchpad">Career Launchpad</Link>
-            <Link to="/campus-ambassador">Campus Ambassador</Link>
             <Link to="/career-packs">Career Packs</Link>
             <Link to="/courses/uncap-ai-systems-engineer">AI Systems Engineer</Link>
           </nav>

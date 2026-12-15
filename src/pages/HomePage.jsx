@@ -4,6 +4,7 @@ import CommunitySection from "../components/CommunitySection.jsx";
 import CoursesSection from "../components/CoursesSection.jsx";
 import AlumniPartnersSection from "../components/AlumniPartnersSection.jsx";
 import CareerFinalCta from "../components/CareerFinalCta.jsx";
+import CareerRoadmapWidget from "../components/CareerRoadmapWidget.jsx";
 import CareerStepsSection from "../components/CareerStepsSection.jsx";
 import UncapAiShowcase from "../components/UncapAiShowcase.jsx";
 import FloatingSocialRail from "../components/FloatingSocialRail.jsx";
@@ -56,6 +57,7 @@ function HomePage() {
         <ScrollReveal><UncapPlansSection /></ScrollReveal>
         <ScrollReveal><LearningJourneySection /></ScrollReveal>
         <ScrollReveal><CareerStepsSection /></ScrollReveal>
+        <ScrollReveal><CareerRoadmapWidget /></ScrollReveal>
         <ScrollReveal><MentorsSection /></ScrollReveal>
         <ScrollReveal><LearnerStoriesSection /></ScrollReveal>
         <ScrollReveal><AlumniPartnersSection /></ScrollReveal>

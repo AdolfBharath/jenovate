@@ -1,10 +1,8 @@
-import officialLogo from "../../logo/logonew.png";
-
 export const brandAssets = {
-  logo: officialLogo,
+  logo: "/jenovate-festive-logo.png",
   logoAlt: "Jenovate",
   logoWidth: 180,
-  logoHeight: 46,
+  logoHeight: 68,
   favicon: "/favicon.png",
   brandName: "Jenovate",
   legalEntity: "Jenosphere Digital Learning LLP",

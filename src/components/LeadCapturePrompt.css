@@ -61,6 +61,7 @@
 .uncap-callback-trigger:hover { transform: translateY(-1px); box-shadow: 0 5px 14px #263e8b40; }
 .uncap-callback-trigger:focus-visible { outline: 3px solid #266ed1; outline-offset: 3px; }
 .uncap-lead-overlay {
+  grid-template-columns: minmax(0, 1fr);
   position: fixed;
   z-index: 130;
   inset: 0;
@@ -73,6 +74,7 @@
 }
 
 .uncap-lead-dialog {
+  min-width: 0;
   position: relative;
   width: min(100%, 474px);
   max-height: calc(100dvh - 40px);
@@ -227,11 +229,12 @@
   .uncap-lead-banner { min-height: 142px; padding: 14px 14px; }
   .uncap-lead-banner-image { width: 42%; object-position: 47% center; }
   .uncap-lead-banner-image-shade { background: linear-gradient(90deg,rgba(39,20,45,.02) 0%,rgba(48,22,55,.18) 29%,#1b2c45 47%,rgba(49,25,56,.85) 100%),linear-gradient(0deg,rgba(40,18,46,.25),transparent 60%); }
-  .uncap-lead-banner-brand { top: 10px; left: 9px; gap: 5px; padding: 3px 5px; }
-  .uncap-lead-banner-brand > span { width: 21px; height: 21px; }
-  .uncap-lead-banner-brand > span svg { width: 15px; }
-  .uncap-lead-banner-brand b { font-size: 8px; }
-  .uncap-lead-banner-brand i { display: none; }
+  .uncap-lead-banner-brand { top: auto; bottom: 9px; left: 9px; max-width: 36%; }
+  .uncap-lead-banner-brand > .jv-brand-logo-badge { min-width: 0; max-width: 100%; }
+  .uncap-lead-banner-brand img { min-width: 0; max-width: 100%; object-fit: contain; }
+  .uncap-lead-form, .uncap-lead-form > label { grid-template-columns: minmax(0, 1fr); }
+  .uncap-lead-form :is(label, input, select, .uncap-lead-select-wrap) { min-width: 0; max-width: 100%; }
+  .uncap-lead-form :is(input:not([type="checkbox"]), select) { font-size: 16px; }
   .uncap-lead-banner-copy { width: 57%; max-width: 250px; margin-top: 23px; }
   .uncap-lead-banner-copy h3 { font-size: 18px; }
   .uncap-lead-content { padding: 15px 19px calc(16px + env(safe-area-inset-bottom)); }

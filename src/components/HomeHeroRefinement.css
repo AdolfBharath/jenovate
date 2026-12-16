@@ -13,7 +13,7 @@
 .home-page .festive-winter-floor {
   position: relative;
   width: 100%;
-  height: clamp(110px, 13vw, 164px);
+  height: clamp(142px, 16vw, 218px);
   flex: none;
   background: linear-gradient(transparent, #eff7ff 60%, white);
 }
@@ -23,19 +23,19 @@
   inset: 0;
   z-index: 4;
   background:
-    radial-gradient(ellipse min(17vw, 114px) 10% at calc(8% + min(16vw, 78px)) 88%, #e2effdc9, transparent),
-    radial-gradient(ellipse min(19vw, 122px) 10% at calc(92% - min(18.5vw, 88px)) 88%, #dfedffc9, transparent);
+    radial-gradient(ellipse min(17vw, 114px) 10% at calc(6% + min(19vw, 101px)) 88%, #e2effdc9, transparent),
+    radial-gradient(ellipse min(19vw, 122px) 10% at calc(94% - min(21vw, 110px)) 88%, #dfedffc9, transparent);
 }
 .home-page .festive-winter-floor img {
   bottom: 12%;
-  height: 80%;
+  height: 85%;
   object-fit: contain;
   object-position: bottom;
   filter: saturate(.85) brightness(1.06) drop-shadow(0 4px 6px #486b9b26);
   mask-image: linear-gradient(black 90%, transparent 100%);
 }
-.home-page .festive-winter-floor .festive-gift-decor { width: min(32vw, 156px); height: 68%; left: 8%; }
-.home-page .festive-trees-decor { width: min(37vw, 176px); right: 8%; }
+.home-page .festive-winter-floor .festive-gift-decor { width: min(38vw, 202px); height: 65%; bottom: 7%; left: 6%; }
+.home-page .festive-trees-decor { width: min(42vw, 220px); right: 6%; }
 .home-page .home-hero-frame .topbar.unlox-topbar {
   min-height: 82px; padding: 16px clamp(24px, 4vw, 72px);
   background: #ffffffed; border-bottom: 1px solid #e6edf5;

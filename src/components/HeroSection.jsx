@@ -461,7 +461,7 @@ function HeroSection() {
         </svg>
 
         <img
-          src="/festive/presents.webp"
+          src="/festive/blue-gift.webp"
           alt=""
           className="festive-gift-decor"
           width="174"

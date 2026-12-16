@@ -461,7 +461,7 @@ function HeroSection() {
         </svg>
 
         <img
-          src="/festive/gift-box.png"
+          src="/festive/presents.svg"
           alt=""
           className="festive-gift-decor"
           width="174"
@@ -469,7 +469,7 @@ function HeroSection() {
           loading="lazy"
         />
         <img
-          src="/festive/christmas-trees.png"
+          src="/festive/pines.svg"
           alt=""
           className="festive-trees-decor"
           width="215"

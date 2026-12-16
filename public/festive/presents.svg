@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 126">
+<defs>
+<linearGradient id="ruby" x2=".8" y2="1"><stop stop-color="#ff6056"/><stop offset=".5" stop-color="#de2233"/><stop offset="1" stop-color="#a30926"/></linearGradient>
+<linearGradient id="ice" x2=".3" y2="1"><stop stop-color="white"/><stop offset="1" stop-color="#bcd6f8"/></linearGradient>
+<linearGradient id="gold"><stop stop-color="#e38b25"/><stop offset=".45" stop-color="#ffed99"/><stop offset="1" stop-color="#f9ac36"/></linearGradient>
+<g id="box">
+<rect x="4" y="28" width="86" height="67" rx="4" fill="currentColor"/>
+<path d="M4 30H90V44L4 39Z" fill="#162955" opacity=".17"/>
+<rect y="21" width="94" height="16" rx="3" fill="url(#ice)"/>
+<path d="M38 21H56V95H38Z" fill="url(#ruby)"/>
+<path d="M47 20C12 22 12 -7 31 3Q39 7 47 20C55 -1 73 -6 74 8Q74 20 47 20Z" fill="none" stroke="url(#ruby)" stroke-width="7"/>
+<rect x="40" y="14" width="14" height="10" rx="4" fill="url(#ruby)"/>
+</g></defs>
+<ellipse cx="90" cy="113" rx="85" ry="8" fill="#a5c7eb" opacity=".36"/>
+<g transform="translate(32 12)"><use href="#box" color="#99bff2"/></g>
+<g transform="translate(106 53) scale(.65)"><use href="#box" color="#2365cb"/><path d="M38 21H56V95H38Z" fill="url(#gold)"/></g>
+<g transform="translate(9 67) scale(.5)"><use href="#box" color="#e72a38"/><path d="M38 21H56V95H38Z" fill="url(#gold)"/></g>
+</svg>

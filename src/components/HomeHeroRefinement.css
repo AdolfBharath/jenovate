@@ -17,14 +17,14 @@
   flex: none;
 }
 .home-page .festive-winter-floor img {
-  bottom: 10%;
-  max-height: 82%;
+  bottom: 12%;
+  height: 80%;
   object-fit: contain;
   object-position: bottom;
   filter: drop-shadow(0 5px 8px #24477814);
 }
-.home-page .festive-gift-decor { width: min(32vw, 174px); left: 7%; }
-.home-page .festive-trees-decor { width: min(37vw, 205px); right: 7%; }
+.home-page .festive-gift-decor { width: min(32vw, 156px); left: 8%; }
+.home-page .festive-trees-decor { width: min(37vw, 176px); right: 8%; }
 .home-page .home-hero-frame .topbar.unlox-topbar {
   min-height: 82px; padding: 16px clamp(24px, 4vw, 72px);
   background: #ffffffed; border-bottom: 1px solid #e6edf5;

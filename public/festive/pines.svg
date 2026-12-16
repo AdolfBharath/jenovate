@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 144">
+<defs>
+<linearGradient id="pine" x2=".9" y2=".4"><stop stop-color="#408e94"/><stop offset=".55" stop-color="#166172"/><stop offset="1" stop-color="#103956"/></linearGradient>
+<linearGradient id="snow" x2=".3" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#a3ccf2"/></linearGradient>
+<radialGradient id="light"><stop stop-color="#fffde6"/><stop offset=".28" stop-color="#ffe389"/><stop offset="1" stop-color="#ffb32a" stop-opacity="0"/></radialGradient>
+<g id="tier">
+<path d="M0 0Q-17 34 -50 54Q-30 61 -16 57Q0 66 16 57Q31 61 50 54Q17 34 0 0" fill="url(#pine)"/>
+<path d="M0 0Q-17 29 -50 54Q-38 58 -22 48Q-25 55 -13 50L-2 44Q9 55 18 49Q31 56 30 51Q44 58 50 54Q17 34 0 0" fill="url(#snow)"/>
+<circle cx="-22" cy="44" r="8" fill="url(#light)"/><circle cx="19" cy="42" r="8" fill="url(#light)"/><circle cy="51" r="7" fill="url(#light)"/>
+</g>
+<g id="tree">
+<rect x="-6" y="99" width="12" height="28" rx="3" fill="#654339"/>
+<use href="#tier" y="54"/><use href="#tier" transform="translate(0 36) scale(.83)"/><use href="#tier" transform="translate(0 19) scale(.65)"/><use href="#tier" transform="translate(0 2) scale(.48 .63)"/>
+</g></defs>
+<ellipse cx="90" cy="133" rx="82" ry="7" fill="#a5c7eb" opacity=".4"/>
+<use href="#tree" transform="translate(46 46) scale(.68)"/>
+<use href="#tree" transform="translate(113 6)"/>
+</svg>

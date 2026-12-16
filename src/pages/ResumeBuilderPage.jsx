@@ -45,13 +45,13 @@ function ResumeLanding() {
     <div className="min-h-screen bg-[#eff2f6] text-slate-900">
       <SiteNavbar />
       <main>
-        <section className="overflow-hidden bg-[#1b2a22] text-white">
+        <section className="overflow-hidden bg-gradient-to-br from-[#0b214a] to-[#11488e] text-white">
           <div className="mx-auto grid max-w-[1440px] items-center gap-10 px-5 pr-16 py-10 sm:px-9 sm:pr-24 sm:py-14 lg:grid-cols-[.95fr_1.05fr] lg:gap-14 lg:px-16 lg:pr-16 lg:py-16">
             <div className="max-w-3xl">
-              <p className="inline-flex items-center gap-2 text-[10px] font-bold uppercase tracking-[0.19em] text-sky-200"><span className="h-px w-7 bg-lime-300" />Jenovate / RESUME STUDIO</p>
+              <p className="inline-flex items-center gap-2 text-[10px] font-bold uppercase tracking-[0.19em] text-sky-200"><span className="h-px w-7 bg-sky-300" />Jenovate / RESUME STUDIO</p>
               <h1 className="mt-5 font-display text-4xl font-semibold leading-[1.08] sm:text-5xl lg:text-[58px]">Your next opportunity<br /><span className="text-sky-200">starts on one page.</span></h1>
               <p className="mt-5 max-w-xl text-sm leading-7 text-white/75 sm:text-base">Create a polished, ATS-friendly resume with guided prompts and a live preview. Your experience deserves to stand out.</p>
-              <a href="#resume-plans" className="mt-8 inline-flex min-h-12 items-center gap-3 rounded-md bg-lime-300 px-5 text-sm font-bold text-slate-950 transition hover:bg-lime-200">Build your resume <ArrowRight size={17} /></a>
+              <a href="#resume-plans" className="mt-8 inline-flex min-h-12 items-center gap-3 rounded-md bg-[#0865dc] px-5 text-sm font-bold text-white transition hover:bg-[#0754b8]">Build your resume <ArrowRight size={17} /></a>
               <div className="mt-7 flex flex-wrap gap-x-5 gap-y-2 text-[11px] font-medium text-white/75">
                 <span className="inline-flex items-center gap-2"><ShieldCheck size={15} className="text-sky-200" /> ATS-conscious layouts</span>
                 <span className="inline-flex items-center gap-2"><FileCheck2 size={15} className="text-sky-200" /> Live resume preview</span>
@@ -60,8 +60,8 @@ function ResumeLanding() {
             <div className="relative mx-auto w-full max-w-[620px]">
               <div className="relative h-[300px] overflow-hidden rounded-2xl sm:h-[390px] lg:h-[420px]">
                 <img src={heroPhoto} alt="A young professional looking ahead in a city business district" className="h-full w-full object-cover object-[40%_center]" />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#122018]/55 via-transparent to-transparent" />
-                <div className="absolute bottom-5 left-5 rounded-full border border-white/25 bg-[#17251e]/70 px-4 py-2 text-[10px] font-semibold tracking-wide text-white backdrop-blur-sm sm:bottom-7 sm:left-7">
+                <div className="absolute inset-0 bg-gradient-to-t from-[#081e40]/55 via-transparent to-transparent" />
+                <div className="absolute bottom-5 left-5 rounded-full border border-white/25 bg-[#102950]/70 px-4 py-2 text-[10px] font-semibold tracking-wide text-white backdrop-blur-sm sm:bottom-7 sm:left-7">
                   YOUR EXPERIENCE. YOUR NEXT MOVE.
                 </div>
               </div>
@@ -77,7 +77,7 @@ function ResumeLanding() {
                   <div className="h-1 w-11/12 rounded-full bg-slate-200" />
                   <div className="h-1 w-4/5 rounded-full bg-slate-200" />
                 </div>
-                <div className="mt-4 flex items-center gap-2 border-t border-slate-100 pt-3 text-[9px] font-semibold text-slate-600"><Sparkles size={13} className="text-amber-500" /> Clear, confident, career-ready</div>
+                <div className="mt-4 flex items-center gap-2 border-t border-slate-100 pt-3 text-[9px] font-semibold text-slate-600"><Sparkles size={13} className="text-blue-500" /> Clear, confident, career-ready</div>
               </div>
             </div>
           </div>

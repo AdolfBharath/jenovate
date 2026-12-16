@@ -1,0 +1,106 @@
+/* Homepage composition: calm background, clear hierarchy and unobstructed controls. */
+.home-page .home-hero-frame .hero-shell.unlox-hero-shell {
+  background: linear-gradient(to bottom, transparent 40%, #deebff 94%),
+    radial-gradient(ellipse 48% 48% at 50% 26%, #e3efff 5%, #ddebffcc 54%, transparent 100%),
+    radial-gradient(ellipse at 0% 35%, #c5e9ff, transparent 54%),
+    linear-gradient(120deg, #d4e5ff, #e2efff 45%, #bfcefa);
+  padding-bottom: clamp(76px, 6vw, 84px);
+}
+.home-page .home-hero-frame .hero-shell::before,
+.home-page .home-hero-frame .hero-shell::after,
+.home-page .festive-next-swash,
+.home-page .festive-snowfall { display: none; }
+@media (max-width: 1100px) {
+  .home-page .home-hero-frame .hero-shell.unlox-hero-shell { padding-bottom: 112px; }
+  .home-page .festive-winter-floor { height: 115px; }
+  .home-page .festive-gift-decor { width: min(32vw, 150px); left: 4%; bottom: 12px; }
+  .home-page .festive-trees-decor { width: min(37vw, 175px); right: 4%; bottom: 10px; }
+}
+.home-page .home-hero-frame .topbar.unlox-topbar {
+  min-height: 82px; padding: 16px clamp(24px, 4vw, 72px);
+  background: #ffffffed; border-bottom: 1px solid #e6edf5;
+}
+.home-page .brand-lockup img { max-width: 140px; max-height: 46px; object-fit: contain; }
+.home-page .unlox-nav-item { padding: 8px 11px; font-size: 13px; }
+.home-page .unlox-nav-new { font-size: 10px; padding: 3px 5px; border-radius: 5px; background: #edf4ff; }
+.home-page .hero-copy.unlox-hero-centered { max-width: 900px; margin-top: 60px; padding: 0 24px; }
+.home-page .hero-copy .review-line { margin-bottom: clamp(26px, 3vw, 46px); }
+.home-page .hero-copy h1 { margin: 0; font-size: clamp(44px, 4.8vw, 4.8rem); line-height: .99; letter-spacing: -.065em; color: #102446; }
+.home-page .hero-copy .festive-santa-hat {
+  width: .83em;
+  max-width: none;
+  height: auto;
+  top: auto;
+  bottom: calc(1cap - .19em);
+  left: .015em;
+  transform: none;
+  filter: drop-shadow(0 .025em .025em #10244630);
+}
+.festive-initial {
+  display: inline-block;
+  height: 1cap;
+  line-height: 1cap;
+}
+.home-page .hero-copy > p { max-width: 610px; margin-top: 24px; font-size: 17px; line-height: 1.75; color: #62728a; }
+.home-page .hero-program-actions { margin-top: 28px; }
+.home-page .hero-program-actions a { min-height: 48px; border-radius: 10px; padding-inline: 23px; font-size: 14px; }
+.home-page .hero-program-actions .primary-button { box-shadow: 0 5px 12px #0373ff20; }
+.home-page .hero-program-actions .free-course-button { border-color: #dce4ee; }
+.home-page .unlox-hero-search { margin-top: 28px; min-height: 58px; border-radius: 14px; box-shadow: 0 8px 28px #173a7010; border-color: #e0e8f2; }
+.home-page .home-quick-actions { display: flex; align-items: center; justify-content: center; gap: 12px; padding: 16px 24px 24px; background: #fff; }
+.home-page .home-inline-callback { display: inline-flex; align-items: center; justify-content: center; min-height: 42px; padding: 10px 18px; border: 1px solid #dce4ee; border-radius: 9px; background: #fff; color: #244467; font-size: 13px; font-weight: 650; cursor: pointer; }
+.home-page .home-inline-callback:hover { border-color: #0373ff; color: #0373ff; }
+#root:has(.home-page) .uncap-callback-bar { display: none; }
+#root:has(.home-page) { padding-bottom: 0; }
+.festive-offer-banner { min-height: 40px; padding: 8px 20px; gap: 12px; background: #102747; border-bottom: 0; font-size: 12px; font-weight: 500; }
+.festive-offer-banner::after { display: none; }
+.festive-offer-banner .festive-pill-badge { padding: 0; border: 0; box-shadow: none; background: none; font-size: 10px; letter-spacing: .08em; text-transform: uppercase; }
+.festive-offer-banner .festive-code-chip { padding: 0 12px; border: 0; border-left: 1px solid #ffffff30; border-radius: 0; background: none; color: #b9cae0; font-size: 11px; font-weight: 400; letter-spacing: 0; }
+.festive-offer-banner .festive-offer-cta { padding: 0; margin-left: 6px; border-radius: 0; background: none; box-shadow: none; color: #f4d88f; font-size: 12px; }
+@media (min-width: 1280px) { .home-page .unlox-topbar .menu-button { display: none; } }
+@media (max-width: 1279px) { .home-page .unlox-top-nav { display: none; } .home-page .unlox-topbar .menu-button { display: inline-flex; } }
+@media (max-width: 760px) {
+  .home-page .home-hero-frame .topbar.unlox-topbar { min-height: 72px; padding: 12px 16px; }
+  .home-page .brand-lockup img { max-width: 112px; }
+  .home-page .hero-copy.unlox-hero-centered { margin-top: 36px; padding: 0 20px; }
+  .home-page .hero-copy h1 { font-size: clamp(39px, 9vw, 58px); }
+  .home-page .hero-copy > p { font-size: 15px; line-height: 1.7; margin-top: 20px; }
+  .home-page .hero-rating-caption { max-width: 230px; font-size: 9px; text-align: left; }
+  .home-page .hero-program-actions { justify-content: center; }
+  .home-page .hero-program-actions a { min-height: 46px; font-size: 13px; padding-inline: 18px; }
+  .home-page .home-quick-actions { flex-wrap: wrap; }
+  .festive-offer-banner .festive-code-chip { display: none; }
+  .festive-offer-banner { gap: 6px 10px; font-size: 11px; }
+}
+
+@media (min-width: 761px) and (max-width: 1100px) {
+  #root:has(.home-page) > .floating-social-rail {
+    display: grid;
+    top: 50%;
+    right: 0;
+    bottom: auto;
+    transform: translateY(-50%);
+    gap: 10px;
+  }
+  #root:has(.home-page) > .floating-social-rail .floating-social-booking {
+    width: 44px;
+    height: 44px;
+    border-radius: 14px 0 0 14px;
+  }
+  #root:has(.home-page) > .floating-social-rail .floating-social-links {
+    display: grid;
+    padding: 6px 3px;
+    border-right: 0;
+    border-radius: 14px 0 0 14px;
+  }
+  #root:has(.home-page) > .floating-social-rail .floating-social-links a {
+    width: 38px;
+    height: 40px;
+  }
+}
+.festive-offer-banner .festive-offer-cta:is(:hover, :focus-visible) {
+  background: transparent;
+  color: #fff;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}

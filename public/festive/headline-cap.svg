@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 72">
+  <defs>
+    <linearGradient id="red" x2=".3" y2="1">
+      <stop stop-color="#ff5740"/><stop offset=".4" stop-color="#ee170c"/><stop offset=".8" stop-color="#b2060a"/><stop offset="1" stop-color="#730714"/>
+    </linearGradient>
+    <linearGradient id="fold" x2="1" y2="0">
+      <stop stop-color="#86020c"/><stop offset=".55" stop-color="#dc0a08"/><stop offset="1" stop-color="#ff4430"/>
+    </linearGradient>
+    <radialGradient id="fur" cx=".42" cy=".22" r=".85">
+      <stop stop-color="white"/><stop offset=".58" stop-color="#f4f6ff"/><stop offset="1" stop-color="#b6c3d9"/>
+    </radialGradient>
+  </defs>
+  <path fill="url(#red)" d="M8 39Q25 12 51 3Q62 -1 74 10L88 23Q93 28 89 40L92 53L79 57L69 47Z"/>
+  <path fill="url(#fold)" d="M53 8Q64 5 74 13Q92 24 89 35Q87 44 92 51L80 56Q71 18 53 8"/>
+  <path fill="#810008" opacity=".6" d="M29 25Q49 12 68 35Q47 20 29 25"/>
+  <path fill="url(#fur)" d="M2 45Q5 27 23 25Q47 22 70 38Q82 47 77 63Q75 67 70 63Q43 42 6 51Q0 53 2 45"/>
+  <circle cx="88" cy="59" r="11" fill="url(#fur)"/>
+</svg>

@@ -151,7 +151,7 @@ const faqs = [
   ["What makes Jenovate different from traditional learning platforms?", "Jenovate is built for Gen Z learners with outcome-driven tracks, live mentor guidance, hands-on portfolio projects, and structured career support."],
   ["Why choose Jenovate Launchpad?", "Launchpad bundles curated skill tracks (Basics, Pro, or Advanced) with real projects, mentor doubt-solving, certificates, and career readiness in one clear roadmap."],
   ["How does progress and mentor support work?", "You learn alongside experienced industry mentors who review your projects, guide your doubts, and help you build proof of your skills."],
-  ["Are the programs affordable for students?", "Yes. Courses and Launchpad plans start from ₹5,999 ($72 USD), making mentor-led project learning accessible for students and early-career learners."],
+  ["Are the programs affordable for students?", "Yes. Launchpad plans start from ₹7,999, making mentor-led project learning accessible for students and early-career learners."],
   ["Can I get a refund after I pay?", "No. Under our Strict No-Refund Policy, all completed enrolments are final and non-refundable once payment is processed. Batch rescheduling is subject to availability."],
   ["Where is my resume draft saved?", "Resume Builder drafts are saved locally in your browser storage on the device you are using and can be exported anytime."],
 ];

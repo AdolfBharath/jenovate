@@ -269,31 +269,22 @@ function HeroSection() {
         )}
 
         <div className="hero-copy unlox-hero-centered slide-content-motion">
-          <div className="relative mb-3 inline-flex flex-wrap items-center justify-center gap-2 rounded-full border border-[#f59e0b]/45 bg-gradient-to-r from-[#fffbeb] via-[#ffffff] to-[#eff6ff] px-4 py-1.5 text-[12px] font-bold text-[#92400e] shadow-[0_6px_18px_rgba(245,158,11,0.14)]">
-            <Sparkles size={13} className="text-[#d97706]" />
-            <span>Christmas &amp; New Year Offer: <strong className="text-[#0373FF]">Flat ₹1,000 OFF</strong> on all programs</span>
-            <Link to="/courses" className="ml-1 inline-flex items-center gap-1 text-[#0373FF] underline underline-offset-2">
-              View Offer <ArrowRight size={12} />
-            </Link>
-            <svg className="festive-pill-ticks" viewBox="0 0 28 24" width="22" height="19" aria-hidden="true">
-              <path d="M4,18 L10,6 M13,20 L22,12 M18,23 L26,20" stroke="#DC2626" strokeWidth="2.4" strokeLinecap="round" />
-            </svg>
-          </div>
           <div className="review-line mb-5 flex items-center justify-center gap-2.5">
             <span className="rating-pill"><Star size={13} fill="currentColor" />{slide.rating}</span>
             <span className="hero-rating-caption">{slide.eyebrow}</span>
           </div>
           <h1 className="festive-hero-h1 max-w-[820px] font-display text-[clamp(2.3rem,4.8vw,4.35rem)] font-bold leading-[1.08] tracking-[-0.04em] text-[#1E304F]">
-            <span className="relative inline-block">
+            <span className="inline-block">
+              <span className="relative festive-initial">{slide.headlineTop[0]}
               <img
-                src="/festive/santa-hat.png"
+                src="/festive/headline-cap.svg"
                 alt=""
                 aria-hidden="true"
                 className="festive-santa-hat"
-                width="62"
-                height="54"
+                width="100"
+                height="72"
               />
-              {slide.headlineTop}
+              </span>{slide.headlineTop.slice(1)}
             </span>
             <br />
             <span className="hero-headline-accent relative inline-block">

@@ -16,6 +16,8 @@ import ScrollReveal from "../components/ScrollReveal.jsx";
 import SiteFooter from "../components/SiteFooter.jsx";
 import UncapPlansSection from "../components/UncapPlansSection.jsx";
 
+import "../components/HomeHeroRefinement.css";
+
 function HomePage() {
   return (
     <>

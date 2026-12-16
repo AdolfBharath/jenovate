@@ -13,59 +13,73 @@ export default function FestiveSnowfall() {
     if (!ctx) return undefined;
 
     let raf = 0;
-    let w = (canvas.width = window.innerWidth);
-    let h = (canvas.height = window.innerHeight);
-
-    const count = Math.min(16, Math.max(8, Math.floor(w / 95)));
-    const flakes = Array.from({ length: count }, () => ({
-      x: Math.random() * w,
-      y: Math.random() * h,
-      size: 9 + Math.random() * 5,
-      vy: 0.45 + Math.random() * 0.65,
-      vx: (Math.random() - 0.5) * 0.28,
-      rot: Math.random() * Math.PI * 2,
-      vrot: (Math.random() - 0.5) * 0.012,
-      phase: Math.random() * Math.PI * 2,
-      alpha: 0.35 + Math.random() * 0.3,
+    let w, h, flakes;
+    const palettes = [
+      ["#ffffff", "#ffffffed", "#ffffff77", "#ffffff00"],
+      ["#acdaff", "#8ec5faed", "#74aff577", "#94caff00"],
+    ];
+    const sprites = palettes.map(colors => [0.28, 0.48, 0.08].map(core => {
+      const sprite = document.createElement("canvas");
+      sprite.width = sprite.height = 48;
+      const brush = sprite.getContext("2d");
+      const glow = brush.createRadialGradient(24, 24, 0, 24, 24, 24);
+      glow.addColorStop(0, colors[0]);
+      glow.addColorStop(0.22 + core * 0.5, colors[1]);
+      glow.addColorStop(0.68, colors[2]);
+      glow.addColorStop(1, colors[3]);
+      brush.fillStyle = glow;
+      brush.fillRect(0, 0, 48, 48);
+      return sprite;
     }));
 
     const onResize = () => {
-      w = canvas.width = window.innerWidth;
-      h = canvas.height = window.innerHeight;
+      const ratio = Math.min(window.devicePixelRatio || 1, 2);
+      w = window.innerWidth;
+      h = window.innerHeight;
+      canvas.width = w * ratio;
+      canvas.height = h * ratio;
+      ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
+      const count = Math.min(210, Math.max(48, Math.round(w * h / 6600)));
+      flakes = Array.from({ length: count }, (_, index) => {
+        const depth = Math.random() ** 2;
+        return {
+          x: Math.random() * w, y: Math.random() * h,
+          radius: 1.6 + depth * (4 + Math.random() * 4),
+          speed: 18 + depth * 58 + Math.random() * 14,
+          phase: Math.random() * Math.PI * 2,
+          sway: 0.6 + Math.random() * 1.3,
+          opacity: 0.48 + Math.random() * 0.5,
+          sprite: sprites[index % 2][depth < 0.3 ? 0 : depth < 0.82 ? 1 : 2],
+        };
+      });
     };
+    onResize();
     window.addEventListener("resize", onResize, { passive: true });
 
-    const tick = () => {
+    let last = performance.now();
+    const tick = now => {
+      const dt = Math.min((now - last) / 1000, 0.05);
+      last = now;
+      const time = now / 1000;
+      const wind = 0.14 + 0.27 * Math.sin(time * 0.54) + 0.12 * Math.sin(time * 1.27);
       ctx.clearRect(0, 0, w, h);
-      ctx.textAlign = "center";
-      ctx.textBaseline = "middle";
-      for (let i = 0; i < flakes.length; i += 1) {
-        const f = flakes[i];
-        f.phase += 0.016;
-        f.y += f.vy;
-        f.x += f.vx + Math.sin(f.phase) * 0.32;
-        f.rot += f.vrot;
-        if (f.y > h + 16) {
-          f.y = -16;
+      for (const f of flakes) {
+        const flutter = time * f.sway + f.phase;
+        f.y += dt * f.speed * (1 + 0.09 * Math.cos(flutter));
+        f.x += dt * f.speed * (wind + 0.3 * Math.sin(flutter));
+        if (f.y > h + 10) {
+          f.y = -10;
           f.x = Math.random() * w;
         }
-        if (f.x > w + 16) f.x = -16;
-        if (f.x < -16) f.x = w + 16;
-
-        ctx.save();
-        ctx.translate(f.x, f.y);
-        ctx.rotate(f.rot);
-        ctx.font = `${Math.round(f.size)}px system-ui, sans-serif`;
-        ctx.strokeStyle = `rgba(3, 115, 255, ${(f.alpha * 0.45).toFixed(2)})`;
-        ctx.lineWidth = 1.6;
-        ctx.strokeText("❄", 0, 0);
-        ctx.fillStyle = `rgba(255, 255, 255, ${f.alpha.toFixed(2)})`;
-        ctx.fillText("❄", 0, 0);
-        ctx.restore();
+        if (f.x > w + 10) f.x = -10;
+        if (f.x < -10) f.x = w + 10;
+        const edge = Math.min(1, Math.abs(f.x / w - 0.5) * 2.6);
+        ctx.globalAlpha = f.opacity * (0.12 + 0.88 * edge ** 2) * Math.min(1, f.y / 155 + 0.07);
+        const r = f.radius;
+        ctx.drawImage(f.sprite, f.x - r, f.y - r, 2 * r, 2 * r);
       }
       raf = window.requestAnimationFrame(tick);
     };
-
     raf = window.requestAnimationFrame(tick);
     return () => {
       window.cancelAnimationFrame(raf);

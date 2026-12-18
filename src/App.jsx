@@ -46,7 +46,7 @@ function ScrollToTop() {
 function PublicChrome() {
   const { pathname } = useLocation();
   if (pathname.startsWith("/lms")) return null;
-  if (pathname.startsWith("/wrapped")) return <GlobalScrollEffects />;
+  if (pathname.startsWith("/wrapped")) return <><FestiveSnowfall /><GlobalScrollEffects /></>;
   return (
     <>
       <FestiveOfferBanner />

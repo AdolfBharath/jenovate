@@ -3,6 +3,7 @@ import { ArrowRight, Award, Briefcase, Star, UsersRound } from "lucide-react";
 import SiteFooter from "../components/SiteFooter.jsx";
 import SiteNavbar from "../components/SiteNavbar.jsx";
 import { getWhatsAppUrl, officialMentors } from "../data/jenovateData.js";
+import { getPersonPortrait } from "../data/realisticPhotos.js";
 
 function getInitials(name) {
   return name
@@ -75,8 +76,20 @@ function MentorsPage() {
                 <div>
                   <div className="flex items-start justify-between gap-3">
                     <div className="flex items-center gap-3.5">
-                      <span className="grid size-12 shrink-0 place-items-center rounded-xl bg-[#ebf3fd] font-display text-sm font-extrabold text-[#086bd8]">
+                      <span className="relative grid size-12 shrink-0 place-items-center overflow-hidden rounded-xl bg-[#ebf3fd] font-display text-sm font-extrabold text-[#086bd8]">
                         {getInitials(mentor.name)}
+                        {getPersonPortrait(mentor) && (
+                          <img
+                            src={getPersonPortrait(mentor)}
+                            alt={mentor.name}
+                            width={48}
+                            height={48}
+                            loading="lazy"
+                            decoding="async"
+                            className="absolute inset-0 h-full w-full object-cover"
+                            onError={(e) => { e.currentTarget.style.display = "none"; }}
+                          />
+                        )}
                       </span>
                       <div>
                         <h2 className="font-display text-lg font-bold text-[#10254a]">{mentor.name}</h2>
@@ -114,7 +127,7 @@ function MentorsPage() {
             ))}
           </div>
 
-          <div className="mt-12 flex flex-col items-start justify-between gap-4 rounded-2xl border border-[#d6e4f5] bg-white p-6 sm:flex-row sm:items-center sm:p-8">
+          <div className="mt-12 flex flex-col items-start justify-between gap-4 rounded-2xl border border-[#d6e4f5] bg-white p-6 sm:flex-row sm:items-center sm:p-8 sm:pr-20">
             <div>
               <h2 className="font-display text-xl font-bold text-[#10254a]">Want 1:1 mentor guidance?</h2>
               <p className="mt-1 text-sm text-[#54657d]">Chat with our team to get matched with the right mentor and learning track.</p>

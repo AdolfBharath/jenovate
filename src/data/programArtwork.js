@@ -1,7 +1,8 @@
-import creativeArtwork from "../assets/Stay Curious · Keep Growing.webp";
+import { realisticScenePhotos } from "./realisticPhotos.js";
+const creativeArtwork = realisticScenePhotos.generativeAiWorkstation;
 
 const unsplashPhoto = (photoId) =>
-  `https://images.unsplash.com/${photoId}?auto=format&fit=crop&w=440&q=65&fm=webp`;
+  `https://images.unsplash.com/${photoId}?auto=format&fit=crop&w=360&q=58&fm=webp`;
 
 export const programArtwork = {
   "artificial-intelligence": unsplashPhoto("photo-1677442136019-21780ecad995"),

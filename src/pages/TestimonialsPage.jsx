@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import SiteFooter from "../components/SiteFooter.jsx";
 import SiteNavbar from "../components/SiteNavbar.jsx";
 import { officialStats, officialTestimonials } from "../data/jenovateData.js";
+import { getPersonPortrait } from "../data/realisticPhotos.js";
 
 function getInitials(name) {
   return name
@@ -62,8 +63,20 @@ function TestimonialsPage() {
                   </blockquote>
                 </div>
                 <div className="mt-6 flex items-center gap-3 border-t border-slate-100 pt-4">
-                  <span className="grid size-10 shrink-0 place-items-center rounded-full bg-[#ebf3fd] text-xs font-extrabold text-[#086bd8]">
+                  <span className="relative grid size-10 shrink-0 place-items-center overflow-hidden rounded-full bg-[#ebf3fd] text-xs font-extrabold text-[#086bd8]">
                     {getInitials(item.name)}
+                    {getPersonPortrait(item) && (
+                      <img
+                        src={getPersonPortrait(item)}
+                        alt={item.name}
+                        width={40}
+                        height={40}
+                        loading="lazy"
+                        decoding="async"
+                        className="absolute inset-0 h-full w-full object-cover"
+                        onError={(e) => { e.currentTarget.style.display = "none"; }}
+                      />
+                    )}
                   </span>
                   <div>
                     <strong className="block text-sm font-bold text-[#10254a]">{item.name}</strong>

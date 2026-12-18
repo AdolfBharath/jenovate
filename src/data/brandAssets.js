@@ -1,5 +1,6 @@
 export const brandAssets = {
   logo: "/jenovate-festive-logo.png",
+  logoDark: "/jenovate-festive-logo-dark.png",
   logoAlt: "Jenovate",
   logoWidth: 180,
   logoHeight: 68,

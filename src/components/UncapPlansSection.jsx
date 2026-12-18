@@ -44,11 +44,9 @@ function UncapPlansSection() {
             {launchpadPlans.map((plan) => {
               const displayPrice = currency === "INR" ? plan.priceInr : plan.priceUsd;
               const numericInr = Number(String(plan.priceInr || "").replace(/[^\d]/g, "")) || 0;
-              const numericUsd = Number(String(plan.priceUsd || "").replace(/[^\d]/g, "")) || 0;
-              const anchorPrice =
-                currency === "INR"
-                  ? `₹${(numericInr + 1000).toLocaleString("en-IN")}`
-                  : `$${numericUsd + 12}`;
+              const originalPrice = currency === "INR"
+                ? `₹${(numericInr - 2000).toLocaleString("en-IN")}`
+                : `$${numericUsd - 18}`;
               const whatsappUrl = getWhatsAppUrl(
                 `Hi Jenovate team, I want to get started with ${plan.fullName} (${displayPrice}).`,
               );
@@ -67,7 +65,7 @@ function UncapPlansSection() {
 
                   <div className="uncap-tier-top">
                     <div className="plan-wordmark">
-                      <JenovateLogo />
+                      <JenovateLogo surface={plan.popular ? "dark" : "light"} />
                     </div>
 
                     <div className="uncap-tier-title-wrap">
@@ -83,11 +81,11 @@ function UncapPlansSection() {
 
                   <div className="uncap-tier-price-box">
                     <div className="mb-1.5 inline-flex items-center gap-1 rounded-full bg-[#0373FF]/12 px-2.5 py-0.5 text-[10.5px] font-extrabold tracking-wide text-[#0373FF]">
-                      Christmas &amp; New Year · ₹1,000 OFF
+                      Launchpad Offer · Save {currency === "INR" ? "₹2,000" : "$18"}
                     </div>
                     <div className="flex items-baseline gap-2.5">
                       <span className="uncap-tier-price">{displayPrice}</span>
-                      <span className="text-sm font-semibold opacity-60 line-through">{anchorPrice}</span>
+                      <span className="text-sm font-semibold opacity-60 line-through">{originalPrice}</span>
                     </div>
                     <span className="mt-1.5 block text-xs font-semibold text-[#596d86]">
                       {plan.duration} · {plan.tracksCount} · {plan.projectsCount}

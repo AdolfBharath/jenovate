@@ -509,7 +509,7 @@ export default function Wrapped2026Page() {
       {/* 1. JENOVATE PRELOADER */}
       <div className={`unseen-loader ${loaderDone ? "is-done" : ""}`} aria-hidden={loaderDone}>
         <div className="unseen-loader-brand">
-          <JenovateLogo className="h-8 w-auto" />
+          <JenovateLogo className="wrapped-loader-logo" loading="eager" />
         </div>
         <div className="unseen-loader-center">
           <div className="jenovate-loader-emblem" aria-hidden="true">
@@ -525,11 +525,11 @@ export default function Wrapped2026Page() {
 
       {/* 2. ADAPTIVE FIXED 3-COLUMN HEADER */}
       <header className={`unseen-header ${isLightHeader ? "is-light" : "is-dark"}`}>
-        <Link to="/" className="unseen-header-link">
-          <ArrowLeft size={14} /> [JNV_26] HOME
+        <Link to="/" className="unseen-header-link" aria-label="Return to Jenovate home">
+          <ArrowLeft size={16} aria-hidden="true" /> <span>Back to home</span>
         </Link>
         <div className="unseen-header-wordmark">
-          <JenovateLogo className="h-7 w-auto" />
+          <JenovateLogo surface="light" className="wrapped-header-logo" loading="eager" />
         </div>
         <div className="unseen-header-meta">
           <span>[2026]</span>
@@ -677,7 +677,7 @@ export default function Wrapped2026Page() {
                 learning, growing and achieving more together.
               </p>
               <div className="unseen-outro-brand">
-                <strong>JENOVATE</strong>
+                <JenovateLogo surface="light" className="wrapped-finale-logo" />
                 <span>LET&apos;S LAND YOUR DREAM JOB TOGETHER.</span>
               </div>
               <div className="unseen-outro-ctas">

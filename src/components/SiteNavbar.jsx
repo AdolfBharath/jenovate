@@ -61,7 +61,7 @@ function SiteNavbar() {
     <>
       <header className="site-navbar">
         <Link to="/" className="site-navbar-brand" aria-label="Jenovate home">
-          <JenovateLogo className="site-navbar-logo" />
+          <JenovateLogo loading="eager" className="site-navbar-logo" />
         </Link>
 
         <nav className="site-navbar-desktop-links" aria-label="Primary navigation">

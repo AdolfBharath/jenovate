@@ -2,10 +2,11 @@ import { useState } from "react";
 import { ArrowDown, ArrowRight, Bot, Braces, Check, ChevronRight, Cloud, Code2, Cpu, Database, GitBranch, Layers3, LockKeyhole, Orbit, ShieldCheck, Sparkles, Workflow } from "lucide-react";
 import SiteFooter from "../components/SiteFooter.jsx";
 import SiteNavbar from "../components/SiteNavbar.jsx";
-import curriculumImage from "../assets/Find Your Focus · Go Further.webp";
-import heroImage from "../assets/Build Skills That Move You.webp";
-import buildImage from "../assets/Small Lessons · Big Momentum.webp";
-import labImage from "../assets/Stay Curious · Keep Growing.webp";
+import { realisticScenePhotos } from "../data/realisticPhotos.js";
+const curriculumImage = realisticScenePhotos.focusedCodingLaptop;
+const heroImage = realisticScenePhotos.aiEngineeringLab;
+const buildImage = realisticScenePhotos.guidedMentorshipSession;
+const labImage = realisticScenePhotos.teamProjectWorkshop;
 import "./UncapAiSystemsEngineerPage.css";
 
 const curriculum = [

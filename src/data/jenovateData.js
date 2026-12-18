@@ -34,8 +34,8 @@ export const launchpadPlans = [
     tracksCount: "1 Track",
     projectsCount: "4 Projects",
     certificatesCount: "1 Certificate",
-    priceInr: "₹7,999",
-    priceUsd: "$72",
+    priceInr: "₹9,999",
+    priceUsd: "$90",
     popular: false,
     tracks: ["Web Development Starter", "Data Science Starter", "UI/UX Design Starter"],
     features: [
@@ -59,8 +59,8 @@ export const launchpadPlans = [
     tracksCount: "3 Tracks",
     projectsCount: "9 Projects",
     certificatesCount: "1 Certificate",
-    priceInr: "₹9,999",
-    priceUsd: "$96",
+    priceInr: "₹11,999",
+    priceUsd: "$114",
     popular: true,
     badge: "Popular",
     tracks: ["Full Stack Web Development", "Data Science", "UI/UX Design", "AI Tools for Career (Optional Swap)"],
@@ -85,8 +85,8 @@ export const launchpadPlans = [
     tracksCount: "All Tracks",
     projectsCount: "12 Projects",
     certificatesCount: "1 Certificate",
-    priceInr: "₹13,999",
-    priceUsd: "$144",
+    priceInr: "₹15,999",
+    priceUsd: "$162",
     popular: false,
     tracks: ["Web Development", "Data Science", "UI/UX Design", "AI Tools & Engineering"],
     features: [
@@ -104,6 +104,7 @@ export const launchpadPlans = [
 export const officialMentors = [
   {
     name: "Rahul Singh",
+    gender: "male",
     role: "Senior Software Development Engineer",
     company: "Amazon",
     category: "Technology & Engineering",
@@ -117,6 +118,7 @@ export const officialMentors = [
   },
   {
     name: "Archana S",
+    gender: "female",
     role: "Senior Psychologist",
     category: "Healthcare & Human Sciences",
     rating: "4.8",
@@ -128,6 +130,7 @@ export const officialMentors = [
   },
   {
     name: "Surya R",
+    gender: "male",
     role: "Data Engineer",
     category: "Artificial Intelligence & Data",
     rating: "4.8",
@@ -139,6 +142,7 @@ export const officialMentors = [
   },
   {
     name: "Tanya D",
+    gender: "female",
     role: "Data Analyst",
     category: "Artificial Intelligence & Data",
     rating: "4.9",
@@ -150,6 +154,7 @@ export const officialMentors = [
   },
   {
     name: "Ravindra",
+    gender: "male",
     role: "Operations Lead",
     category: "Business & Management",
     rating: "4.8",
@@ -161,6 +166,7 @@ export const officialMentors = [
   },
   {
     name: "Muskan",
+    gender: "female",
     role: "Psychologist",
     category: "Healthcare & Human Sciences",
     rating: "4.8",
@@ -172,6 +178,7 @@ export const officialMentors = [
   },
   {
     name: "Tanishq",
+    gender: "male",
     role: "Full Stack Developer",
     category: "Technology & Engineering",
     rating: "4.8",
@@ -183,6 +190,7 @@ export const officialMentors = [
   },
   {
     name: "Suvidha Sharma",
+    gender: "female",
     role: "Rehab Counsellor",
     category: "Healthcare & Human Sciences",
     rating: "4.9",
@@ -194,6 +202,7 @@ export const officialMentors = [
   },
   {
     name: "Ananya Rao",
+    gender: "female",
     role: "Machine Learning Specialist",
     category: "Artificial Intelligence & Data",
     rating: "4.9",
@@ -205,6 +214,7 @@ export const officialMentors = [
   },
   {
     name: "Anjali Nair",
+    gender: "female",
     role: "Lead UI/UX Designer",
     category: "Design & Creative Arts",
     rating: "4.8",
@@ -216,6 +226,7 @@ export const officialMentors = [
   },
   {
     name: "Aditya Shetty",
+    gender: "male",
     role: "Cyber Security Architect",
     category: "Cyber Security & Cloud",
     rating: "4.8",
@@ -227,6 +238,7 @@ export const officialMentors = [
   },
   {
     name: "Suresh Narayanan",
+    gender: "male",
     role: "Cloud & VLSI Specialist",
     category: "Cyber Security & Cloud",
     rating: "4.8",
@@ -241,72 +253,84 @@ export const officialMentors = [
 export const officialTestimonials = [
   {
     name: "Parul",
+    gender: "female",
     affiliation: "Amity University, Noida",
     track: "Career Launchpad",
     quote: "Jenovate gave me a structured path from fundamentals to real projects. Having mentors review my work every week made all the difference.",
   },
   {
     name: "Aananditha",
+    gender: "female",
     affiliation: "Christ University",
     track: "Psychology & Human Sciences",
     quote: "The sessions were interactive and deeply practical. I felt supported at every step, from choosing my track to completing my final project.",
   },
   {
     name: "Sandra J",
+    gender: "female",
     affiliation: "Christ University",
     track: "Skill Track Learner",
     quote: "The mentorship at Jenovate helped me build confidence in applying concepts to real scenarios rather than just memorizing theory.",
   },
   {
     name: "Joju KJ",
+    gender: "male",
     affiliation: "Workshop Learner",
     track: "Hands-on Workshop",
     quote: "Every workshop focused on building something tangible. The mentor feedback was clear, encouraging, and immediately actionable.",
   },
   {
     name: "Meera T",
+    gender: "female",
     affiliation: "Psychology Learner",
     track: "Psychology",
     quote: "I loved how approachable the mentors were. Complex topics were broken down into practical exercises I could actually use.",
   },
   {
     name: "Rithvik S",
+    gender: "male",
     affiliation: "Data Learner",
     track: "Data Science & Analytics",
     quote: "Working through real datasets and portfolio projects helped me understand how data teams actually work in industry.",
   },
   {
     name: "Kavya N",
+    gender: "female",
     affiliation: "College Student",
     track: "UI/UX Design",
     quote: "Building end-to-end projects with mentor reviews helped me put together a portfolio I'm genuinely proud to share.",
   },
   {
     name: "Devika R",
+    gender: "female",
     affiliation: "Beginner Developer",
     track: "Web Development",
     quote: "Starting from scratch felt intimidating at first, but the step-by-step guidance and doubt-solving sessions kept me moving forward.",
   },
   {
     name: "Ishaan V",
+    gender: "male",
     affiliation: "Data Beginner",
     track: "Programming in Python",
     quote: "The curriculum is super clear and project-driven. Going from basic Python syntax to building capstone projects felt natural.",
   },
   {
     name: "Tanvi R",
+    gender: "female",
     affiliation: "Course Participant",
     track: "Digital Marketing",
     quote: "The practical case studies and live mentor calls helped me connect theory to real campaigns and measurable outcomes.",
   },
   {
     name: "Arjun K",
+    gender: "male",
     affiliation: "College Learner",
     track: "Artificial Intelligence",
     quote: "Jenovate's project-first approach and responsive mentors helped me bridge the gap between college coursework and industry expectations.",
   },
   {
     name: "Akash Menon",
+    gender: "male",
     affiliation: "Launchpad Graduate",
     track: "Jenovate Pro Launchpad",
     quote: "Tailoring three tracks in the Launchpad gave me both breadth and depth, and the resume review sessions sharpened my job applications.",

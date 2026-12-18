@@ -1,11 +1,13 @@
 import { useEffect, useRef, useState } from "react";
 import { ArrowLeft, ArrowRight, CheckCircle2, Sparkles } from "lucide-react";
 import { Link } from "react-router-dom";
-import step1Image from "../assets/Small Lessons · Big Momentum.webp";
-import step2Image from "../assets/Find Your Focus · Go Further.webp";
-import step3Image from "../assets/Stay Curious · Keep Growing.webp";
-import step4Image from "../assets/Build Skills That Move You.webp";
+import { realisticScenePhotos } from "../data/realisticPhotos.js";
 import "./LearningJourneySection.css";
+
+const step1Image = realisticScenePhotos.guidedMentorshipSession;
+const step2Image = realisticScenePhotos.focusedCodingLaptop;
+const step3Image = realisticScenePhotos.teamProjectWorkshop;
+const step4Image = realisticScenePhotos.careerReadyGraduate;
 
 const steps = [
   {

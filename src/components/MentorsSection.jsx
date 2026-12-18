@@ -1,6 +1,7 @@
 import { ArrowRight, Award, Briefcase, Star, UsersRound } from "lucide-react";
 import { Link } from "react-router-dom";
 import { officialMentors } from "../data/jenovateData.js";
+import { getPersonPortrait } from "../data/realisticPhotos.js";
 
 function getInitials(name) {
   return name
@@ -54,8 +55,20 @@ function MentorsSection() {
             </div>
 
             <div className="mt-6 flex items-center gap-4">
-              <span className="grid size-16 shrink-0 place-items-center rounded-2xl bg-[#8ec9ff] font-display text-xl font-extrabold text-[#10254a]">
+              <span className="relative grid size-16 shrink-0 place-items-center overflow-hidden rounded-2xl bg-[#8ec9ff] font-display text-xl font-extrabold text-[#10254a] ring-2 ring-white/25">
                 {getInitials(featuredMentor.name)}
+                {getPersonPortrait(featuredMentor) && (
+                  <img
+                    src={getPersonPortrait(featuredMentor)}
+                    alt={featuredMentor.name}
+                    width={64}
+                    height={64}
+                    loading="eager"
+                    decoding="async"
+                    className="absolute inset-0 h-full w-full object-cover"
+                    onError={(e) => { e.currentTarget.style.display = "none"; }}
+                  />
+                )}
               </span>
               <div>
                 <h3 className="font-display text-2xl font-bold">{featuredMentor.name}</h3>
@@ -97,8 +110,20 @@ function MentorsSection() {
             >
               <div>
                 <div className="flex items-center gap-3">
-                  <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-[#ebf3fd] font-display text-sm font-extrabold text-[#086bd8]">
+                  <span className="relative grid size-11 shrink-0 place-items-center overflow-hidden rounded-xl bg-[#ebf3fd] font-display text-sm font-extrabold text-[#086bd8]">
                     {getInitials(mentor.name)}
+                    {getPersonPortrait(mentor) && (
+                      <img
+                        src={getPersonPortrait(mentor)}
+                        alt={mentor.name}
+                        width={44}
+                        height={44}
+                        loading="eager"
+                        decoding="async"
+                        className="absolute inset-0 h-full w-full object-cover"
+                        onError={(e) => { e.currentTarget.style.display = "none"; }}
+                      />
+                    )}
                   </span>
                   <div className="min-w-0">
                     <h3 className="truncate font-display text-base font-bold text-[#10254a]">{mentor.name}</h3>

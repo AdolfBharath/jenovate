@@ -3,7 +3,8 @@ import { ArrowRight, Check, Mail, PhoneCall, Sparkles, X } from "lucide-react";
 import { Link, useLocation } from "react-router-dom";
 import JenovateLogo from "./JenovateLogo.jsx";
 import OptimizedImage from "./OptimizedImage.jsx";
-import callbackBannerImage from "../assets/Stay Curious · Keep Growing.webp";
+import { realisticScenePhotos } from "../data/realisticPhotos.js";
+const callbackBannerImage = realisticScenePhotos.guidedMentorshipSession;
 import { companyInfo, getWhatsAppUrl } from "../data/jenovateData.js";
 import "./LeadCapturePrompt.css";
 

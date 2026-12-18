@@ -4,7 +4,7 @@
 .jv-footer {
   background: #0c1d38;
   color: #e6eef9;
-  padding: 56px clamp(20px, 5vw, 64px) 32px;
+  padding: 56px clamp(20px, 5vw, 64px) 84px;
   border-top: 1px solid #1b3154;
 }
 
@@ -113,17 +113,21 @@
 .jv-footer-logo-badge {
   display: inline-flex;
   align-items: center;
-  background: #ffffff;
-  padding: 7px 14px;
-  border-radius: 12px;
-  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.16);
+  justify-content: center;
+  min-height: 42px;
+  padding: 5px 9px;
+  border-radius: 9px;
+  background: #fff;
+  box-shadow: 0 6px 18px rgba(4, 14, 31, 0.2);
 }
 
 .jv-footer-logo-badge img {
   display: block;
-  width: auto;
-  height: 32px;
+  width: clamp(132px, 17vw, 172px);
+  max-width: min(62vw, 172px);
+  height: 42px;
   object-fit: contain;
+  object-position: center;
 }
 
 .jv-footer-desc {
@@ -139,21 +143,24 @@
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  padding: 9px 16px;
+  padding: 10px 18px;
   border-radius: 999px;
-  border: 1px solid rgba(142, 201, 255, 0.35);
-  background: rgba(142, 201, 255, 0.1);
-  color: #d6e9ff;
+  border: 1px solid #25d366;
+  background: #1fa855;
+  color: #ffffff;
   font-size: 12.5px;
-  font-weight: 600;
+  font-weight: 700;
   text-decoration: none;
-  transition: background 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+  box-shadow: 0 6px 18px rgba(37, 211, 102, 0.25);
+  transition: background 0.18s ease, border-color 0.18s ease, transform 0.18s ease, box-shadow 0.18s ease;
 }
 
 .jv-footer-wa-pill:hover {
-  background: rgba(142, 201, 255, 0.2);
-  border-color: #8ec9ff;
+  background: #25d366;
+  border-color: #4ade80;
   color: #ffffff;
+  transform: translateY(-1px);
+  box-shadow: 0 8px 22px rgba(37, 211, 102, 0.34);
 }
 
 .jv-footer-col {
@@ -250,12 +257,40 @@
 
 @media (max-width: 640px) {
   .jv-footer {
-    padding: 40px 18px 28px;
+    padding: 28px 18px 22px;
+  }
+  .jv-footer-top {
+    gap: 18px;
+    padding-bottom: 24px;
+  }
+  .jv-footer-top-copy h2 {
+    max-width: 28rem;
+    font-size: clamp(22px, 6vw, 28px);
+  }
+  .jv-footer-form {
+    border-radius: 16px;
+    padding-left: 13px;
+  }
+  .jv-footer-form button {
+    padding-inline: 14px;
   }
   .jv-footer-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 28px 18px;
-    padding: 32px 0;
+    gap: 22px 18px;
+    padding: 24px 0;
+  }
+  .jv-footer-brand {
+    padding-bottom: 4px;
+  }
+  .jv-footer-desc {
+    max-width: 34rem;
+    margin-top: 13px;
+  }
+  .jv-footer-wa-pill {
+    margin-top: 14px;
+  }
+  .jv-footer-col {
+    gap: 9px;
   }
   .jv-footer-contact {
     grid-column: 1 / -1;
@@ -263,5 +298,10 @@
   .jv-footer-bottom {
     flex-direction: column;
     align-items: flex-start;
+    gap: 10px;
+    padding-top: 18px;
+  }
+  .jv-footer-legal-links {
+    gap: 12px 18px;
   }
 }

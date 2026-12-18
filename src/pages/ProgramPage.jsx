@@ -28,10 +28,11 @@ import SiteNavbar from "../components/SiteNavbar.jsx";
 import CoursePurchaseModal from "../lms/components/CoursePurchaseModal.jsx";
 import { allCourses } from "../data/programs.js";
 import { programArtwork } from "../data/programArtwork.js";
-import heroAi from "../assets/Master New Skills · Track Your Progress.webp";
-import heroEngineering from "../assets/Build Skills That Move You.webp";
-import heroBusiness from "../assets/Find Your Focus · Go Further.webp";
-import heroCreative from "../assets/Stay Curious · Keep Growing.webp";
+import { realisticScenePhotos } from "../data/realisticPhotos.js";
+const heroAi = realisticScenePhotos.aiEngineeringLab;
+const heroEngineering = realisticScenePhotos.engineeringHardwareLab;
+const heroBusiness = realisticScenePhotos.businessAnalyticsSession;
+const heroCreative = realisticScenePhotos.creativeDesignStudio;
 
 const defaultProgramPlans = [
   {

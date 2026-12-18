@@ -62,7 +62,7 @@ function SiteFooter() {
           {/* Section 1: Brand Introduction */}
           <div className="jv-footer-brand">
             <Link to="/" className="jv-footer-logo-badge" aria-label="Jenovate home">
-              <JenovateLogo />
+              <JenovateLogo surface="light" className="jv-footer-logo-image" />
             </Link>
             <p className="jv-footer-desc">
               {companyInfo.tagline}. Guided courses, real-world projects, and industry mentors built for ambitious learners.

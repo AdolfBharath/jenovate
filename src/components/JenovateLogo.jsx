@@ -8,19 +8,22 @@ import brandAssets from "../data/brandAssets.js";
 export default function JenovateLogo({
   className = "jv-brand-logo",
   variant = "default",
+  surface = "light",
   width = brandAssets.logoWidth,
   height = brandAssets.logoHeight,
   alt = brandAssets.logoAlt,
   style,
   ...rest
 }) {
+  const logoSrc = surface === "dark" ? brandAssets.logoDark : brandAssets.logo;
   const img = (
     <img
-      src={brandAssets.logo}
+      src={logoSrc}
       alt={alt}
       width={width}
       height={height}
-      loading="eager"
+      loading={rest.loading ?? "lazy"}
+      fetchPriority={rest.fetchPriority ?? (rest.loading === "eager" ? "high" : undefined)}
       decoding="async"
       draggable={false}
       className={variant === "badge" ? `jv-brand-logo ${className}`.trim() : className}

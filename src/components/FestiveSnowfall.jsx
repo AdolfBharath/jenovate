@@ -14,24 +14,6 @@ export default function FestiveSnowfall() {
 
     let raf = 0;
     let w, h, flakes;
-    const palettes = [
-      ["#ffffff", "#ffffffed", "#ffffff77", "#ffffff00"],
-      ["#acdaff", "#8ec5faed", "#74aff577", "#94caff00"],
-    ];
-    const sprites = palettes.map(colors => [0.28, 0.48, 0.08].map(core => {
-      const sprite = document.createElement("canvas");
-      sprite.width = sprite.height = 48;
-      const brush = sprite.getContext("2d");
-      const glow = brush.createRadialGradient(24, 24, 0, 24, 24, 24);
-      glow.addColorStop(0, colors[0]);
-      glow.addColorStop(0.22 + core * 0.5, colors[1]);
-      glow.addColorStop(0.68, colors[2]);
-      glow.addColorStop(1, colors[3]);
-      brush.fillStyle = glow;
-      brush.fillRect(0, 0, 48, 48);
-      return sprite;
-    }));
-
     const onResize = () => {
       const ratio = Math.min(window.devicePixelRatio || 1, 2);
       w = window.innerWidth;
@@ -39,17 +21,17 @@ export default function FestiveSnowfall() {
       canvas.width = w * ratio;
       canvas.height = h * ratio;
       ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
-      const count = Math.min(210, Math.max(48, Math.round(w * h / 6600)));
+      const count = Math.min(240, Math.max(72, Math.round(w * h / 5400)));
       flakes = Array.from({ length: count }, (_, index) => {
         const depth = Math.random() ** 2;
         return {
           x: Math.random() * w, y: Math.random() * h,
-          radius: 1.6 + depth * (4 + Math.random() * 4),
-          speed: 18 + depth * 58 + Math.random() * 14,
+          radius: 0.9 + depth * (1.8 + Math.random() * 1.8),
+          speed: 16 + depth * 42 + Math.random() * 12,
           phase: Math.random() * Math.PI * 2,
           sway: 0.6 + Math.random() * 1.3,
-          opacity: 0.48 + Math.random() * 0.5,
-          sprite: sprites[index % 2][depth < 0.3 ? 0 : depth < 0.82 ? 1 : 2],
+          opacity: 0.48 + Math.random() * 0.38,
+          color: index % 4 === 0 ? "rgba(106, 145, 193, 0.72)" : "rgba(255, 255, 255, 0.96)",
         };
       });
     };
@@ -73,10 +55,12 @@ export default function FestiveSnowfall() {
         }
         if (f.x > w + 10) f.x = -10;
         if (f.x < -10) f.x = w + 10;
-        const edge = Math.min(1, Math.abs(f.x / w - 0.5) * 2.6);
-        ctx.globalAlpha = f.opacity * (0.12 + 0.88 * edge ** 2) * Math.min(1, f.y / 155 + 0.07);
+        ctx.globalAlpha = f.opacity * Math.min(1, f.y / 80 + 0.18);
         const r = f.radius;
-        ctx.drawImage(f.sprite, f.x - r, f.y - r, 2 * r, 2 * r);
+        ctx.fillStyle = f.color;
+        ctx.beginPath();
+        ctx.ellipse(f.x, f.y, r, r * (0.88 + 0.12 * Math.sin(flutter)), 0, 0, Math.PI * 2);
+        ctx.fill();
       }
       raf = window.requestAnimationFrame(tick);
     };

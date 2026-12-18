@@ -144,14 +144,20 @@ function LaunchpadPage() {
             {launchpadPlans.map((plan) => {
               const isSelected = plan.id === activePlan.id;
               const price = currency === "INR" ? plan.priceInr : plan.priceUsd;
+              const originalPrice = currency === "INR"
+                ? `₹${(Number(String(plan.priceInr).replace(/[^\d]/g, "")) - 2000).toLocaleString("en-IN")}`
+                : `$${Number(String(plan.priceUsd).replace(/[^\d]/g, "")) - 18}`;
               return (
                 <article
                   key={plan.id}
                   className={`relative flex flex-col justify-between rounded-2xl border bg-white p-6 transition sm:p-7 ${
                     isSelected
-                      ? "border-[#086bd8] ring-2 ring-[#086bd8]/20 shadow-xl"
+                      ? plan.popular
+                        ? "border-[#086bd8] ring-2 ring-[#086bd8]/20 shadow-xl"
+                        : "border-[#086bd8] ring-2 ring-[#086bd8]/20 shadow-xl"
                       : "border-[#dce6f4] shadow-sm hover:border-[#086bd8]/40 hover:shadow-md"
                   }`}
+                  style={plan.popular ? { background: "linear-gradient(160deg, #eff6ff 0%, #ffffff 58%, #eaf3ff 100%)" } : undefined}
                 >
                   {plan.popular && (
                     <span className="absolute -top-3 right-6 rounded-full bg-[#086bd8] px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-white">
@@ -163,6 +169,9 @@ function LaunchpadPage() {
                       <h3 className="font-display text-2xl font-extrabold text-[#10254a]">{plan.fullName}</h3>
                       <span className="font-display text-2xl font-extrabold text-[#086bd8]">{price}</span>
                     </div>
+                    <p className="mt-1 text-xs font-semibold text-[#64748b]">
+                      <span className="line-through">{originalPrice}</span><span className="ml-2 text-[#086bd8]">Save {currency === "INR" ? "₹2,000" : "$18"}</span>
+                    </p>
                     <p className="mt-2 text-xs font-semibold text-[#596d86]">
                       {plan.duration} · {plan.tracksCount} · {plan.projectsCount}
                     </p>

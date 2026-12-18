@@ -26,9 +26,8 @@ import {
 import { createPortal } from "react-dom";
 import { Link, useNavigate } from "react-router-dom";
 import JenovateLogo from "./JenovateLogo.jsx";
-import OptimizedImage from "./OptimizedImage.jsx";
-import heroPoster from "../assets/Build Skills That Move You.webp";
 import heroLoopVideo from "../assets/uncap-hero-loop.mp4";
+import { realisticScenePhotos } from "../data/realisticPhotos.js";
 import { allCourses, courseCategories } from "../data/programs.js";
 import { homepageHeroContent } from "../data/heroSlides.js";
 import { getWhatsAppUrl } from "../data/jenovateData.js";
@@ -56,7 +55,6 @@ function HeroSection() {
   const menuCloseButtonRef = useRef(null);
   const [searchOpen, setSearchOpen] = useState(false);
   const [activeSearchIndex, setActiveSearchIndex] = useState(-1);
-  const [playPreviewVideo, setPlayPreviewVideo] = useState(false);
   const courses = allCourses;
   const slide = homepageHeroContent;
 
@@ -121,7 +119,7 @@ function HeroSection() {
       <section className="content-panel unlox-hero-content relative flex flex-col px-5 pb-6 pt-4 sm:px-8 sm:pb-8 sm:pt-5 xl:px-10">
         <header className="topbar unlox-topbar flex items-center justify-between gap-4">
           <Link className="brand-lockup inline-flex shrink-0 items-center" to="/" aria-label="Jenovate home">
-            <JenovateLogo className="h-11 w-auto max-w-[180px] object-contain object-left" />
+            <JenovateLogo loading="eager" className="h-11 w-auto max-w-[180px] object-contain object-left" />
           </Link>
 
           <nav className="unlox-top-nav hidden lg:flex items-center gap-1" aria-label="Primary navigation">
@@ -171,7 +169,7 @@ function HeroSection() {
             >
               <div className="flex items-center justify-between border-b border-[#e1e6ee] pb-5">
                 <Link to="/" onClick={() => setMenuOpen(false)} aria-label="Jenovate home" className="inline-flex items-center">
-                  <JenovateLogo className="h-12 w-auto max-w-[190px] object-contain object-left" />
+                  <JenovateLogo loading="eager" className="h-12 w-auto max-w-[190px] object-contain object-left" />
                 </Link>
                 <button
                   ref={menuCloseButtonRef}
@@ -411,37 +409,26 @@ function HeroSection() {
 
       <section className="visual-panel unlox-hero-showcase relative" aria-label="Jenovate learning media">
         <div className="slide-photo-container slide-image-motion">
-          {playPreviewVideo ? (
-            <video
-              className="slide-photo-img hero-loop-video"
-              src={heroLoopVideo}
-              poster={heroPoster}
-              aria-label="Jenovate learning program preview video"
-              muted
-              autoPlay
-              loop
-              playsInline
-              preload="none"
-            />
-          ) : (
-            <OptimizedImage
-              className="slide-photo-img"
-              src={heroPoster}
-              alt="Students building practical career skills with Jenovate"
-              width={1200}
-              height={900}
-              priority
-              decoding="sync"
-            />
-          )}
-          <button
-            type="button"
-            onClick={() => setPlayPreviewVideo((current) => !current)}
-            className="absolute right-4 top-4 z-20 inline-flex items-center gap-1.5 rounded-full border border-white/30 bg-[#0f2342]/75 px-3.5 py-1.5 text-[11px] font-bold text-white backdrop-blur-md transition hover:bg-[#0373FF]"
-            aria-pressed={playPreviewVideo}
-          >
-            {playPreviewVideo ? "Show image" : "Play preview"}
-          </button>
+          <img
+            className="slide-photo-img hero-loop-video hero-loop-poster"
+            src={realisticScenePhotos.heroStudentsCollaborating}
+            alt="Learners collaborating on a Jenovate project"
+            width="1280"
+            height="900"
+            fetchPriority="high"
+            decoding="async"
+          />
+          <video
+            className="slide-photo-img hero-loop-video hero-loop-video-desktop"
+            src={heroLoopVideo}
+            poster={realisticScenePhotos.heroStudentsCollaborating}
+            aria-label="Jenovate learning program video"
+            muted
+            autoPlay
+            loop
+            playsInline
+            preload="none"
+          />
           <div className="hero-visual-note" aria-hidden="true">
             <span className="hero-visual-note-kicker">JENOVATE / LEARNING IN ACTION</span>
             <span className="hero-visual-note-title">Learn by doing.<br />Build with <em>purpose.</em></span>

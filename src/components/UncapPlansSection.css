@@ -239,9 +239,14 @@
   --cloud-width: 67%;
 }
 .uncap-tier-card.is-popular {
-  --sky-panel: linear-gradient(112deg, #112d53, #265690 70%, #405b9a);
+  --ink: #10254a;
+  --muted: #46617f;
+  --sky-panel: linear-gradient(112deg, #dcecff, #c5ddff 70%, #b5d2fb);
   --cloud-position: 113% 52%;
   --cloud-width: 62%;
+  background: linear-gradient(155deg, #f1f7ff, white 46%);
+  border-color: #9dbfe8;
+  box-shadow: 0 16px 40px rgba(8, 107, 216, 0.16);
 }
 .uncap-tier-top {
   isolation: isolate;
@@ -253,12 +258,21 @@
 .plan-wordmark {
   display: inline-flex;
   align-items: center;
-  height: 34px;
-  padding: 5px 10px;
-  background: white;
-  border-radius: 8px;
-  box-shadow: 0 2px 8px #17345d12;
+  height: 36px;
+  padding: 0;
+  background: transparent;
+  border-radius: 0;
+  box-shadow: none;
 }
+.is-popular .plan-wordmark img {
+  filter: none;
+}
+.uncap-tier-card.is-popular .uncap-tier-popular-tag { background: #086bd8; color: #fff; }
+.uncap-tier-card.is-popular .uncap-tier-name-title { color: #10254a; }
+.uncap-tier-card.is-popular .uncap-tier-price { color: #086bd8; }
+.uncap-tier-card.is-popular .uncap-tier-price-box { border-color: #b6cbe4; }
+.uncap-tier-card.is-popular .uncap-tier-btn.is-popular-btn { background: #086bd8; color: #fff; }
+.uncap-tier-card.is-popular .uncap-tier-btn.is-popular-btn:hover { background: #0557b5; }
 .plan-wordmark img { display: block; height: 24px; width: auto; }
 .uncap-tier-popular-tag { z-index: 1; top: 25px; right: var(--gutter); }
 .uncap-tier-top .uncap-tier-name {

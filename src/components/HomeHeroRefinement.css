@@ -70,7 +70,6 @@
 .home-page .home-quick-actions { display: flex; align-items: center; justify-content: center; gap: 12px; padding: 16px 24px 24px; background: #fff; }
 .home-page .home-inline-callback { display: inline-flex; align-items: center; justify-content: center; min-height: 42px; padding: 10px 18px; border: 1px solid #dce4ee; border-radius: 9px; background: #fff; color: #244467; font-size: 13px; font-weight: 650; cursor: pointer; }
 .home-page .home-inline-callback:hover { border-color: #0373ff; color: #0373ff; }
-#root:has(.home-page) .uncap-callback-bar { display: none; }
 #root:has(.home-page) { padding-bottom: 0; }
 .festive-offer-banner { min-height: 40px; padding: 8px 20px; gap: 12px; background: #102747; border-bottom: 0; font-size: 12px; font-weight: 500; }
 .festive-offer-banner::after { display: none; }

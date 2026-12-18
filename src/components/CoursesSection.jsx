@@ -21,7 +21,8 @@ import { Link, useNavigate, useSearchParams } from "react-router-dom";
 import OptimizedImage from "./OptimizedImage.jsx";
 import { allCourses, courseCategories } from "../data/programs.js";
 import { categoryArtwork, programArtwork } from "../data/programArtwork.js";
-import catalogArtwork from "../assets/Build Skills That Move You.webp";
+import { realisticScenePhotos } from "../data/realisticPhotos.js";
+const catalogArtwork = realisticScenePhotos.heroStudentsCollaborating;
 import "./CoursesSection.css";
 
 // Curate the homepage across disciplines while keeping each catalog rating intact.

@@ -1,6 +1,7 @@
 import { ArrowRight, Quote } from "lucide-react";
 import { Link } from "react-router-dom";
 import { officialTestimonials } from "../data/jenovateData.js";
+import { getPersonPortrait } from "../data/realisticPhotos.js";
 
 function getInitials(name) {
   return name
@@ -31,8 +32,19 @@ function LearnerStoriesSection() {
                   {rowStories.map((story) => (
                     <article className="learner-story-card" key={`${copyIndex}-${story.name}`}>
                       <div className="story-card-profile">
-                        <span className="story-avatar has-fallback" aria-hidden="true">
+                        <span className="story-avatar" aria-hidden="true">
                           <span>{getInitials(story.name)}</span>
+                          {getPersonPortrait(story) && (
+                            <img
+                              src={getPersonPortrait(story)}
+                              alt={story.name}
+                              width={56}
+                              height={56}
+                              loading="eager"
+                              decoding="async"
+                              onError={(e) => { e.currentTarget.style.display = "none"; }}
+                            />
+                          )}
                         </span>
                         <div className="story-person">
                           <strong>{story.name}</strong>

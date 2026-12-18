@@ -65,7 +65,7 @@ function UncapPlansSection() {
 
                   <div className="uncap-tier-top">
                     <div className="plan-wordmark">
-                      <JenovateLogo surface={plan.popular ? "dark" : "light"} />
+                      <JenovateLogo />
                     </div>
 
                     <div className="uncap-tier-title-wrap">

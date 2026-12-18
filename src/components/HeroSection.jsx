@@ -409,17 +409,8 @@ function HeroSection() {
 
       <section className="visual-panel unlox-hero-showcase relative" aria-label="Jenovate learning media">
         <div className="slide-photo-container slide-image-motion">
-          <img
-            className="slide-photo-img hero-loop-video hero-loop-poster"
-            src={realisticScenePhotos.heroStudentsCollaborating}
-            alt="Learners collaborating on a Jenovate project"
-            width="1280"
-            height="900"
-            fetchPriority="high"
-            decoding="async"
-          />
           <video
-            className="slide-photo-img hero-loop-video hero-loop-video-desktop"
+            className="slide-photo-img hero-loop-video"
             src={heroLoopVideo}
             poster={realisticScenePhotos.heroStudentsCollaborating}
             aria-label="Jenovate learning program video"
@@ -427,7 +418,7 @@ function HeroSection() {
             autoPlay
             loop
             playsInline
-            preload="none"
+            preload="metadata"
           />
           <div className="hero-visual-note" aria-hidden="true">
             <span className="hero-visual-note-kicker">JENOVATE / LEARNING IN ACTION</span>

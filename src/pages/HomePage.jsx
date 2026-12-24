@@ -69,12 +69,17 @@ function HomePage() {
       <Link
         to="/wrapped/2026"
         className="wrapped-2026-fab"
-        aria-label="Explore Jenovate Wrapped 2026"
+        aria-label="See our Jenovate Wrapped 2026"
       >
-        <span className="wrapped-2026-fab-orb" aria-hidden="true">
-          <Sparkles size={15} />
+        <span className="wrapped-2026-fab-badge" aria-hidden="true">2026</span>
+        <span className="wrapped-2026-fab-surface">
+          <span className="wrapped-2026-fab-arc wrapped-2026-fab-arc--bl" aria-hidden="true" />
+          <span className="wrapped-2026-fab-arc wrapped-2026-fab-arc--tr" aria-hidden="true" />
+          <span className="wrapped-2026-fab-label">
+            See our Wrapped
+            <Sparkles size={15} className="wrapped-2026-fab-spark" aria-hidden="true" />
+          </span>
         </span>
-        <span className="wrapped-2026-fab-label">2026 WRAPPED ✨</span>
       </Link>
     </>
   );

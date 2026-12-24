@@ -83,7 +83,7 @@ const artificialIntelligenceContent = {
   certificateTitle: "Industry Recognized Certificate",
   certificateDescription: "Validate your skills with a verified completion certificate from Jenovate. Add it to your LinkedIn profile and resume to stand out to recruiters.",
   facts: [
-    { label: "Next batch", value: "October 5th", icon: Clock3 },
+    { label: "Learning level", value: "Beginner to Advanced", icon: GraduationCap },
     { label: "Duration", value: "10 weeks", icon: BookOpen },
     { label: "Avg. salary", value: "₹6–12 LPA", icon: BriefcaseBusiness },
     { label: "Market growth", value: "35% · $196B+", icon: Rocket },

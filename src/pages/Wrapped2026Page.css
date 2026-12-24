@@ -736,3 +736,121 @@
   .unseen-outro-chart { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   .unseen-scroll-cue { display: none; }
 }
+
+/* 8. Interactive Bottom Snowdrift (Wrapped-only, wipeable with cursor/touch) */
+.wrapped-snowdrift-layer {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 136px;
+  z-index: 98;
+  pointer-events: none;
+  overflow: hidden;
+}
+.wrapped-snowdrift-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  transition: filter 0.35s ease;
+}
+.wrapped-snowdrift-layer.is-dark-bg .wrapped-snowdrift-canvas {
+  filter: drop-shadow(0 -5px 14px rgba(147, 197, 253, 0.36));
+}
+.wrapped-snowdrift-layer.is-light-bg .wrapped-snowdrift-canvas {
+  filter: drop-shadow(0 -4px 10px rgba(15, 39, 78, 0.14));
+}
+.wrapped-snowdrift-hint {
+  position: absolute;
+  left: 50%;
+  bottom: 66px;
+  transform: translate(-50%, 6px);
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: rgba(7, 19, 42, 0.72);
+  border: 1px solid rgba(191, 219, 254, 0.35);
+  backdrop-filter: blur(8px);
+  color: #f0f7ff;
+  font-family: "DM Mono", ui-monospace, monospace;
+  font-size: 10px;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+  opacity: 0;
+  transition: opacity 0.55s ease, transform 0.55s ease;
+  pointer-events: none;
+}
+.wrapped-snowdrift-hint.is-visible {
+  opacity: 0.88;
+  transform: translate(-50%, 0);
+}
+.wrapped-snowdrift-reset {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  z-index: 102;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 13px;
+  border-radius: 999px;
+  border: 1px solid rgba(147, 197, 253, 0.45);
+  background: rgba(7, 19, 42, 0.86);
+  backdrop-filter: blur(10px);
+  color: #f8fafc;
+  font-family: "DM Mono", ui-monospace, monospace;
+  font-size: 10.5px;
+  font-weight: 500;
+  letter-spacing: 0.03em;
+  cursor: pointer;
+  pointer-events: auto;
+  box-shadow: 0 8px 20px rgba(7, 19, 42, 0.28);
+  transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease;
+}
+.wrapped-snowdrift-reset:hover {
+  transform: translateY(-2px);
+  background: #0373ff;
+  border-color: rgba(255, 255, 255, 0.7);
+}
+.wrapped-snowdrift-layer.is-light-bg .wrapped-snowdrift-reset {
+  background: rgba(255, 255, 255, 0.94);
+  color: #0b1b3a;
+  border-color: rgba(3, 115, 255, 0.28);
+}
+.wrapped-snowdrift-layer.is-light-bg .wrapped-snowdrift-reset:hover {
+  background: #0373ff;
+  color: #ffffff;
+}
+
+/* Soft snow dusting cap on the bottom chapter dock */
+.unseen-chapter-dock::before {
+  content: "";
+  position: absolute;
+  left: 14px;
+  right: 14px;
+  top: -3px;
+  height: 5px;
+  border-radius: 999px;
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(255, 255, 255, 0.85) 18%,
+    rgba(232, 244, 255, 0.92) 48%,
+    rgba(255, 255, 255, 0.78) 78%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  opacity: 0.72;
+  pointer-events: none;
+}
+
+@media (max-width: 640px) {
+  .wrapped-snowdrift-hint {
+    bottom: 70px;
+    font-size: 9px;
+  }
+  .wrapped-snowdrift-reset {
+    right: 12px;
+    bottom: 66px;
+    font-size: 9.5px;
+    padding: 6px 10px;
+  }
+}

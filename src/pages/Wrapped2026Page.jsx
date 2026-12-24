@@ -2,6 +2,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { ArrowDown, ArrowLeft, ArrowRight, Sparkles } from "lucide-react";
 import { Link } from "react-router-dom";
 import JenovateLogo from "../components/JenovateLogo.jsx";
+import WrappedSnowDrift from "../components/WrappedSnowDrift.jsx";
 import {
   WRAPPED_MONTH_META,
   fetchJenovateWrapped2026,
@@ -692,6 +693,9 @@ export default function Wrapped2026Page() {
           </div>
         </section>
       </div>
+
+      {/* 5. INTERACTIVE BOTTOM SNOWDRIFT (Wrapped-only, wipeable with mouse/touch) */}
+      <WrappedSnowDrift active={loaderDone} isDarkChapter={isLightHeader} />
     </div>
   );
 }

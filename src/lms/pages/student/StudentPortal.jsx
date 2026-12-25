@@ -1,6 +1,6 @@
+import StudentDashboard from "./StudentDashboard";
 import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import {
-  Award,
   BookOpen,
   CheckCircle2,
   ChevronLeft,
@@ -10,8 +10,8 @@ import {
   Compass,
   Copy,
   ExternalLink,
-  Flame,
   Gift,
+  GraduationCap,
   HelpCircle,
   LayoutDashboard,
   LifeBuoy,
@@ -377,23 +377,29 @@ export default function StudentPortal() {
     }
   }, [scopedBatches, selectedBatchId]);
 
-  const getCourseProgressPct = useCallback(
-    (course) => {
+  const courseProgress = useMemo(() => {
+    const result = new Map();
+    for (const course of myCourses) {
       const row = progressRows.find((p) => sameId(p.course_id, course.id));
-      const modules = parseCourseModules(course.modules);
-      const totalLessons = modules.reduce((acc, m) => acc + (Array.isArray(m.lessons) ? m.lessons.length : 0), 0);
-      const completed = Array.isArray(row?.completed_lessons) ? row.completed_lessons.length : 0;
-      if (!totalLessons) return row?.quiz_completed ? 100 : 0;
-      return Math.min(100, Math.round((completed / totalLessons) * 100));
-    },
-    [progressRows]
-  );
+      const lessons = parseCourseModules(course.modules).reduce(
+        (sum, mod) => sum + (Array.isArray(mod.lessons) ? mod.lessons.length : 0), 0
+      );
+      const saved = Array.isArray(row?.completed_lessons) ? row.completed_lessons : [];
+      const completed = Math.min(lessons, new Set(saved).size);
+      const percent = lessons ? Math.round(100 * completed / lessons) : row?.quiz_completed ? 100 : 0;
+      result.set(String(course.id), { lessons, completed, percent });
+    }
+    return result;
+  }, [myCourses, progressRows]);
 
-  const overallProgressPct = useMemo(() => {
-    if (!myCourses.length) return 0;
-    const sum = myCourses.reduce((acc, c) => acc + getCourseProgressPct(c), 0);
-    return Math.round(sum / myCourses.length);
-  }, [myCourses, getCourseProgressPct]);
+  const getCourseProgressPct = (course) => courseProgress.get(String(course.id))?.percent ?? 0;
+  const totals = { lessons: 0, completed: 0, percent: 0 };
+  for (const entry of courseProgress.values()) {
+    totals.lessons += entry.lessons;
+    totals.completed += entry.completed;
+    totals.percent += entry.percent;
+  }
+  const overallProgressPct = myCourses.length ? Math.round(totals.percent / myCourses.length) : 0;
 
   function selectView(viewId, extraParams = {}) {
     setActiveView(viewId);
@@ -688,12 +694,8 @@ export default function StudentPortal() {
     ? createReferralText({ ...user, referral_key: referralCode, referral_link: refUrl })
     : "";
 
-  const totalModulesCount = myCourses.reduce((acc, c) => acc + parseCourseModules(c.modules).length, 0);
-  const completedModulesCount = progressRows.reduce(
-    (acc, p) => acc + (Array.isArray(p.completed_modules) ? p.completed_modules.length : 0),
-    0
-  );
-  const pendingTasksCount = tasks.filter((t) => !submissions.some((s) => sameId(s.task_id, t.id))).length;
+  const pendingTasks = tasks.filter((t) => !submissions.some((s) => sameId(s.task_id, t.id)));
+  const pendingTasksCount = pendingTasks.length;
   const passedQuizzesCount = quizAttempts.filter((q) => q.passed).length;
 
   const studentNotifications = [
@@ -738,103 +740,44 @@ export default function StudentPortal() {
         <>
           {activeView === "dashboard" && (
             <>
-              <div className="role-dashboard-welcome"><h2>Your learning, at a glance.</h2><p>Track your progress and pick up where you left off.</p></div>
-              <div className="lms-stats-grid">
-                <LmsStatCard icon={BookOpen} label="Enrolled Courses" value={myCourses.length} hint="Active programs" tone="purple" />
-                <LmsStatCard
-                  icon={Award}
-                  label="Learning Progress"
-                  value={`${overallProgressPct}%`}
-                  hint={`${completedModulesCount}/${totalModulesCount} modules`}
-                  tone="green"
-                />
-                <LmsStatCard
-                  icon={ClipboardList}
-                  label="Pending Tasks"
-                  value={pendingTasksCount}
-                  hint={`${submissions.length} submitted`}
-                  tone="gold"
-                />
-                <LmsStatCard
-                  icon={Trophy}
-                  label="Quizzes Passed"
-                  value={passedQuizzesCount}
-                  hint={`${quizAttempts.length} total attempts`}
-                  tone="navy"
-                />
-              </div>
+              <StudentDashboard
+                user={user}
+                navigate={selectView}
+                courseCount={myCourses.length}
+                progress={overallProgressPct}
+                lessons={totals.lessons}
+                completed={totals.completed}
+                pending={pendingTasks}
+                submitted={submissions.length}
+                passed={passedQuizzesCount}
+                attempts={quizAttempts.length}
+                announcements={announcements}
+              >
+                <div className="lms-analytics-grid">
+                  <LmsCard title="Course progress" subtitle="Lesson completion by course">
+                    <LmsBarChart
+                      items={myCourses.map((c) => ({
+                        id: c.id,
+                        label: c.title,
+                        value: getCourseProgressPct(c),
+                      }))}
+                      emptyLabel="Enroll in a course to track lesson completion."
+                    />
+                  </LmsCard>
 
-              {/* 7-Day Weekly Streak Fire Tracker */}
-              <section className="lms-streak-card" aria-label="7-day learning streak">
-                <div className="lms-streak-header">
-                  <div className="lms-streak-title">
-                    <span className="lms-streak-hero-flame" aria-hidden="true">
-                      <Flame size={22} />
-                    </span>
-                    <div>
-                      <h3 style={{ margin: 0, fontSize: 16, fontWeight: 800 }}>
-                        {Number(user?.streak_count || 0)}-Day Learning Streak
-                      </h3>
-                      <p style={{ margin: "2px 0 0", fontSize: 12.5, color: "#8992A5" }}>
-                        Log in daily to light up all 7 days and earn +10 coins every day.
-                      </p>
-                    </div>
-                  </div>
-                  <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
-                    <LmsBadge tone="warning">{formatNumber(user?.coins || 0)} Coins</LmsBadge>
-                    <LmsBadge tone="success">
-                      {Math.min(7, Number(user?.streak_count || 0))}/7 This Week
-                    </LmsBadge>
-                  </div>
+                  <LmsCard title="Tasks & Assessments" subtitle="Submissions and passed quizzes">
+                    <LmsDonutChart
+                      centerLabel={submissions.length + pendingTasksCount + passedQuizzesCount === 1 ? "Item" : "Items"}
+                      centerValue={String(submissions.length + pendingTasksCount + passedQuizzesCount)}
+                      segments={[
+                        { label: "Submitted Tasks", value: submissions.length, color: "#16A36A" },
+                        { label: "Pending Tasks", value: pendingTasksCount, color: "#F0A43A" },
+                        { label: "Passed Quizzes", value: passedQuizzesCount, color: "#6D4AFF" },
+                      ]}
+                    />
+                  </LmsCard>
                 </div>
-
-                <div className="lms-streak-days">
-                  {["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"].map((day, idx) => {
-                    const jsDay = new Date().getDay(); // 0=Sun..6=Sat
-                    const todayIdx = jsDay === 0 ? 6 : jsDay - 1;
-                    const streakLen = Math.min(7, Math.max(0, Number(user?.streak_count || 0)));
-                    const litCount = streakLen;
-                    const isLit = idx <= todayIdx && idx > todayIdx - litCount;
-                    const isToday = idx === todayIdx;
-                    return (
-                      <div
-                        key={day}
-                        className={`lms-streak-day ${isLit ? "is-lit" : ""} ${isToday ? "is-today" : ""}`}
-                      >
-                        <span className="lms-streak-day-flame" aria-hidden="true">
-                          <Flame size={17} />
-                        </span>
-                        <span>{day}</span>
-                      </div>
-                    );
-                  })}
-                </div>
-              </section>
-
-              <div className="lms-analytics-grid">
-                <LmsCard title="Course Progress Analytics" subtitle="Live completion across your enrolled courses">
-                  <LmsBarChart
-                    items={myCourses.map((c) => ({
-                      id: c.id,
-                      label: c.title,
-                      value: getCourseProgressPct(c),
-                    }))}
-                    emptyLabel="Enroll in a course to track lesson completion."
-                  />
-                </LmsCard>
-
-                <LmsCard title="Tasks & Assessments" subtitle="Real submission and quiz breakdown">
-                  <LmsDonutChart
-                    centerLabel="Items"
-                    centerValue={String(submissions.length + pendingTasksCount + passedQuizzesCount)}
-                    segments={[
-                      { label: "Submitted Tasks", value: submissions.length, color: "#16A36A" },
-                      { label: "Pending Tasks", value: pendingTasksCount, color: "#F0A43A" },
-                      { label: "Passed Quizzes", value: passedQuizzesCount, color: "#6D4AFF" },
-                    ]}
-                  />
-                </LmsCard>
-              </div>
+              </StudentDashboard>
 
               {/* Interactive Featured Courses Slider */}
               {catalogCourses.length > 0 && (
@@ -869,7 +812,18 @@ export default function StudentPortal() {
                         return (
                           <article key={course.id} className="lms-course-card">
                             <div className="lms-course-thumb">
-                              {course.thumbnail_url && <img src={course.thumbnail_url} alt={course.title} loading="lazy" />}
+                              <div className="jd-cover" aria-hidden="true">
+                                <GraduationCap size={54} strokeWidth={1.5} />
+                              </div>
+                              {course.thumbnail_url && (
+                                <img
+                                  src={course.thumbnail_url}
+                                  alt=""
+                                  loading="lazy"
+                                  key={course.thumbnail_url}
+                                  onError={(event) => { event.currentTarget.hidden = true; }}
+                                />
+                              )}
                             </div>
                             <div className="lms-course-body">
                               <div style={{ display: "flex", justifyContent: "space-between", gap: 8 }}>
@@ -955,26 +909,17 @@ export default function StudentPortal() {
                 </LmsCard>
 
                 <LmsCard
-                  title="Recent Announcements & Tasks"
-                  subtitle="Latest updates from your mentors"
+                  title="Recent tasks"
+                  subtitle="Assignment deadlines and submission status"
                   actions={
                     <button type="button" className="lms-btn-link" onClick={() => selectView("tasks")}>
                       All tasks
                     </button>
                   }
                 >
-                  {announcements.length || tasks.length ? (
+                  {tasks.length ? (
                     <div className="lms-list">
-                      {announcements.slice(0, 2).map((a) => (
-                        <div key={a.id} className="lms-list-row">
-                          <div>
-                            <strong>{a.title || "Announcement"}</strong>
-                            <small>{a.message || a.content}</small>
-                          </div>
-                          <LmsBadge tone="blue">{formatDate(a.created_at)}</LmsBadge>
-                        </div>
-                      ))}
-                      {tasks.slice(0, 2).map((t) => {
+                      {tasks.slice(0, 4).map((t) => {
                         const sub = submissions.find((s) => sameId(s.task_id, t.id));
                         return (
                           <div key={t.id} className="lms-list-row">
@@ -988,7 +933,7 @@ export default function StudentPortal() {
                       })}
                     </div>
                   ) : (
-                    <LmsEmptyState icon={Megaphone} title="All caught up" detail="No pending announcements or tasks." />
+                    <LmsEmptyState icon={ClipboardList} title="All caught up" detail="No assignments yet." />
                   )}
                 </LmsCard>
               </div>

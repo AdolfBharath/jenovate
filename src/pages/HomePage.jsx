@@ -23,6 +23,21 @@ function HomePage() {
     <>
       <main className="home-page min-h-screen bg-[#fafafa] text-[#1e304f]">
         <div className="home-hero-frame"><HeroSection /></div>
+        <Link
+          to="/wrapped/2026"
+          className="wrapped-2026-fab"
+          aria-label="See our Jenovate Wrapped 2026"
+        >
+          <span className="wrapped-2026-fab-badge" aria-hidden="true">2026</span>
+          <span className="wrapped-2026-fab-surface">
+            <span className="wrapped-2026-fab-arc wrapped-2026-fab-arc--bl" aria-hidden="true" />
+            <span className="wrapped-2026-fab-arc wrapped-2026-fab-arc--tr" aria-hidden="true" />
+            <span className="wrapped-2026-fab-label">
+              See our Wrapped
+              <Sparkles size={15} className="wrapped-2026-fab-spark" aria-hidden="true" />
+            </span>
+          </span>
+        </Link>
         <div className="home-quick-actions">
           <button className="home-inline-callback" type="button" onClick={() => window.dispatchEvent(new CustomEvent("uncap:open-lead-prompt", { detail: { source: "Callback request" } }))}>
             Request a callback
@@ -66,21 +81,7 @@ function HomePage() {
         <ScrollReveal><CareerFinalCta /></ScrollReveal>
       </main>
       <SiteFooter />
-      <Link
-        to="/wrapped/2026"
-        className="wrapped-2026-fab"
-        aria-label="See our Jenovate Wrapped 2026"
-      >
-        <span className="wrapped-2026-fab-badge" aria-hidden="true">2026</span>
-        <span className="wrapped-2026-fab-surface">
-          <span className="wrapped-2026-fab-arc wrapped-2026-fab-arc--bl" aria-hidden="true" />
-          <span className="wrapped-2026-fab-arc wrapped-2026-fab-arc--tr" aria-hidden="true" />
-          <span className="wrapped-2026-fab-label">
-            See our Wrapped
-            <Sparkles size={15} className="wrapped-2026-fab-spark" aria-hidden="true" />
-          </span>
-        </span>
-      </Link>
+
     </>
   );
 }

@@ -1,240 +1,70 @@
-/**
- * Renders a 1080 × 1920 (9:16 Instagram Story) PNG recap card for Jenovate Wrapped 2026
- * using pure Canvas 2D — zero external dependencies, zero private user data.
- */
+import { story, displayValue, cardMetrics } from "../services/wrappedStory.js";
 
-function formatStat(value) {
-  if (typeof value === "number" && Number.isFinite(value)) {
-    return value.toLocaleString("en-IN");
-  }
-  return "—";
-}
-
-function drawRoundedRect(ctx, x, y, w, h, r) {
-  const radius = Math.min(r, w / 2, h / 2);
-  ctx.beginPath();
-  ctx.moveTo(x + radius, y);
-  ctx.arcTo(x + w, y, x + w, y + h, radius);
-  ctx.arcTo(x + w, y + h, x, y + h, radius);
-  ctx.arcTo(x, y + h, x, y, radius);
-  ctx.arcTo(x, y, x + w, y, radius);
-  ctx.closePath();
-}
-
-function clampText(ctx, text, maxWidth) {
-  const str = String(text ?? "");
-  if (ctx.measureText(str).width <= maxWidth) return str;
-  let trimmed = str;
-  while (trimmed.length > 1 && ctx.measureText(`${trimmed}…`).width > maxWidth) {
-    trimmed = trimmed.slice(0, -1);
-  }
-  return `${trimmed}…`;
-}
-
-export async function generateWrappedShareCardBlob(wrappedData) {
-  const width = 1080;
-  const height = 1920;
-
+export async function generateWrappedShareCardBlob() {
   const canvas = document.createElement("canvas");
-  canvas.width = width;
-  canvas.height = height;
+  canvas.width = 1080;
+  canvas.height = 1350;
   const ctx = canvas.getContext("2d");
-  if (!ctx) throw new Error("Canvas 2D context is not available.");
+  const ink = "#10295f";
+  const gold = "#ffda59";
+  const text = (label, x, y, font, color) => {
+    ctx.fillStyle = color;
+    ctx.font = font;
+    ctx.fillText(label, x, y);
+  };
+  ctx.fillStyle = "#0966ed";
+  ctx.fillRect(0, 0, 1080, 1350);
+  ctx.fillStyle = "#ffffff35";
+  for (let x = 10; x < 1080; x += 32) {
+    for (let y = 10; y < 1350; y += 32) ctx.fillRect(x, y, 3, 3);
+  }
+  text("Jenovate.", 65, 104, "900 56px Arial", "white");
+  text("Wrapped", 60, 254, "bold 118px Arial", "white");
+  text("2026", 60, 410, "italic bold 168px Georgia", gold);
 
-  const totals = wrappedData?.totals || {};
-  const months = Array.isArray(wrappedData?.months) ? wrappedData.months : [];
-
-  // Background deep navy cosmos gradient
-  const bg = ctx.createLinearGradient(0, 0, width, height);
-  bg.addColorStop(0, "#07132A");
-  bg.addColorStop(0.42, "#0D2248");
-  bg.addColorStop(0.76, "#0A1B3D");
-  bg.addColorStop(1, "#050B1B");
-  ctx.fillStyle = bg;
-  ctx.fillRect(0, 0, width, height);
-
-  // Soft electric blue & indigo radial glows
-  const glowA = ctx.createRadialGradient(width * 0.82, height * 0.14, 30, width * 0.82, height * 0.14, 520);
-  glowA.addColorStop(0, "rgba(3, 115, 255, 0.34)");
-  glowA.addColorStop(1, "rgba(3, 115, 255, 0)");
-  ctx.fillStyle = glowA;
-  ctx.fillRect(0, 0, width, height);
-
-  const glowB = ctx.createRadialGradient(width * 0.16, height * 0.78, 40, width * 0.16, height * 0.78, 560);
-  glowB.addColorStop(0, "rgba(109, 74, 255, 0.28)");
-  glowB.addColorStop(1, "rgba(109, 74, 255, 0)");
-  ctx.fillStyle = glowB;
-  ctx.fillRect(0, 0, width, height);
-
-  // Subtle decorative concentric rings in corners matching the Wrapped identity
+  const cover = story[0];
+  const photo = new Image();
+  photo.src = cover.src;
+  await photo.decode();
+  const [x, y, w, h, angle] = cover.photo;
   ctx.save();
-  ctx.strokeStyle = "rgba(96, 165, 250, 0.14)";
-  ctx.lineWidth = 28;
+  ctx.translate(824, 260);
+  ctx.rotate(.09);
+  ctx.fillStyle = "white";
+  ctx.fillRect(-190, -114, 380, 279);
+  ctx.fillStyle = gold;
+  ctx.fillRect(-68, -138, 136, 42);
+  text(cover.caption, -140, 140, "italic bold 30px Georgia", ink);
+  ctx.scale(2.2,2.2);
   ctx.beginPath();
-  ctx.arc(width + 40, 120, 260, 0, Math.PI * 2);
-  ctx.stroke();
-
-  ctx.strokeStyle = "rgba(3, 115, 255, 0.16)";
-  ctx.lineWidth = 24;
-  ctx.beginPath();
-  ctx.arc(-60, height - 100, 280, 0, Math.PI * 2);
-  ctx.stroke();
+  ctx.rect(-w/2,-h/2,w,h);
+  ctx.clip();
+  ctx.rotate(-angle * Math.PI / 180);
+  ctx.drawImage(photo,-x,-y,240,300);
   ctx.restore();
 
-  // Subtle frosted outer border
-  drawRoundedRect(ctx, 44, 44, width - 88, height - 88, 44);
-  ctx.strokeStyle = "rgba(147, 197, 253, 0.22)";
-  ctx.lineWidth = 2;
-  ctx.stroke();
-
-  // Header badge row
-  drawRoundedRect(ctx, 88, 108, 286, 56, 28);
-  ctx.fillStyle = "rgba(3, 115, 255, 0.22)";
-  ctx.fill();
-  ctx.strokeStyle = "rgba(96, 165, 250, 0.5)";
-  ctx.lineWidth = 1.5;
-  ctx.stroke();
-
-  ctx.fillStyle = "#93C5FD";
-  ctx.font = '700 22px "DM Mono", ui-monospace, monospace';
-  ctx.textBaseline = "middle";
-  ctx.fillText("[2026_WRAPPED]", 122, 137);
-
-  ctx.fillStyle = "#FFFFFF";
-  ctx.font = '800 30px "Manrope", "Plus Jakarta Sans", system-ui, sans-serif';
-  ctx.textAlign = "right";
-  ctx.fillText("JENOVATE", width - 88, 137);
-  ctx.textAlign = "left";
-
-  // Hero Title
-  ctx.fillStyle = "#93C5FD";
-  ctx.font = '700 30px "Manrope", "Plus Jakarta Sans", system-ui, sans-serif';
-  ctx.fillText("YEAR IN REVIEW", 88, 268);
-
-  const titleGrad = ctx.createLinearGradient(88, 300, 920, 560);
-  titleGrad.addColorStop(0, "#FFFFFF");
-  titleGrad.addColorStop(0.55, "#BFDBFE");
-  titleGrad.addColorStop(1, "#3B82F6");
-  ctx.fillStyle = titleGrad;
-  ctx.font = '800 132px "Manrope", "Plus Jakarta Sans", system-ui, sans-serif';
-  ctx.fillText("2026", 82, 392);
-  ctx.fillText("WRAPPED.", 82, 520);
-
-  ctx.fillStyle = "rgba(226, 232, 240, 0.88)";
-  ctx.font = '500 30px "Plus Jakarta Sans", system-ui, sans-serif';
-  ctx.fillText("One year. 12 months. Countless milestones.", 88, 608);
-
-  // Highlight Stat Cards (2 columns × 3 rows)
-  const cards = [
-    { label: "REGISTRATIONS", value: formatStat(totals.totalRegistrations), accent: "#60A5FA" },
-    { label: "ACTIVE STUDENTS", value: formatStat(totals.totalActiveStudents), accent: "#38BDF8" },
-    { label: "COURSE ENROLLMENTS", value: formatStat(totals.totalCourseEnrollments), accent: "#818CF8" },
-    { label: "LEARNING HOURS", value: formatStat(totals.totalLearningHours), accent: "#60A5FA" },
-    { label: "SESSIONS CONDUCTED", value: formatStat(totals.totalSessionsConducted), accent: "#93C5FD" },
-    { label: "CERTIFICATES ISSUED", value: formatStat(totals.totalCertificatesIssued), accent: "#A5B4FC" },
-  ];
-
-  const gridTop = 678;
-  const gap = 24;
-  const cardW = (width - 176 - gap) / 2;
-  const cardH = 186;
-
-  cards.forEach((card, idx) => {
-    const col = idx % 2;
-    const row = Math.floor(idx / 2);
-    const x = 88 + col * (cardW + gap);
-    const y = gridTop + row * (cardH + gap);
-
-    drawRoundedRect(ctx, x, y, cardW, cardH, 28);
-    ctx.fillStyle = "rgba(255, 255, 255, 0.065)";
-    ctx.fill();
-    ctx.strokeStyle = "rgba(147, 197, 253, 0.24)";
-    ctx.lineWidth = 1.5;
-    ctx.stroke();
-
-    // Accent bar
-    drawRoundedRect(ctx, x + 32, y + 32, 48, 6, 3);
-    ctx.fillStyle = card.accent;
-    ctx.fill();
-
-    ctx.fillStyle = "#93C5FD";
-    ctx.font = '600 19px "DM Mono", ui-monospace, monospace';
-    ctx.fillText(clampText(ctx, card.label, cardW - 64), x + 32, y + 72);
-
-    ctx.fillStyle = "#FFFFFF";
-    ctx.font = '800 58px "Manrope", "Plus Jakarta Sans", system-ui, sans-serif';
-    ctx.fillText(clampText(ctx, card.value, cardW - 64), x + 32, y + 136);
-  });
-
-  // 12-Month Growth Bar Chart panel
-  const chartX = 88;
-  const chartY = 1326;
-  const chartW = width - 176;
-  const chartH = 310;
-
-  drawRoundedRect(ctx, chartX, chartY, chartW, chartH, 32);
-  ctx.fillStyle = "rgba(255, 255, 255, 0.055)";
-  ctx.fill();
-  ctx.strokeStyle = "rgba(96, 165, 250, 0.24)";
-  ctx.lineWidth = 1.5;
-  ctx.stroke();
-
-  ctx.fillStyle = "#93C5FD";
-  ctx.font = '600 20px "DM Mono", ui-monospace, monospace';
-  ctx.fillText("[2026_MONTHLY_MOMENTUM]", chartX + 36, chartY + 48);
-
-  const barValues = months.map((m) => {
-    const v = typeof m.newRegistrations === "number" ? m.newRegistrations : m.courseEnrollments;
-    return typeof v === "number" && v > 0 ? v : 0;
-  });
-  const maxVal = Math.max(1, ...barValues);
-  const innerX = chartX + 36;
-  const innerW = chartW - 72;
-  const baseLineY = chartY + chartH - 64;
-  const maxBarH = 152;
-  const slotW = months.length > 0 ? innerW / months.length : innerW;
-  const barW = Math.min(44, Math.max(18, slotW * 0.62));
-
-  months.forEach((m, i) => {
-    const val = barValues[i];
-    const h = Math.max(14, (val / maxVal) * maxBarH);
-    const bx = innerX + i * slotW + (slotW - barW) / 2;
-    const by = baseLineY - h;
-
-    drawRoundedRect(ctx, bx, by, barW, h, 10);
-    const barGrad = ctx.createLinearGradient(0, by, 0, baseLineY);
-    barGrad.addColorStop(0, "#60A5FA");
-    barGrad.addColorStop(1, "#0373FF");
-    ctx.fillStyle = barGrad;
-    ctx.fill();
-
-    ctx.fillStyle = "rgba(226, 232, 240, 0.78)";
-    ctx.font = '600 17px "DM Mono", ui-monospace, monospace';
-    ctx.textAlign = "center";
-    ctx.fillText(String(m.shortName || "").slice(0, 3), bx + barW / 2, baseLineY + 28);
-  });
-  ctx.textAlign = "left";
-
-  // Footer CTA & URL
-  ctx.fillStyle = "#FFFFFF";
-  ctx.font = '800 34px "Manrope", "Plus Jakarta Sans", system-ui, sans-serif';
+  ctx.save();
+  ctx.translate(540, 852);
+  ctx.rotate(-.025);
+  ctx.fillStyle = "#fffdf6";
+  ctx.fillRect(-470,-352,940,704);
+  ctx.fillStyle = gold;
+  ctx.fillRect(-110,-378,220,52);
   ctx.textAlign = "center";
-  ctx.fillText("2026 WAS OUR YEAR. JUST GETTING STARTED.", width / 2, 1732);
 
-  ctx.fillStyle = "#60A5FA";
-  ctx.font = '600 24px "DM Mono", ui-monospace, monospace';
-  ctx.fillText("jenovate.in/wrapped/2026", width / 2, 1790);
-
-  return new Promise((resolve, reject) => {
-    canvas.toBlob(
-      (blob) => {
-        if (blob) resolve(blob);
-        else reject(new Error("Could not encode Wrapped PNG image."));
-      },
-      "image/png",
-      0.95,
-    );
+  cardMetrics.forEach((item, i) => {
+    const column = i === 6 ? 0 : (i % 2 ? 224 : -224);
+    const row = -220 + Math.floor(i / 2) * 156;
+    text(displayValue(item), column, row, "900 82px Arial", ink);
+    text(item.accent === "hours" ? "learning hours" : item.accent, column, row + 45, "italic bold 38px Georgia", "#0966ed");
   });
+  ctx.restore();
+  ctx.textAlign = "center";
+  text("jenovate.in/wrapped/2026", 540, 1294, "bold 36px Arial", "white");
+  return new Promise((resolve, reject) => canvas.toBlob(blob => {
+    if (blob) resolve(blob);
+    else reject(new Error("Could not encode Wrapped card"));
+  }, "image/png"));
 }
 
 export function downloadWrappedBlob(blob, filename = "jenovate-wrapped-2026.png") {
@@ -249,9 +79,9 @@ export function downloadWrappedBlob(blob, filename = "jenovate-wrapped-2026.png"
   window.setTimeout(() => URL.revokeObjectURL(url), 1500);
 }
 
-export async function shareOrDownloadWrapped2026(wrappedData) {
+export async function shareOrDownloadWrapped2026() {
   const filename = "jenovate-wrapped-2026.png";
-  const blob = await generateWrappedShareCardBlob(wrappedData);
+  const blob = await generateWrappedShareCardBlob();
 
   if (typeof navigator !== "undefined" && typeof navigator.share === "function") {
     try {

@@ -28,7 +28,7 @@ function ContactPage() {
             <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-sky-200">Contact Us</p>
             <h1 className="mt-3 font-display text-4xl font-extrabold sm:text-5xl">Get in touch with Jenovate.</h1>
             <p className="mt-4 max-w-2xl text-sm leading-7 text-white/80 sm:text-base">
-              Have questions about courses, Launchpad plans, Campus Ambassador, or partnerships? Reach out directly to our Bengaluru team.
+              Have questions about courses, Launchpad plans, or partnerships? Reach out directly to our Bengaluru team.
             </p>
           </div>
         </section>

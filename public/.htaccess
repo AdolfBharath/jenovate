@@ -1,0 +1,40 @@
+# Jenovate Hostinger Production Rules (Security + Agent Readiness + SPA Routing)
+
+<IfModule mod_headers.c>
+  # Security headers
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set X-Frame-Options "DENY"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set Strict-Transport-Security "max-age=63072000; includeSubDomains; preload"
+  Header always set Permissions-Policy "camera=(), microphone=(), geolocation=()"
+  Header always set Cross-Origin-Opener-Policy "same-origin-allow-popups"
+
+  # RFC 8288 Link header advertising agent-readable resources
+  Header always set Link "</llms.txt>; rel=\"describedby\"; type=\"text/plain\", </index.md>; rel=\"alternate\"; type=\"text/markdown\""
+</IfModule>
+
+<IfModule mod_mime.c>
+  AddType text/markdown .md
+  AddCharset utf-8 .md .txt
+</IfModule>
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+
+  # Block common automated WordPress/PHP scanner paths
+  RewriteRule ^wp-admin - [F,L,NC]
+  RewriteRule ^xmlrpc\.php$ - [F,L,NC]
+  RewriteRule \.php$ - [F,L,NC]
+
+  # Serve Markdown representation of homepage when requested via Accept: text/markdown
+  RewriteCond %{HTTP_ACCEPT} text/markdown [NC]
+  RewriteRule ^$ /index.md [L,T=text/markdown]
+
+  # Allow existing static files and directories (including .well-known, llms.txt, robots.txt, sitemap.xml)
+  RewriteCond %{REQUEST_FILENAME} -f [OR]
+  RewriteCond %{REQUEST_FILENAME} -d
+  RewriteRule ^ - [L]
+
+  # SPA fallback for React Router
+  RewriteRule ^ /index.html [L]
+</IfModule>

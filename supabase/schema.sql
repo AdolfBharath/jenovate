@@ -273,7 +273,12 @@ CREATE TABLE IF NOT EXISTS public.support_notifications (
 CREATE TABLE IF NOT EXISTS public.lms_course_orders (
   id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
   user_id uuid NOT NULL REFERENCES public.users(id) ON DELETE CASCADE,
-  course_id uuid NOT NULL REFERENCES public.courses(id) ON DELETE CASCADE,
+  course_id uuid REFERENCES public.courses(id) ON DELETE CASCADE,
+  product_type text NOT NULL DEFAULT 'course' CHECK (product_type IN ('course', 'launchpad')),
+  product_ref text,
+  original_amount numeric(10, 2),
+  discount_amount numeric(10, 2) NOT NULL DEFAULT 0,
+  refunded_amount numeric(10, 2) NOT NULL DEFAULT 0,
   amount numeric(10, 2) NOT NULL,
   currency text NOT NULL DEFAULT 'INR',
   status text NOT NULL DEFAULT 'pending',
@@ -281,14 +286,18 @@ CREATE TABLE IF NOT EXISTS public.lms_course_orders (
   provider_order_id text UNIQUE,
   payment_session_id text,
   created_at timestamptz NOT NULL DEFAULT now(),
-  updated_at timestamptz NOT NULL DEFAULT now()
+  updated_at timestamptz NOT NULL DEFAULT now(),
+  CONSTRAINT lms_course_orders_product_ref_check CHECK (
+    (product_type = 'course' AND course_id IS NOT NULL)
+    OR (product_type = 'launchpad' AND product_ref IS NOT NULL)
+  )
 );
 
 CREATE TABLE IF NOT EXISTS public.lms_course_payments (
   id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
   order_id uuid NOT NULL REFERENCES public.lms_course_orders(id) ON DELETE CASCADE,
   user_id uuid NOT NULL REFERENCES public.users(id) ON DELETE CASCADE,
-  course_id uuid NOT NULL REFERENCES public.courses(id) ON DELETE CASCADE,
+  course_id uuid REFERENCES public.courses(id) ON DELETE CASCADE,
   amount numeric(10, 2) NOT NULL,
   currency text NOT NULL DEFAULT 'INR',
   status text NOT NULL DEFAULT 'pending',

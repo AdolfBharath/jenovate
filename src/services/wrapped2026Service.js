@@ -517,22 +517,24 @@ export async function fetchJenovateWrapped2026() {
     // ignore storage errors
   }
 
-  // 1. Preferred path: secure server-side anonymized aggregation RPC
-  try {
-    const { data, error } = await withTimeout(supabase.rpc("jenovate_wrapped_2026"));
-    if (!error && data) {
-      const normalized = normalizeRpcPayload(data);
-      if (normalized) {
-        try {
-          window.sessionStorage?.setItem(CACHE_KEY, JSON.stringify(normalized));
-        } catch {
-          // ignore
+  // 1. Preferred path: secure server-side anonymized aggregation RPC (opt-in once deployed in Supabase)
+  if (import.meta?.env?.VITE_ENABLE_WRAPPED_RPC === "true") {
+    try {
+      const { data, error } = await withTimeout(supabase.rpc("jenovate_wrapped_2026"));
+      if (!error && data) {
+        const normalized = normalizeRpcPayload(data);
+        if (normalized) {
+          try {
+            window.sessionStorage?.setItem(CACHE_KEY, JSON.stringify(normalized));
+          } catch {
+            // ignore
+          }
+          return normalized;
         }
-        return normalized;
       }
+    } catch {
+      // fall through to RLS-safe table fallback
     }
-  } catch {
-    // fall through to RLS-safe table fallback
   }
 
   // 2. Fallback: query tables permitted by current session RLS (returns null for restricted tables)
@@ -550,6 +552,7 @@ export async function fetchJenovateWrapped2026() {
       ]),
     );
 
+    const anyOk = [uRes, cRes, bRes, eRes, pRes, qRes, sRes, aRes].some((r) => r && !r.error);
     if (!anyOk) {
       return getCuratedWrapped2026Data();
     }

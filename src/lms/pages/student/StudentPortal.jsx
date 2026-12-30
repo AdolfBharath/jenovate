@@ -15,6 +15,7 @@ import {
   HelpCircle,
   LayoutDashboard,
   LifeBuoy,
+  Lock,
   Maximize2,
   Megaphone,
   MessageSquare,
@@ -26,6 +27,7 @@ import {
   Trophy,
   Upload,
   Users,
+  X,
 } from "lucide-react";
 import { useLocation, useNavigate, useSearchParams } from "react-router-dom";
 import CoursePurchaseModal from "../../components/CoursePurchaseModal.jsx";
@@ -85,6 +87,13 @@ function parseCourseModules(modulesField) {
   return Array.isArray(parsed) ? parsed : [];
 }
 
+function getQuestionOptions(q) {
+  if (Array.isArray(q?.options) && q.options.length > 0) return q.options;
+  return [q?.option_a, q?.option_b, q?.option_c, q?.option_d].filter(
+    (opt) => opt !== undefined && opt !== null && String(opt).trim() !== ""
+  );
+}
+
 function isStudentVisibleCourse(course) {
   return Boolean(course) && !course.deleted_at && String(course?.status || "").toLowerCase() === "active";
 }
@@ -126,9 +135,14 @@ export default function StudentPortal() {
 
   // Interactive states
   const [catalogSearch, setCatalogSearch] = useState("");
+  const [catalogSort, setCatalogSort] = useState("default");
+  const [catalogCategory, setCatalogCategory] = useState("all");
   const [selectedCourseId, setSelectedCourseId] = useState(searchParams.get("course") || "");
   const [selectedLessonKey, setSelectedLessonKey] = useState("");
   const [purchaseCourse, setPurchaseCourse] = useState(null);
+  const [detailCourse, setDetailCourse] = useState(null);
+  const [streakCelebration, setStreakCelebration] = useState(null);
+  const celebrationShownRef = useRef(false);
   const [taskInputs, setTaskInputs] = useState({});
   const [taskFiles, setTaskFiles] = useState({});
   const [chatText, setChatText] = useState("");
@@ -284,6 +298,8 @@ export default function StudentPortal() {
 
         if (walletRes || dailyReward) {
           if (walletRes) setWalletSummary(walletRes);
+          const nextCoins = Number(walletRes?.coins ?? dailyReward?.coins ?? 0);
+          const nextStreak = Number(dailyReward?.streak_count ?? 0);
           setUser((prev) =>
             prev
               ? {
@@ -294,6 +310,14 @@ export default function StudentPortal() {
                 }
               : prev
           );
+          if (dailyReward?.claimed && !celebrationShownRef.current) {
+            celebrationShownRef.current = true;
+            setStreakCelebration({
+              streak: Math.max(1, nextStreak),
+              coins: nextCoins,
+              bonus: 10,
+            });
+          }
         }
       } catch (err) {
         showToast(userFriendlyError(err, "Unable to load student portal data."), "error");
@@ -339,28 +363,65 @@ export default function StudentPortal() {
     [activeLearnCourse]
   );
 
+  const activeEnrollment = useMemo(
+    () =>
+      activeLearnCourse
+        ? enrollments.find((e) => sameId(e.course_id, activeLearnCourse.id))
+        : null,
+    [enrollments, activeLearnCourse]
+  );
+
+  const unlockedLessonsLimit = useMemo(() => {
+    const raw = activeEnrollment?.unlocked_lessons_limit;
+    if (raw === null || raw === undefined || raw === "") return null;
+    const num = Number(raw);
+    return Number.isFinite(num) && num >= 0 ? Math.floor(num) : null;
+  }, [activeEnrollment]);
+
   const flatLessons = useMemo(() => {
     const list = [];
+    let globalIndex = 0;
     activeModules.forEach((mod, mIdx) => {
       const lessons = Array.isArray(mod.lessons) ? mod.lessons : [];
       lessons.forEach((lesson, lIdx) => {
         list.push({
           key: `${mIdx}:${lIdx}`,
+          globalIndex,
           moduleIndex: mIdx,
           lessonIndex: lIdx,
           module: mod,
           lesson,
           title: lesson.title || `Lesson ${lIdx + 1}`,
+          isLocked: unlockedLessonsLimit !== null && globalIndex >= unlockedLessonsLimit,
         });
+        globalIndex += 1;
       });
     });
     return list;
-  }, [activeModules]);
+  }, [activeModules, unlockedLessonsLimit]);
+
+  const isCoursePartiallyLocked =
+    unlockedLessonsLimit !== null && unlockedLessonsLimit < flatLessons.length;
 
   const activeLesson = useMemo(() => {
     if (!flatLessons.length) return null;
-    return flatLessons.find((l) => l.key === selectedLessonKey) || flatLessons[0];
-  }, [flatLessons, selectedLessonKey]);
+    if (selectedLessonKey && selectedLessonKey.startsWith("quiz:")) {
+      const mIdx = Number(selectedLessonKey.slice(5));
+      const mod = activeModules[mIdx];
+      if (mod?.quiz?.questions?.length) {
+        return {
+          key: selectedLessonKey,
+          moduleIndex: mIdx,
+          lessonIndex: -1,
+          module: mod,
+          lesson: null,
+          isQuizOnly: true,
+          title: mod.quiz.title || mod.title || "Assessment",
+        };
+      }
+    }
+    return flatLessons.find((l) => l.key === selectedLessonKey && !l.isLocked) || flatLessons.find((l) => !l.isLocked) || flatLessons[0];
+  }, [flatLessons, activeModules, selectedLessonKey]);
 
   const scopedBatches = useMemo(() => {
     const ids = new Set([
@@ -440,52 +501,46 @@ export default function StudentPortal() {
     }
   }
 
-  async function handleSubmitQuiz(course, mod) {
+  async function handleSubmitQuiz(course, mod, modIndex = 0) {
     const quiz = mod?.quiz;
     const qs = Array.isArray(quiz?.questions) ? quiz.questions : [];
     if (!qs.length) return;
     setBusyKey("quiz");
     try {
-      let score = 0;
+      const moduleId = String(mod.id || `mod_${modIndex}`);
+      const answersByQuestionId = {};
       qs.forEach((q, idx) => {
         const chosen = quizAnswers[idx];
-        if (String(chosen) === String(q.correct_index ?? q.answer ?? q.correctOption)) {
-          score += Number(q.marks || 1);
+        if (chosen !== undefined && chosen !== null && String(chosen) !== "") {
+          const qId = String(q.id || `q_${modIndex}_${idx}`);
+          answersByQuestionId[qId] = String(chosen);
         }
       });
-      const maxScore = qs.reduce((acc, q) => acc + Number(q.marks || 1), 0);
-      const passMark = scaledPassMark(quiz.pass_marks, quiz.total_marks || maxScore, maxScore);
-      const passed = score >= passMark;
 
       const client = getLmsPlatformClient();
-      await client.from("student_quiz_attempts").insert({
-        student_id: user.id,
-        course_id: course.id,
-        module_id: mod.id || mod.title,
-        score,
-        total: maxScore,
-        pass_score: passMark,
-        passed,
-        answers: quizAnswers,
-        created_at: new Date().toISOString(),
+      const { data, error } = await client.rpc("lms_grade_module_quiz", {
+        p_course_id: course.id,
+        p_module_id: moduleId,
+        p_answers: answersByQuestionId,
       });
+      if (error) throw error;
 
-      await client.from("student_course_progress").upsert(
-        {
-          student_id: user.id,
-          course_id: course.id,
-          quiz_completed: passed,
-          quiz_score: maxScore ? Math.round((score / maxScore) * 100) : 0,
-          updated_at: new Date().toISOString(),
-        },
-        { onConflict: "student_id,course_id" }
+      const score = Number(data?.score ?? 0);
+      const maxScore = Number(data?.total ?? qs.length);
+      const passMark = Number(data?.pass_mark ?? 60);
+      const percentage = Number(data?.percentage ?? (maxScore ? Math.round((score / maxScore) * 100) : 0));
+      const passed = Boolean(data?.passed);
+
+      setQuizResult({ score, maxScore, passMark, percentage, passed });
+      showToast(
+        passed
+          ? `Quiz passed! Score: ${score}/${maxScore} (${percentage}%)`
+          : `Score: ${score}/${maxScore} (${percentage}%). Try again!`,
+        passed ? "success" : "info",
       );
-
-      setQuizResult({ score, maxScore, passMark, passed });
-      showToast(passed ? `Quiz passed! Score: ${score}/${maxScore}` : `Score: ${score}/${maxScore}. Try again!`, passed ? "success" : "info");
       await loadAllData(true);
     } catch (err) {
-      showToast(userFriendlyError(err, "Unable to save quiz attempt."), "error");
+      showToast(userFriendlyError(err, "Unable to grade quiz server-side."), "error");
     } finally {
       setBusyKey("");
     }
@@ -738,7 +793,21 @@ export default function StudentPortal() {
         <LmsDashboardSkeleton />
       ) : (
         <>
-          {activeView === "dashboard" && (
+          {activeView === "dashboard" && (() => {
+            const heroCourse = myCourses[0] || null;
+            const heroPct = heroCourse ? getCourseProgressPct(heroCourse) : 0;
+            const heroMods = heroCourse ? parseCourseModules(heroCourse.modules) : [];
+            const heroLessonsTotal = heroMods.reduce(
+              (acc, m) => acc + (Array.isArray(m.lessons) ? m.lessons.length : 0),
+              0
+            );
+            const heroProgressRow = heroCourse
+              ? progressRows.find((p) => sameId(p.course_id, heroCourse.id))
+              : null;
+            const heroDoneCount = Array.isArray(heroProgressRow?.completed_lessons)
+              ? heroProgressRow.completed_lessons.length
+              : 0;
+            return (
             <>
               <StudentDashboard
                 user={user}
@@ -938,30 +1007,81 @@ export default function StudentPortal() {
                 </LmsCard>
               </div>
             </>
-          )}
+            );
+          })()}
 
-          {activeView === "catalog" && (
-            <LmsCard
-              title="Course Catalog"
-              subtitle="Browse active Jenovate programs and enroll securely via Cashfree"
-              actions={
-                <input
-                  type="search"
-                  placeholder="Search courses..."
-                  value={catalogSearch}
-                  onChange={(e) => setCatalogSearch(e.target.value)}
-                  style={{ padding: "8px 12px", borderRadius: 10, border: "1px solid #c5d6ec", fontSize: 13 }}
-                />
-              }
-            >
-              <div className="lms-course-grid">
-                {catalogCourses
-                  .filter((c) => matchesText(catalogSearch, c.title, c.category, c.description))
-                  .map((course) => {
+          {activeView === "catalog" && (() => {
+            const categories = Array.from(
+              new Set(catalogCourses.map((c) => c.category || "Program").filter(Boolean))
+            ).sort((a, b) => a.localeCompare(b));
+            const filteredCatalog = catalogCourses
+              .filter((c) =>
+                catalogCategory === "all" ? true : (c.category || "Program") === catalogCategory
+              )
+              .filter((c) =>
+                matchesText(catalogSearch, c.title, c.category, c.description, c.instructor_name)
+              )
+              .sort((a, b) => {
+                if (catalogSort === "title_asc") return String(a.title || "").localeCompare(String(b.title || ""));
+                if (catalogSort === "title_desc") return String(b.title || "").localeCompare(String(a.title || ""));
+                if (catalogSort === "price_asc") return Number(a.price || 0) - Number(b.price || 0);
+                if (catalogSort === "price_desc") return Number(b.price || 0) - Number(a.price || 0);
+                if (catalogSort === "newest") return new Date(b.created_at || 0) - new Date(a.created_at || 0);
+                return 0;
+              });
+            return (
+              <LmsCard
+                title="Course Catalog"
+                subtitle={`${filteredCatalog.length} of ${catalogCourses.length} programs`}
+                actions={
+                  <div style={{ display: "flex", flexWrap: "wrap", gap: 8, alignItems: "center" }}>
+                    <input
+                      type="search"
+                      placeholder="Search course or mentor..."
+                      value={catalogSearch}
+                      onChange={(e) => setCatalogSearch(e.target.value)}
+                      style={{ padding: "8px 12px", borderRadius: 8, border: "1px solid #cbd5e1", fontSize: 13, minWidth: 190 }}
+                    />
+                    <select
+                      aria-label="Filter by category"
+                      value={catalogCategory}
+                      onChange={(e) => setCatalogCategory(e.target.value)}
+                      style={{ padding: "8px 10px", borderRadius: 8, border: "1px solid #cbd5e1", fontSize: 13, background: "#fff", color: "#0f172a" }}
+                    >
+                      <option value="all">All Categories</option>
+                      {categories.map((cat) => (
+                        <option key={cat} value={cat}>{cat}</option>
+                      ))}
+                    </select>
+                    <select
+                      aria-label="Sort courses"
+                      value={catalogSort}
+                      onChange={(e) => setCatalogSort(e.target.value)}
+                      style={{ padding: "8px 10px", borderRadius: 8, border: "1px solid #cbd5e1", fontSize: 13, background: "#fff", color: "#0f172a" }}
+                    >
+                      <option value="default">Sort: Featured</option>
+                      <option value="title_asc">Name: A to Z</option>
+                      <option value="title_desc">Name: Z to A</option>
+                      <option value="price_asc">Price: Low to High</option>
+                      <option value="price_desc">Price: High to Low</option>
+                      <option value="newest">Newest First</option>
+                    </select>
+                  </div>
+                }
+              >
+                <div className="lms-course-grid">
+                  {filteredCatalog.map((course) => {
                     const owned = enrolledCourseIds.has(String(course.id));
                     return (
                       <article key={course.id} className="lms-course-card">
-                        <div className="lms-course-thumb">
+                        <div
+                          className="lms-course-thumb"
+                          style={{ cursor: "pointer" }}
+                          onClick={() => setDetailCourse(course)}
+                          role="button"
+                          tabIndex={0}
+                          onKeyDown={(e) => e.key === "Enter" && setDetailCourse(course)}
+                        >
                           {course.thumbnail_url && <img src={course.thumbnail_url} alt={course.title} loading="lazy" />}
                         </div>
                         <div className="lms-course-body">
@@ -969,38 +1089,56 @@ export default function StudentPortal() {
                             <LmsBadge tone="blue">{course.category || "Program"}</LmsBadge>
                             {owned && <LmsBadge tone="success">Enrolled</LmsBadge>}
                           </div>
-                          <h4>{course.title}</h4>
+                          <h4
+                            style={{ cursor: "pointer" }}
+                            onClick={() => setDetailCourse(course)}
+                          >
+                            {course.title}
+                          </h4>
+                          <small className="lms-muted" style={{ display: "flex", alignItems: "center", gap: 6, marginTop: -2 }}>
+                            <Users size={13} /> Mentor: <strong style={{ color: "#1e293b" }}>{course.instructor_name || "Jenovate Mentor"}</strong>
+                          </small>
                           <p>{course.description || "Guided mentor-led curriculum with hands-on projects."}</p>
                           <div className="lms-course-footer">
                             <strong>{course.price ? formatMoney(course.price) : "Included"}</strong>
-                            {owned ? (
+                            <div style={{ display: "flex", gap: 6 }}>
                               <button
                                 type="button"
                                 className="lms-btn-secondary"
-                                onClick={() => {
-                                  setSelectedCourseId(String(course.id));
-                                  selectView("learn", { course: course.id });
-                                }}
+                                onClick={() => setDetailCourse(course)}
                               >
-                                Continue <Play size={14} />
+                                Details
                               </button>
-                            ) : (
-                              <button
-                                type="button"
-                                className="lms-btn-primary"
-                                onClick={() => setPurchaseCourse(course)}
-                              >
-                                Buy Now
-                              </button>
-                            )}
+                              {owned ? (
+                                <button
+                                  type="button"
+                                  className="lms-btn-secondary"
+                                  onClick={() => {
+                                    setSelectedCourseId(String(course.id));
+                                    selectView("learn", { course: course.id });
+                                  }}
+                                >
+                                  Continue <Play size={14} />
+                                </button>
+                              ) : (
+                                <button
+                                  type="button"
+                                  className="lms-btn-primary"
+                                  onClick={() => setPurchaseCourse(course)}
+                                >
+                                  Buy Now
+                                </button>
+                              )}
+                            </div>
                           </div>
                         </div>
                       </article>
                     );
                   })}
-              </div>
-            </LmsCard>
-          )}
+                </div>
+              </LmsCard>
+            );
+          })()}
 
           {activeView === "courses" && (
             <LmsCard title="My Courses" subtitle="Your active enrolled programs">
@@ -1058,6 +1196,7 @@ export default function StudentPortal() {
                     onChange={(e) => {
                       setSelectedCourseId(e.target.value);
                       setSelectedLessonKey("");
+                      setQuizAnswers({});
                       setQuizResult(null);
                     }}
                     style={{ padding: "8px 12px", borderRadius: 10, border: "1px solid #c5d6ec", fontSize: 13 }}
@@ -1077,37 +1216,72 @@ export default function StudentPortal() {
                 <div className="lms-player-grid">
                   <div>
                     {activeModules.length ? (
-                      activeModules.map((mod, mIdx) => {
-                        const lessons = Array.isArray(mod.lessons) ? mod.lessons : [];
-                        const progressRow = progressRows.find((p) => sameId(p.course_id, activeLearnCourse.id));
-                        const doneSet = new Set(Array.isArray(progressRow?.completed_lessons) ? progressRow.completed_lessons : []);
-                        return (
-                          <div key={mIdx} className="lms-module-group">
-                            <div className="lms-module-title">
-                              {mIdx + 1}. {mod.title || `Module ${mIdx + 1}`}
-                            </div>
-                            {lessons.map((lesson, lIdx) => {
-                              const key = `${mIdx}:${lIdx}`;
-                              const isCurrent = activeLesson?.key === key;
-                              const isDone = doneSet.has(key);
-                              return (
+                      (() => {
+                        let runningLessonIdx = 0;
+                        return activeModules.map((mod, mIdx) => {
+                          const lessons = Array.isArray(mod.lessons) ? mod.lessons : [];
+                          const progressRow = progressRows.find((p) => sameId(p.course_id, activeLearnCourse.id));
+                          const doneSet = new Set(Array.isArray(progressRow?.completed_lessons) ? progressRow.completed_lessons : []);
+                          const isQuizOnlyMod = lessons.length === 0 && Boolean(mod?.quiz?.questions?.length);
+                          const quizKey = `quiz:${mIdx}`;
+                          return (
+                            <div key={mIdx} className="lms-module-group">
+                              <div className="lms-module-title">
+                                {isQuizOnlyMod ? mod.title || "Final Assessment" : `${mIdx + 1}. ${mod.title || `Module ${mIdx + 1}`}`}
+                              </div>
+                              {lessons.map((lesson, lIdx) => {
+                                const key = `${mIdx}:${lIdx}`;
+                                const currentGlobalIdx = runningLessonIdx;
+                                runningLessonIdx += 1;
+                                const isLocked = unlockedLessonsLimit !== null && currentGlobalIdx >= unlockedLessonsLimit;
+                                const isCurrent = activeLesson?.key === key;
+                                const isDone = doneSet.has(key);
+                                return (
+                                  <button
+                                    key={key}
+                                    type="button"
+                                    disabled={isLocked}
+                                    className={`lms-lesson-btn ${isCurrent ? "is-active" : ""}`}
+                                    style={isLocked ? { opacity: 0.55, cursor: "not-allowed" } : undefined}
+                                    title={isLocked ? "Locked — contact admin to unlock more sessions" : undefined}
+                                    onClick={() => {
+                                      if (isLocked) return;
+                                      setSelectedLessonKey(key);
+                                      setQuizAnswers({});
+                                      setQuizResult(null);
+                                    }}
+                                  >
+                                    <span>{lesson.title || `Lesson ${lIdx + 1}`}</span>
+                                    {isLocked ? (
+                                      <Lock size={14} color="#64748b" />
+                                    ) : (
+                                      isDone && <CheckCircle2 size={15} color="#059669" />
+                                    )}
+                                  </button>
+                                );
+                              })}
+                              {isQuizOnlyMod && (
                                 <button
-                                  key={key}
                                   type="button"
-                                  className={`lms-lesson-btn ${isCurrent ? "is-active" : ""}`}
+                                  disabled={isCoursePartiallyLocked}
+                                  className={`lms-lesson-btn ${activeLesson?.key === quizKey ? "is-active" : ""}`}
+                                  style={isCoursePartiallyLocked ? { opacity: 0.55, cursor: "not-allowed" } : undefined}
+                                  title={isCoursePartiallyLocked ? "Locked — unlock all sessions to take the Final Assessment" : undefined}
                                   onClick={() => {
-                                    setSelectedLessonKey(key);
+                                    if (isCoursePartiallyLocked) return;
+                                    setSelectedLessonKey(quizKey);
+                                    setQuizAnswers({});
                                     setQuizResult(null);
                                   }}
                                 >
-                                  <span>{lesson.title || `Lesson ${lIdx + 1}`}</span>
-                                  {isDone && <CheckCircle2 size={15} color="#059669" />}
+                                  <span>{mod.quiz.title || "Final Assessment"}</span>
+                                  {isCoursePartiallyLocked ? <Lock size={14} color="#64748b" /> : <Award size={14} color="#6D4AFF" />}
                                 </button>
-                              );
-                            })}
-                          </div>
-                        );
-                      })
+                              )}
+                            </div>
+                          );
+                        });
+                      })()
                     ) : (
                       <LmsEmptyState icon={BookOpen} title="No modules published yet" />
                     )}
@@ -1116,7 +1290,7 @@ export default function StudentPortal() {
                   <div style={{ display: "grid", gap: 16 }}>
                     {activeLesson ? (
                       <>
-                        {(() => {
+                        {!activeLesson.isQuizOnly && (() => {
                           const rawMedia =
                             activeLesson.lesson.video_url ||
                             activeLesson.lesson.url ||
@@ -1143,16 +1317,17 @@ export default function StudentPortal() {
                           );
                         })()}
 
-                        <div className="lms-list-row">
-                          <div>
-                            <strong>{activeLesson.title}</strong>
-                            <small>{activeLesson.module.title}</small>
-                          </div>
-                          <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
-                            {(activeLesson.lesson.material_url || activeLesson.lesson.pdf_url) && (
-                              <button
-                                type="button"
-                                className="lms-btn-secondary"
+                        {!activeLesson.isQuizOnly && (
+                          <div className="lms-list-row">
+                            <div>
+                              <strong>{activeLesson.title}</strong>
+                              <small>{activeLesson.module.title}</small>
+                            </div>
+                            <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
+                              {(activeLesson.lesson.material_url || activeLesson.lesson.pdf_url) && (
+                                <button
+                                  type="button"
+                                  className="lms-btn-secondary"
                                 onClick={async () => {
                                   const resolved = await resolveLmsAssetUrl(
                                     activeLesson.lesson.material_url || activeLesson.lesson.pdf_url
@@ -1180,52 +1355,85 @@ export default function StudentPortal() {
                             </button>
                           </div>
                         </div>
-
-                        {activeLesson.module?.quiz?.questions?.length > 0 && (
-                          <LmsCard
-                            title={`Module Quiz: ${activeLesson.module.quiz.title || activeLesson.module.title}`}
-                            subtitle={`${activeLesson.module.quiz.questions.length} questions`}
-                          >
-                            <div className="lms-form-grid">
-                              {activeLesson.module.quiz.questions.map((q, qIdx) => (
-                                <div key={qIdx} className="lms-list-row" style={{ display: "grid", gap: 8 }}>
-                                  <strong>
-                                    Q{qIdx + 1}. {q.question || q.prompt}
-                                  </strong>
-                                  <div style={{ display: "grid", gap: 6 }}>
-                                    {(q.options || []).map((opt, oIdx) => (
-                                      <label key={oIdx} style={{ display: "flex", alignItems: "center", gap: 8, fontSize: 13 }}>
-                                        <input
-                                          type="radio"
-                                          name={`quiz-q-${qIdx}`}
-                                          checked={String(quizAnswers[qIdx]) === String(oIdx)}
-                                          onChange={() => setQuizAnswers((prev) => ({ ...prev, [qIdx]: oIdx }))}
-                                        />
-                                        <span>{opt}</span>
-                                      </label>
-                                    ))}
-                                  </div>
-                                </div>
-                              ))}
-                              {quizResult && (
-                                <LmsAlert
-                                  tone={quizResult.passed ? "success" : "info"}
-                                  message={`Score: ${quizResult.score}/${quizResult.maxScore} (Pass mark: ${quizResult.passMark}) — ${
-                                    quizResult.passed ? "Passed!" : "Keep practicing!"
-                                  }`}
-                                />
-                              )}
-                              <button
-                                type="button"
-                                className="lms-btn-primary"
-                                disabled={busyKey === "quiz"}
-                                onClick={() => handleSubmitQuiz(activeLearnCourse, activeLesson.module)}
-                              >
-                                Submit Quiz
-                              </button>
-                            </div>
-                          </LmsCard>
                         )}
+
+                        {activeLesson.module?.quiz?.questions?.length > 0 && (() => {
+                          const modLessons = Array.isArray(activeLesson.module.lessons) ? activeLesson.module.lessons : [];
+                          const pRow = progressRows.find((p) => sameId(p.course_id, activeLearnCourse.id));
+                          const doneLessonsSet = new Set(Array.isArray(pRow?.completed_lessons) ? pRow.completed_lessons : []);
+                          const modDoneCount = modLessons.filter((_, lIdx) => doneLessonsSet.has(`${activeLesson.moduleIndex}:${lIdx}`)).length;
+                          const isModFinished = activeLesson.isQuizOnly || modLessons.length === 0 || modDoneCount >= modLessons.length;
+                          return (
+                            <LmsCard
+                              title={
+                                activeLesson.isQuizOnly
+                                  ? activeLesson.module.quiz.title || activeLesson.module.title || "Final Assessment"
+                                  : `Module Quiz: ${activeLesson.module.quiz.title || activeLesson.module.title}`
+                              }
+                              subtitle={`${activeLesson.module.quiz.questions.length} MCQ questions`}
+                            >
+                              {isCoursePartiallyLocked ? (
+                                <LmsAlert
+                                  tone="info"
+                                  message={`This quiz is locked. Only the first ${unlockedLessonsLimit} video${unlockedLessonsLimit === 1 ? "" : "s"} ${unlockedLessonsLimit === 1 ? "is" : "are"} currently unlocked for your account — please contact your admin or mentor to unlock the remaining lessons and quizzes.`}
+                                />
+                              ) : !isModFinished ? (
+                                <div style={{ display: "grid", gap: 10 }}>
+                                  <LmsAlert
+                                    tone="info"
+                                    message={`Complete all lessons in this module (${modDoneCount}/${modLessons.length} done) to unlock the Module Quiz.`}
+                                  />
+                                  <LmsProgressBar
+                                    value={modLessons.length ? Math.round((modDoneCount / modLessons.length) * 100) : 0}
+                                    label="Module progress"
+                                  />
+                                </div>
+                              ) : (
+                                <div className="lms-form-grid">
+                                  {activeLesson.module.quiz.questions.map((q, qIdx) => {
+                                    const opts = getQuestionOptions(q);
+                                    return (
+                                      <div key={qIdx} className="lms-list-row" style={{ display: "grid", gap: 8 }}>
+                                        <strong>
+                                          Q{qIdx + 1}. {q.question || q.prompt}
+                                        </strong>
+                                        <div style={{ display: "grid", gap: 6 }}>
+                                          {opts.map((opt, oIdx) => (
+                                            <label key={oIdx} style={{ display: "flex", alignItems: "center", gap: 8, fontSize: 13, cursor: "pointer" }}>
+                                              <input
+                                                type="radio"
+                                                name={`quiz-q-${activeLesson.moduleIndex}-${qIdx}`}
+                                                checked={String(quizAnswers[qIdx]) === String(oIdx)}
+                                                onChange={() => setQuizAnswers((prev) => ({ ...prev, [qIdx]: oIdx }))}
+                                              />
+                                              <span>{String.fromCharCode(65 + oIdx)}. {opt}</span>
+                                            </label>
+                                          ))}
+                                        </div>
+                                      </div>
+                                    );
+                                  })}
+                                  {quizResult && (
+                                    <LmsAlert
+                                      tone={quizResult.passed ? "success" : "info"}
+                                      message={`Score: ${quizResult.score}/${quizResult.maxScore} (${quizResult.percentage ?? 0}%, Pass mark: ${quizResult.passMark}%) — ${
+                                        quizResult.passed ? "Passed!" : "Keep practicing!"
+                                      }`}
+                                    />
+                                  )}
+                                  <button
+                                    type="button"
+                                    className="lms-btn-primary"
+                                    disabled={busyKey === "quiz"}
+                                    onClick={() => handleSubmitQuiz(activeLearnCourse, activeLesson.module, activeLesson.moduleIndex)}
+                                  >
+                                    Submit Quiz
+                                  </button>
+                                </div>
+                              )}
+                            </LmsCard>
+                          );
+                        })()}
                       </>
                     ) : (
                       <LmsEmptyState icon={Play} title="Select a lesson from the left" />
@@ -1817,6 +2025,141 @@ export default function StudentPortal() {
         onClose={() => setPurchaseCourse(null)}
         onEnrolled={() => loadAllData(true)}
       />
+
+      {detailCourse && (
+        <div className="lms-modal-backdrop" onClick={() => setDetailCourse(null)} role="dialog" aria-modal="true">
+          <div className="lms-course-detail-modal" onClick={(e) => e.stopPropagation()}>
+            <button
+              type="button"
+              className="lms-modal-close"
+              aria-label="Close course details"
+              onClick={() => setDetailCourse(null)}
+            >
+              <X size={18} />
+            </button>
+            <div className="lms-detail-cover">
+              {detailCourse.thumbnail_url && (
+                <img src={detailCourse.thumbnail_url} alt={detailCourse.title} />
+              )}
+              <div className="lms-detail-cover-overlay">
+                <LmsBadge tone="blue">{detailCourse.category || "Program"}</LmsBadge>
+                <h3>{detailCourse.title}</h3>
+              </div>
+            </div>
+            <div className="lms-detail-body">
+              <div className="lms-detail-meta">
+                <div className="lms-detail-mentor">
+                  <span className="lms-detail-mentor-avatar">
+                    {String(detailCourse.instructor_name || "J").charAt(0).toUpperCase()}
+                  </span>
+                  <div>
+                    <small>Course Mentor</small>
+                    <strong>{detailCourse.instructor_name || "Jenovate Mentor"}</strong>
+                  </div>
+                </div>
+                <div className="lms-detail-badges">
+                  {detailCourse.difficulty && <LmsBadge tone="neutral">{detailCourse.difficulty}</LmsBadge>}
+                  {detailCourse.duration && <LmsBadge tone="warning">{detailCourse.duration}</LmsBadge>}
+                </div>
+              </div>
+
+              <div className="lms-detail-section">
+                <h4>About this course</h4>
+                <p>{detailCourse.description || "Guided mentor-led curriculum with recorded lessons, module quizzes, and a final assessment."}</p>
+              </div>
+
+              {parseCourseModules(detailCourse.modules).length > 0 && (
+                <div className="lms-detail-section">
+                  <h4>Curriculum Overview</h4>
+                  <ul className="lms-detail-modules">
+                    {parseCourseModules(detailCourse.modules).map((m, idx) => {
+                      const lc = Array.isArray(m.lessons) ? m.lessons.length : 0;
+                      return (
+                        <li key={idx}>
+                          <span>{m.is_final ? "Final Assessment" : m.title || `Module ${idx + 1}`}</span>
+                          <small>{m.is_final ? `${m.quiz?.questions?.length || 0} mixed MCQs` : `${lc} lesson${lc === 1 ? "" : "s"}`}</small>
+                        </li>
+                      );
+                    })}
+                  </ul>
+                </div>
+              )}
+
+              <div className="lms-detail-footer">
+                <div>
+                  <small className="lms-muted">Program Fee</small>
+                  <div style={{ fontSize: 22, fontWeight: 800 }}>
+                    {detailCourse.price ? formatMoney(detailCourse.price) : "Included"}
+                  </div>
+                </div>
+                {enrolledCourseIds.has(String(detailCourse.id)) ? (
+                  <button
+                    type="button"
+                    className="lms-btn-primary"
+                    onClick={() => {
+                      const id = String(detailCourse.id);
+                      setDetailCourse(null);
+                      setSelectedCourseId(id);
+                      selectView("learn", { course: id });
+                    }}
+                  >
+                    Start Learning <Play size={15} />
+                  </button>
+                ) : (
+                  <button
+                    type="button"
+                    className="lms-btn-primary"
+                    onClick={() => {
+                      const c = detailCourse;
+                      setDetailCourse(null);
+                      setPurchaseCourse(c);
+                    }}
+                  >
+                    Enroll Now
+                  </button>
+                )}
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {streakCelebration && (
+        <div
+          className="lms-celebration-backdrop"
+          onClick={() => setStreakCelebration(null)}
+          role="dialog"
+          aria-modal="true"
+          aria-label="Daily streak reward"
+        >
+          <div className="lms-celebration-card" onClick={(e) => e.stopPropagation()}>
+            <div className="lms-celebration-sparks" aria-hidden="true">
+              <span /><span /><span /><span /><span /><span />
+            </div>
+            <div className="lms-celebration-flame-wrap" aria-hidden="true">
+              <div className="lms-celebration-glow" />
+              <Flame size={64} className="lms-celebration-flame" />
+            </div>
+            <h2>Day {streakCelebration.streak} Streak Fired Up!</h2>
+            <p>Welcome back for your first login today.</p>
+            <div className="lms-celebration-coins">
+              <Coins size={22} />
+              <span>+{streakCelebration.bonus} Coins Added!</span>
+            </div>
+            <small className="lms-muted" style={{ display: "block", marginBottom: 18 }}>
+              Total Balance: <strong>{formatNumber(streakCelebration.coins)} Coins</strong>
+            </small>
+            <button
+              type="button"
+              className="lms-btn-primary"
+              style={{ width: "100%", justifyContent: "center" }}
+              onClick={() => setStreakCelebration(null)}
+            >
+              Awesome, let&apos;s learn!
+            </button>
+          </div>
+        </div>
+      )}
     </LmsPortalLayout>
   );
 }

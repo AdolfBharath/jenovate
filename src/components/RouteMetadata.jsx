@@ -28,7 +28,7 @@ const staticMetadata = {
   },
   "/contact": {
     title: "Contact Us | Jenovate",
-    description: "Contact Jenovate in Bengaluru or chat with our advisors on WhatsApp (+91 9579598632).",
+    description: "Contact Jenovate in Bengaluru or chat with our advisors on WhatsApp (+91 8904626494).",
   },
   "/courses": {
     title: "Online Courses and Career Programs | Jenovate",

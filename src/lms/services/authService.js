@@ -1,6 +1,8 @@
 import { getLmsPlatformClient } from "./supabaseClient.js";
 
 export const APP_SESSION_KEY = "jenovateCurrentUser";
+export const MUST_CHANGE_PWD_KEY = "jenovateMustChangePassword";
+export const DEFAULT_PASSWORDS = new Set(["12345678", "123456789", "password", "jenovate123"]);
 export const ROLE_SESSION_KEYS = {
   admin: "jenovateAdminSession",
   mentor: "jenovateMentorSession",
@@ -59,8 +61,11 @@ export async function retryTransient(operation, attempts = 2, delayMs = 400) {
   throw lastError;
 }
 
-export function clearStoredSessions() {
+export function clearStoredSessions(keepPasswordFlag = false) {
   sessionStorage.removeItem(APP_SESSION_KEY);
+  if (!keepPasswordFlag) {
+    sessionStorage.removeItem(MUST_CHANGE_PWD_KEY);
+  }
   Object.values(ROLE_SESSION_KEYS).forEach((key) => sessionStorage.removeItem(key));
 }
 
@@ -103,7 +108,7 @@ export function storeSession(profile, authUser, authMode = "lms_auth") {
     auth_mode: authMode,
   };
 
-  clearStoredSessions();
+  clearStoredSessions(true);
   sessionStorage.setItem(APP_SESSION_KEY, JSON.stringify(sessionProfile));
   sessionStorage.setItem(ROLE_SESSION_KEYS[role], JSON.stringify(sessionProfile));
   return sessionProfile;
@@ -201,6 +206,14 @@ export async function signInWithPassword(email, password) {
     "Login timed out. Check your connection and try again."
   );
   if (!error) {
+    const isDefault =
+      DEFAULT_PASSWORDS.has(String(password || "").trim().toLowerCase()) ||
+      data.user?.user_metadata?.must_change_password === true;
+    if (isDefault) {
+      sessionStorage.setItem(MUST_CHANGE_PWD_KEY, "1");
+    } else {
+      sessionStorage.removeItem(MUST_CHANGE_PWD_KEY);
+    }
     const profile = await fetchProfile(data.user);
     assertUsableProfile(profile);
     return storeSession(profile, data.user, "lms_auth");
@@ -254,8 +267,12 @@ export async function resetPasswordForEmail(email) {
 
 export async function updatePassword(newPassword) {
   const client = getLmsPlatformClient();
-  const { error } = await client.auth.updateUser({ password: newPassword });
+  const { error } = await client.auth.updateUser({
+    password: newPassword,
+    data: { must_change_password: false },
+  });
   if (error) throw error;
+  sessionStorage.removeItem(MUST_CHANGE_PWD_KEY);
 }
 
 export async function requireRole(expectedRole) {

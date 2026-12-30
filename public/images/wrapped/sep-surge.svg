@@ -1,0 +1,27 @@
+<!-- Placeholder editorial visual for September 2026 (The Surge) — replace with raster WebP when image generation quota resets -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" role="img" aria-label="September 2026 — The Surge">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#F6FAFF"/>
+      <stop offset="55%" stop-color="#DCEBFF"/>
+      <stop offset="100%" stop-color="#B9D9FF"/>
+    </linearGradient>
+    <linearGradient id="wave" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#0373FF" stop-opacity="0.16"/>
+      <stop offset="50%" stop-color="#0EA5E9" stop-opacity="0.48"/>
+      <stop offset="100%" stop-color="#0373FF" stop-opacity="0.88"/>
+    </linearGradient>
+  </defs>
+  <rect width="1280" height="720" fill="url(#bg)"/>
+  <circle cx="980" cy="180" r="240" fill="#FFFFFF" opacity="0.55"/>
+  <circle cx="240" cy="560" r="210" fill="#0373FF" opacity="0.08"/>
+  <path d="M0,560 C240,520 420,410 640,360 C860,310 1040,210 1280,140 L1280,720 L0,720 Z" fill="url(#wave)"/>
+  <path d="M0,620 C260,570 460,470 700,420 C940,370 1100,280 1280,220" fill="none" stroke="#0373FF" stroke-width="4" opacity="0.5"/>
+  <path d="M0,655 C280,615 500,520 740,475 C980,430 1120,340 1280,295" fill="none" stroke="#FFFFFF" stroke-width="3" opacity="0.75"/>
+  <g transform="translate(86,96)">
+    <rect width="208" height="44" rx="22" fill="#0373FF" opacity="0.12"/>
+    <text x="24" y="29" font-family="ui-monospace, monospace" font-size="18" font-weight="600" fill="#0B3E8C">[JNV_09_26]</text>
+    <text x="0" y="138" font-family="system-ui, -apple-system, sans-serif" font-size="88" font-weight="800" fill="#0B1B3A" letter-spacing="-2">The Surge</text>
+    <text x="0" y="186" font-family="system-ui, -apple-system, sans-serif" font-size="26" font-weight="600" fill="#1E4B8F">Consistency met ambition.</text>
+  </g>
+</svg>

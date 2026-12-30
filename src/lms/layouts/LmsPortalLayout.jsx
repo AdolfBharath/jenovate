@@ -4,6 +4,7 @@ import {
   ChevronDown,
   Coins,
   Flame,
+  Lock,
   LogOut,
   Menu,
   PanelLeftClose,
@@ -17,6 +18,7 @@ import { Link, useNavigate } from "react-router-dom";
 import JenovateLogo from "../../components/JenovateLogo.jsx";
 import "../styles/role-portal.css";
 import { useLmsAuth } from "../context/LmsAuthContext.jsx";
+import { DEFAULT_PASSWORDS, MUST_CHANGE_PWD_KEY, updatePassword } from "../services/authService.js";
 import { initialsFor } from "../services/portalUtils.js";
 
 export default function LmsPortalLayout({
@@ -40,7 +42,55 @@ export default function LmsPortalLayout({
   const [collapsed, setCollapsed] = useState(false);
   const [profileOpen, setProfileOpen] = useState(false);
   const [notifOpen, setNotifOpen] = useState(false);
+  const [mustChangePwd, setMustChangePwd] = useState(() => {
+    try {
+      return sessionStorage.getItem(MUST_CHANGE_PWD_KEY) === "1";
+    } catch {
+      return false;
+    }
+  });
+
+  useEffect(() => {
+    try {
+      if (sessionStorage.getItem(MUST_CHANGE_PWD_KEY) === "1") {
+        setMustChangePwd(true);
+      }
+    } catch {
+      // Ignore storage access errors.
+    }
+  }, [user?.id, user?.email]);
+  const [pwdChange, setPwdChange] = useState({ next: "", confirm: "" });
+  const [pwdError, setPwdError] = useState("");
+  const [pwdBusy, setPwdBusy] = useState(false);
   const dropdownRef = useRef(null);
+
+  async function handleForcePasswordSubmit(e) {
+    e.preventDefault();
+    setPwdError("");
+    const next = pwdChange.next.trim();
+    if (next.length < 8) {
+      setPwdError("New password must be at least 8 characters long.");
+      return;
+    }
+    if (DEFAULT_PASSWORDS.has(next.toLowerCase())) {
+      setPwdError("Please choose a stronger password — you cannot reuse the default password.");
+      return;
+    }
+    if (next !== pwdChange.confirm.trim()) {
+      setPwdError("Passwords do not match.");
+      return;
+    }
+    setPwdBusy(true);
+    try {
+      await updatePassword(next);
+      setMustChangePwd(false);
+      setPwdChange({ next: "", confirm: "" });
+    } catch (err) {
+      setPwdError(err?.message || "Unable to update password. Please try again.");
+    } finally {
+      setPwdBusy(false);
+    }
+  }
 
   useEffect(() => {
     const mobile = window.matchMedia("(max-width: 1024px)");
@@ -306,6 +356,84 @@ export default function LmsPortalLayout({
 
         <main className="lms-content">{children}</main>
       </div>
+
+      {mustChangePwd && (
+        <div
+          className="lms-modal-backdrop"
+          style={{ zIndex: 2000 }}
+          role="dialog"
+          aria-modal="true"
+          aria-label="Change default password"
+          onClick={() => setMustChangePwd(false)}
+        >
+          <div className="lms-force-pwd-modal" style={{ position: "relative" }} onClick={(e) => e.stopPropagation()}>
+            <button
+              type="button"
+              className="lms-modal-close"
+              style={{ background: "#f1f5f9", color: "#0f172a" }}
+              aria-label="Close"
+              onClick={() => setMustChangePwd(false)}
+            >
+              <X size={16} />
+            </button>
+            <div className="lms-force-pwd-icon" aria-hidden="true">
+              <Lock size={20} />
+            </div>
+            <h3>Change your default password</h3>
+            <p>
+              For your account security, we recommend setting a personal password. You can update it now or skip for this session.
+            </p>
+            <form onSubmit={handleForcePasswordSubmit} className="lms-form-grid" style={{ marginTop: 16 }}>
+              {pwdError && (
+                <div style={{ padding: "10px 12px", borderRadius: 8, background: "#fef2f2", border: "1px solid #fecaca", color: "#b91c1c", fontSize: 13 }}>
+                  {pwdError}
+                </div>
+              )}
+              <label className="lms-field">
+                <span>New Password</span>
+                <input
+                  type="password"
+                  required
+                  minLength={8}
+                  placeholder="At least 8 characters"
+                  value={pwdChange.next}
+                  onChange={(e) => setPwdChange((p) => ({ ...p, next: e.target.value }))}
+                  autoFocus
+                />
+              </label>
+              <label className="lms-field">
+                <span>Confirm New Password</span>
+                <input
+                  type="password"
+                  required
+                  minLength={8}
+                  placeholder="Re-enter new password"
+                  value={pwdChange.confirm}
+                  onChange={(e) => setPwdChange((p) => ({ ...p, confirm: e.target.value }))}
+                />
+              </label>
+              <div style={{ display: "flex", gap: 10, marginTop: 4 }}>
+                <button
+                  type="submit"
+                  className="lms-btn-primary"
+                  disabled={pwdBusy}
+                  style={{ flex: 1, justifyContent: "center" }}
+                >
+                  {pwdBusy ? "Saving..." : "Update Password"}
+                </button>
+                <button
+                  type="button"
+                  className="lms-btn-secondary"
+                  onClick={() => setMustChangePwd(false)}
+                  disabled={pwdBusy}
+                >
+                  Cancel
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      )}
     </div>
   );
 }

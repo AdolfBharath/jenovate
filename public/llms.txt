@@ -1,0 +1,35 @@
+# Jenovate
+
+> Built for Gen Z. Designed for Growth. Guided courses, real-world projects, career packs, and industry mentorship operated by Jenosphere Digital Learning LLP in Bengaluru, India.
+
+- Website: https://jenovate.in/
+- Markdown Homepage: https://jenovate.in/index.md
+- Sitemap: https://jenovate.in/sitemap.xml
+- Phone / WhatsApp: +91 8904626494 (https://wa.me/918904626494)
+- Location: Think campus, Shanthipura Main Road, Electronic City Phase 2 - 560100, Bengaluru, Karnataka, India
+
+## Key Pages
+
+- [Home](https://jenovate.in/): Overview of Jenovate programs, mentorship, Launchpad plans, and learner outcomes.
+- [Programs / Courses](https://jenovate.in/courses): Full catalog across Computer Science & IT, AI & Data Science, Electronics & Communication, Mech & Civil Engineering, Business & Finance, Creative & Design, and Life Sciences.
+- [AI Systems Engineer Flagship](https://jenovate.in/courses/uncap-ai-systems-engineer): Flagship program covering AI Engineering, GenAI, RAG, AI Agents, and Production AI Systems.
+- [Jenovate Launchpad](https://jenovate.in/launchpad): Structured Basics, Pro, and Advanced plans combining live mentor sessions, hands-on projects, and certificates.
+- [Career Packs](https://jenovate.in/career-packs): Bundled multi-course career tracks and custom pack builder.
+- [Mentors](https://jenovate.in/mentors): Meet Jenovate's network of 120+ industry mentors.
+- [Testimonials](https://jenovate.in/testimonials): Stories and outcomes from Jenovate learners.
+- [Resume Builder](https://jenovate.in/resume-builder): Guided online resume builder with live A4 preview and PDF export.
+- [About Us](https://jenovate.in/about): Mission, legal entity details, and story of Jenovate.
+- [Contact Us](https://jenovate.in/contact): Reach the Bengaluru team by phone or WhatsApp.
+- [FAQ](https://jenovate.in/faq): Frequently asked questions about programs and enrollment.
+- [Support](https://jenovate.in/support): Learner support resources.
+
+## Legal & Policies
+
+- [Privacy Policy](https://jenovate.in/privacy-policy)
+- [Terms of Service](https://jenovate.in/terms-of-service)
+- [Refund Policy](https://jenovate.in/refund-policy)
+
+## Agent & Machine-Readable Resources
+
+- [MCP Server Card (SEP-1649)](https://jenovate.in/.well-known/mcp/server-card.json)
+- [Sitemap XML](https://jenovate.in/sitemap.xml)

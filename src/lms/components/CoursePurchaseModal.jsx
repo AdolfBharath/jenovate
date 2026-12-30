@@ -10,6 +10,8 @@ import {
   verifyCoursePayment,
 } from "../services/purchaseService.js";
 import { formatMoney } from "../services/portalUtils.js";
+import { getWhatsAppUrl } from "../../data/jenovateData.js";
+import ApplyCouponBox from "./ApplyCouponBox.jsx";
 
 export default function CoursePurchaseModal({
   isOpen,
@@ -44,6 +46,7 @@ export default function CoursePurchaseModal({
   const [loginForm, setLoginForm] = useState({ email: "", password: "" });
   const [showPwd, setShowPwd] = useState(false);
   const [formError, setFormError] = useState("");
+  const [appliedCoupon, setAppliedCoupon] = useState(null);
 
   useEffect(() => {
     if (!isOpen) return;
@@ -56,7 +59,15 @@ export default function CoursePurchaseModal({
         let resolvedCourse = initialCourseSnapshot;
         if (courseSlugOrId) {
           const backendCourse = await fetchCourseForPurchase(courseSlugOrId).catch(() => null);
-          if (backendCourse) resolvedCourse = { ...initialCourseSnapshot, ...backendCourse };
+          // Preserve the exact selected plan price & currency from the page snapshot when present
+          if (backendCourse) {
+            resolvedCourse = {
+              ...backendCourse,
+              ...initialCourseSnapshot,
+              id: backendCourse.id || initialCourseSnapshot?.id,
+              slug: backendCourse.slug || initialCourseSnapshot?.slug,
+            };
+          }
         }
         if (!active) return;
         setCourse(resolvedCourse);
@@ -79,13 +90,26 @@ export default function CoursePurchaseModal({
         }
       } catch (err) {
         if (!active) return;
-        setStatusInfo({
-          tone: "failed",
-          title: "Checkout Unavailable",
-          message: err?.message || "Unable to prepare checkout right now.",
-          order: null,
-          payment: null,
-        });
+        const msg = String(err?.message || "");
+        const isEdgeUnavailable = /edge function|failed to fetch|failed to send|404|not found/i.test(msg);
+        if (isEdgeUnavailable) {
+          setStatusInfo({
+            tone: "reserve",
+            title: "Complete Enrollment & Reserve Your Seat",
+            message:
+              "Instant online gateway activation is completing setup. Reserve your seat at the exact locked-in offer price below — our advisor will share your UPI / Card / Net Banking payment link right away.",
+            order: null,
+            payment: null,
+          });
+        } else {
+          setStatusInfo({
+            tone: "failed",
+            title: "Checkout Unavailable",
+            message: msg || "Unable to prepare checkout right now.",
+            order: null,
+            payment: null,
+          });
+        }
         setPanel("status");
       }
     }
@@ -148,7 +172,7 @@ export default function CoursePurchaseModal({
     setBusy(true);
     setStatusInfo({
       tone: "processing",
-      title: "Opening Cashfree Checkout",
+      title: "Opening Secure Checkout",
       message: "Complete payment using UPI, cards, net banking, or wallets.",
       order: orderObj,
       payment: null,
@@ -307,7 +331,36 @@ export default function CoursePurchaseModal({
 
   if (!isOpen) return null;
 
-  const amount = Number(course?.final_amount ?? course?.amount ?? course?.price ?? 0);
+  const baseAmount = Number(course?.final_amount ?? course?.amount ?? course?.price ?? 0);
+  const amount = appliedCoupon ? Number(appliedCoupon.final_amount) : baseAmount;
+  const originalAmount = Number(course?.original_amount ?? 0);
+  const discountAmount = appliedCoupon
+    ? Number(appliedCoupon.discount_amount || 0)
+    : Number(course?.discount_amount ?? Math.max(0, originalAmount - baseAmount));
+  const activeCurrency = course?.currency === "USD" ? "USD" : "INR";
+  const displayTotal = appliedCoupon
+    ? activeCurrency === "USD"
+      ? `$${Math.round(amount / 83)}`
+      : formatMoney(amount)
+    : course?.display_price || (activeCurrency === "USD" ? `$${Math.round(amount / 83)}` : formatMoney(amount));
+  const displayOriginal =
+    course?.display_original_price ||
+    (originalAmount > amount ? (activeCurrency === "USD" ? `$${Math.round(originalAmount / 83)}` : formatMoney(originalAmount)) : "");
+  const displayDiscount =
+    discountAmount > 0 ? (activeCurrency === "USD" ? `-$${Math.round(discountAmount / 83)}` : `-${formatMoney(discountAmount)}`) : "";
+  const reserveWhatsappUrl = getWhatsAppUrl(
+    [
+      `Hi Jenovate team, I want to reserve my seat and complete payment.`,
+      `Course: ${course?.title || "Selected Course"}`,
+      course?.planName ? `Plan: ${course.planName}` : "",
+      `Total Payable: ${displayTotal} (${activeCurrency})`,
+      user?.name ? `Name: ${user.name}` : accountForm.name ? `Name: ${accountForm.name}` : "",
+      user?.email ? `Email: ${user.email}` : accountForm.email ? `Email: ${accountForm.email}` : "",
+      user?.phone ? `Phone: ${user.phone}` : accountForm.phone ? `Phone: ${accountForm.phone}` : "",
+    ]
+      .filter(Boolean)
+      .join("\n")
+  );
 
   return (
     <div className="lms-modal-backdrop" onMouseDown={(e) => e.target === e.currentTarget && onClose?.()}>
@@ -318,16 +371,42 @@ export default function CoursePurchaseModal({
 
         <div className="lms-purchase-summary">
           <span className="lms-eyebrow">
-            <ShieldCheck size={14} /> Secure Cashfree Checkout
+            <ShieldCheck size={14} /> Secure Online Checkout
           </span>
           <h2 id="lms-purchase-title">{course?.title || "Selected Course"}</h2>
           <p className="lms-muted">
-            {[course?.category, course?.difficulty || course?.level, course?.duration].filter(Boolean).join(" · ") ||
+            {[course?.planName, course?.category, course?.difficulty || course?.level, course?.duration].filter(Boolean).join(" · ") ||
               "Guided Jenovate Program"}
           </p>
-          <div className="lms-purchase-price-box">
-            <span>Total Payable</span>
-            <strong>{formatMoney(amount)}</strong>
+          <div className="lms-purchase-price-box" style={{ flexDirection: "column", alignItems: "stretch", gap: 8 }}>
+            {displayOriginal && (
+              <div style={{ display: "flex", justifyContent: "space-between", fontSize: 12.5, opacity: 0.78 }}>
+                <span>Program Fee</span>
+                <span style={{ textDecoration: "line-through" }}>{displayOriginal}</span>
+              </div>
+            )}
+            {displayDiscount && (
+              <div style={{ display: "flex", justifyContent: "space-between", fontSize: 12.5, color: "#16a34a", fontWeight: 700 }}>
+                <span>Festive Offer Discount</span>
+                <span>{displayDiscount}</span>
+              </div>
+            )}
+            <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", paddingTop: displayOriginal ? 8 : 0, borderTop: displayOriginal ? "1px solid #e2e8f0" : "none" }}>
+              <span>Total Payable</span>
+              <strong>{displayTotal}</strong>
+            </div>
+          </div>
+          <div style={{ marginTop: 12 }}>
+            <ApplyCouponBox
+              productType="course"
+              productId={course?.id || course?.slug || courseSlugOrId}
+              originalAmount={baseAmount}
+              currency={activeCurrency}
+              appliedCoupon={appliedCoupon}
+              onApply={setAppliedCoupon}
+              onRemove={() => setAppliedCoupon(null)}
+              compact
+            />
           </div>
         </div>
 
@@ -463,6 +542,8 @@ export default function CoursePurchaseModal({
               <div className="lms-status-icon">
                 {statusInfo.tone === "success" || statusInfo.tone === "owned" ? (
                   <CheckCircle2 size={34} />
+                ) : statusInfo.tone === "reserve" ? (
+                  <ShieldCheck size={34} />
                 ) : statusInfo.tone === "failed" || statusInfo.tone === "cancelled" ? (
                   <XCircle size={34} />
                 ) : (
@@ -471,6 +552,27 @@ export default function CoursePurchaseModal({
               </div>
               <h3>{statusInfo.title}</h3>
               <p>{statusInfo.message}</p>
+
+              {statusInfo.tone === "reserve" && (
+                <div style={{ display: "flex", flexWrap: "wrap", justifyContent: "center", gap: 8, margin: "10px 0 6px" }}>
+                  {["UPI", "Credit / Debit Cards", "Net Banking", "Wallets"].map((method) => (
+                    <span
+                      key={method}
+                      style={{
+                        fontSize: 11.5,
+                        fontWeight: 700,
+                        padding: "5px 10px",
+                        borderRadius: 999,
+                        background: "#eef4ff",
+                        color: "#1e3a8a",
+                        border: "1px solid #d4e2f7",
+                      }}
+                    >
+                      {method}
+                    </span>
+                  ))}
+                </div>
+              )}
 
               {statusInfo.order && (
                 <dl className="lms-status-dl">
@@ -503,8 +605,19 @@ export default function CoursePurchaseModal({
                     Start Learning <ArrowRight size={16} />
                   </button>
                 )}
-                {(statusInfo.tone === "failed" || statusInfo.tone === "cancelled") && (
-                  <button type="button" className="lms-btn-primary" onClick={() => startCheckoutOrder(course)} disabled={busy}>
+                {statusInfo.tone === "reserve" && (
+                  <a
+                    href={reserveWhatsappUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="lms-btn-primary"
+                    style={{ background: "#1fa855", borderColor: "#1fa855", textDecoration: "none" }}
+                  >
+                    Reserve Seat &amp; Pay ({displayTotal}) <ArrowRight size={16} />
+                  </a>
+                )}
+                {(statusInfo.tone === "failed" || statusInfo.tone === "cancelled" || statusInfo.tone === "reserve") && (
+                  <button type="button" className={statusInfo.tone === "reserve" ? "lms-btn-secondary" : "lms-btn-primary"} onClick={() => startCheckoutOrder(course)} disabled={busy}>
                     Try Again
                   </button>
                 )}

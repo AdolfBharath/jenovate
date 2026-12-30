@@ -127,9 +127,6 @@ function HeroSection() {
             <Link to="/career-packs" className="unlox-nav-item">Career Packs</Link>
             <Link to="/launchpad" className="unlox-nav-item">Launchpad</Link>
             <Link to="/mentors" className="unlox-nav-item">Mentors</Link>
-            <Link to="/wrapped/2026" className="unlox-nav-item">
-              2026 Wrapped <span className="unlox-nav-new">(New)</span>
-            </Link>
             <Link to="/about" className="unlox-nav-item">About</Link>
           </nav>
 

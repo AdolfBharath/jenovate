@@ -1,4 +1,11 @@
+# Jenovate (https://jenovate.in)
+# Content Signals: https://contentsignals.org/
+Content-Signal: search=yes, ai-input=yes, ai-train=no
+
 User-agent: *
 Allow: /
+Disallow: /lms/student
+Disallow: /lms/mentor
+Disallow: /lms/admin
 
-Sitemap: https://uncap.study/sitemap.xml
+Sitemap: https://jenovate.in/sitemap.xml

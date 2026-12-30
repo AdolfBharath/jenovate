@@ -8,7 +8,7 @@ const alumniCompanies = [
   { name: "Amazon", domain: "amazon.com" },
   { name: "Wipro", domain: "wipro.com" },
   { name: "Accenture", domain: "accenture.com" },
-  { name: "IBM", domain: "ibm.com" },
+  { name: "IBM", domain: "ibm.com", logo: "/partners/ibm.svg" },
   { name: "Deloitte", domain: "deloitte.com" },
   { name: "Adobe", domain: "adobe.com" },
 ];

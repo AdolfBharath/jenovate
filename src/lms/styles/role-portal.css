@@ -33,3 +33,197 @@
 @media (min-width: 1025px) { :is(.lms-shell-student, .lms-shell-mentor).is-collapsed .lms-sidebar-brand { justify-content: center; padding-inline: 0; } :is(.lms-shell-student, .lms-shell-mentor).is-collapsed .lms-brand-link { display: none; } :is(.lms-shell-student, .lms-shell-mentor).is-collapsed .lms-nav-item { justify-content: center; padding: 8px; } :is(.lms-shell-student, .lms-shell-mentor).is-collapsed .lms-user-mini { justify-content: center; } }
 @media (max-width: 1024px) { :is(.lms-shell-student, .lms-shell-mentor), :is(.lms-shell-student, .lms-shell-mentor).is-collapsed { grid-template-columns: minmax(0,1fr); } }
 @media (max-width: 640px) { :is(.lms-shell-student, .lms-shell-mentor) .lms-content { padding: 20px 16px 36px; } :is(.lms-shell-student, .lms-shell-mentor) .lms-topbar { padding: 10px 16px; } }
+
+/* --------------------------------------------------------------------------
+   Student Dashboard Visual Polish (overrides solid-blue first card)
+   -------------------------------------------------------------------------- */
+.lms-shell-student.lms-view-dashboard .lms-stat-card:first-child {
+  background: #ffffff;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+}
+.lms-shell-student.lms-view-dashboard .lms-stat-card:first-child :is(.lms-stat-value, .lms-stat-label, .lms-stat-hint) {
+  color: inherit;
+}
+.lms-shell-student .lms-stat-card {
+  border: 1px solid #e6eaf2;
+  background: #ffffff;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+  transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
+}
+.lms-shell-student .lms-stat-card:hover {
+  border-color: #cbd5e1;
+  box-shadow: 0 10px 24px -14px rgba(15, 23, 42, 0.18);
+  transform: translateY(-1px);
+}
+.lms-shell-student .lms-stat-card.tone-purple .lms-stat-icon {
+  background: #eef2ff !important;
+  color: #355ce9 !important;
+}
+.lms-shell-student .lms-stat-card.tone-green .lms-stat-icon {
+  background: #ecfdf5 !important;
+  color: #059669 !important;
+}
+.lms-shell-student .lms-stat-card.tone-gold .lms-stat-icon {
+  background: #fffbeb !important;
+  color: #d97706 !important;
+}
+.lms-shell-student .lms-stat-card.tone-navy .lms-stat-icon {
+  background: #f5f3ff !important;
+  color: #6d28d9 !important;
+}
+.lms-shell-student .lms-stat-label {
+  color: #64748b !important;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+}
+.lms-shell-student .lms-stat-value {
+  color: #0f172a !important;
+  font-size: 26px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+.lms-shell-student .lms-stat-hint {
+  color: #94a3b8 !important;
+  font-size: 12px;
+}
+
+.lms-shell-student .lms-card {
+  border: 1px solid #e6eaf2;
+  background: #ffffff;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+}
+.lms-shell-student .lms-streak-card {
+  border: 1px solid #e6eaf2;
+  background: #ffffff;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+  border-radius: 12px;
+}
+
+/* Welcome row + Resume Course spotlight banner */
+.lms-welcome-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+}
+.lms-welcome-title {
+  margin: 0;
+  font-size: 24px;
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  color: #0f172a;
+}
+.lms-welcome-sub {
+  margin: 3px 0 0;
+  font-size: 13.5px;
+  color: #64748b;
+}
+
+.lms-resume-banner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 20px;
+  padding: 18px 22px;
+  border-radius: 14px;
+  background: #ffffff;
+  border: 1px solid #e6eaf2;
+  box-shadow: 0 4px 18px -12px rgba(15, 23, 42, 0.14);
+}
+.lms-resume-thumb {
+  width: 148px;
+  height: 92px;
+  border-radius: 10px;
+  overflow: hidden;
+  background: #eef2ff;
+  color: #355ce9;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+.lms-resume-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.lms-resume-info {
+  flex: 1 1 260px;
+  min-width: 0;
+}
+.lms-resume-eyebrow {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #355ce9;
+  margin-bottom: 4px;
+}
+.lms-resume-info h3 {
+  margin: 0 0 4px;
+  font-size: 18px;
+  font-weight: 800;
+  color: #0f172a;
+}
+.lms-resume-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  font-size: 12.5px;
+  color: #64748b;
+  margin-bottom: 10px;
+}
+.lms-resume-meta strong {
+  color: #334155;
+}
+.lms-resume-progress {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  max-width: 340px;
+}
+.lms-resume-track {
+  flex: 1;
+  height: 7px;
+  border-radius: 999px;
+  background: #e2e8f0;
+  overflow: hidden;
+}
+.lms-resume-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: #355ce9;
+  transition: width 0.3s ease;
+}
+.lms-resume-progress strong {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: #0f172a;
+}
+.lms-resume-cta {
+  padding: 11px 20px !important;
+  font-size: 13.5px !important;
+  font-weight: 700 !important;
+  border-radius: 9px !important;
+  background: #355ce9 !important;
+  border-color: #355ce9 !important;
+  color: #ffffff !important;
+  white-space: nowrap;
+}
+.lms-resume-cta:hover {
+  background: #2748c9 !important;
+}
+
+.lms-shell-student .lms-streak-day.is-today {
+  border-color: #fb923c;
+  box-shadow: 0 0 0 3px rgba(249, 115, 22, 0.12);
+}
+.lms-shell-student .lms-nav-item.is-active {
+  background: #eef2ff;
+  color: #355ce9;
+}
+.lms-shell-student .lms-nav-item.is-active .lms-nav-icon {
+  color: #355ce9;
+}

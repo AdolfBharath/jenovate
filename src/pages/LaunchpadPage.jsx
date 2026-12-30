@@ -3,6 +3,7 @@ import { ArrowRight, Award, CalendarDays, Check, ChevronDown, Layers, Rocket, Sp
 import { Link, useSearchParams } from "react-router-dom";
 import SiteFooter from "../components/SiteFooter.jsx";
 import SiteNavbar from "../components/SiteNavbar.jsx";
+import ApplyCouponBox from "../lms/components/ApplyCouponBox.jsx";
 import { getWhatsAppUrl, launchpadPlans } from "../data/jenovateData.js";
 
 const launchpadFaqs = [
@@ -27,6 +28,7 @@ function LaunchpadPage() {
     launchpadPlans.some((p) => p.id === initialPlan) ? initialPlan : "pro",
   );
   const [currency, setCurrency] = useState("INR");
+  const [appliedCoupon, setAppliedCoupon] = useState(null);
 
   const activePlan = useMemo(
     () => launchpadPlans.find((p) => p.id === selectedPlanId) || launchpadPlans[1],
@@ -35,10 +37,18 @@ function LaunchpadPage() {
 
   function selectPlan(planId) {
     setSelectedPlanId(planId);
+    setAppliedCoupon(null);
     setSearchParams({ plan: planId }, { replace: true });
   }
 
-  const displayPrice = currency === "INR" ? activePlan.priceInr : activePlan.priceUsd;
+  const activeInrAmount = Number(String(activePlan.priceInr || "").replace(/[^\d]/g, "")) || 0;
+  const finalInrAmount = appliedCoupon ? Number(appliedCoupon.final_amount) : activeInrAmount;
+  const displayPrice =
+    currency === "INR"
+      ? `₹${finalInrAmount.toLocaleString("en-IN")}`
+      : appliedCoupon
+        ? `$${Math.round(finalInrAmount / 83)}`
+        : activePlan.priceUsd;
 
   return (
     <div className="min-h-screen bg-[#f4f8ff] text-[#10254a]">
@@ -100,7 +110,11 @@ function LaunchpadPage() {
 
                 <div className="mt-8 flex flex-wrap items-center gap-4">
                   <a
-                    href={getWhatsAppUrl(`Hi Jenovate team, I want to join ${activePlan.fullName} (${displayPrice}).`)}
+                    href={getWhatsAppUrl(
+                      `Hi Jenovate team, I want to join ${activePlan.fullName} (${displayPrice})${
+                        appliedCoupon ? ` with coupon ${appliedCoupon.code} (${appliedCoupon.discount_percent}% OFF)` : ""
+                      }.`,
+                    )}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="inline-flex min-h-12 items-center gap-2 rounded-full bg-[#8ec9ff] px-6 text-sm font-bold text-[#10254a] transition hover:bg-white"
@@ -126,6 +140,18 @@ function LaunchpadPage() {
                     </li>
                   ))}
                 </ul>
+                <div className="mt-5">
+                  <ApplyCouponBox
+                    productType="launchpad"
+                    productId={activePlan.id}
+                    originalAmount={activeInrAmount}
+                    currency={currency}
+                    appliedCoupon={appliedCoupon}
+                    onApply={setAppliedCoupon}
+                    onRemove={() => setAppliedCoupon(null)}
+                    compact
+                  />
+                </div>
               </div>
             </div>
           </div>
@@ -144,9 +170,11 @@ function LaunchpadPage() {
             {launchpadPlans.map((plan) => {
               const isSelected = plan.id === activePlan.id;
               const price = currency === "INR" ? plan.priceInr : plan.priceUsd;
+              const numericInr = Number(String(plan.priceInr || "").replace(/[^\d]/g, "")) || 0;
+              const numericUsd = Number(String(plan.priceUsd || "").replace(/[^\d]/g, "")) || 0;
               const originalPrice = currency === "INR"
-                ? `₹${(Number(String(plan.priceInr).replace(/[^\d]/g, "")) - 2000).toLocaleString("en-IN")}`
-                : `$${Number(String(plan.priceUsd).replace(/[^\d]/g, "")) - 18}`;
+                ? `₹${(numericInr + 2000).toLocaleString("en-IN")}`
+                : `$${numericUsd + 18}`;
               return (
                 <article
                   key={plan.id}

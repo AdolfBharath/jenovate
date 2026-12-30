@@ -13,6 +13,7 @@ import {
   Settings,
   ShoppingBag,
   Star,
+  Tag,
   Trash2,
   Users,
 } from "lucide-react";
@@ -42,6 +43,12 @@ import {
   userFriendlyError,
 } from "../../services/portalUtils.js";
 import { getLmsPlatformClient } from "../../services/supabaseClient.js";
+import RoleOverviewDashboard from "../../components/RoleOverviewDashboard.jsx";
+import AdminCouponsPage from "./AdminCouponsPage.jsx";
+import AdminOrdersPage from "./AdminOrdersPage.jsx";
+import AdminShopOrdersPage from "./AdminShopOrdersPage.jsx";
+import AdminLeadsPage from "./AdminLeadsPage.jsx";
+import AdminCourseContentModal from "./AdminCourseContentModal.jsx";
 import "./AdminPortal.css";
 
 const NAV_ITEMS = [
@@ -56,6 +63,10 @@ const NAV_ITEMS = [
   { id: "support", label: "Support Tickets", icon: LifeBuoy, section: "Platform" },
   { id: "reviews", label: "Reviews & Q&A", icon: Star },
   { id: "shop", label: "Shop & Rewards", icon: ShoppingBag },
+  { id: "orders", label: "Orders & Refunds", icon: CreditCard, section: "Finance" },
+  { id: "shop-orders", label: "Shop Orders", icon: ShoppingBag },
+  { id: "coupons", label: "Coupons & Offers", icon: Tag },
+  { id: "leads", label: "Leads / Applications", icon: Users },
   { id: "profile", label: "Admin Settings", icon: Settings },
 ];
 
@@ -90,8 +101,13 @@ export default function AdminPortal() {
   const [userSearch, setUserSearch] = useState("");
   const [userModal, setUserModal] = useState(null); // null | { mode: 'create'|'edit', data }
   const [courseModal, setCourseModal] = useState(null);
+  const [contentCourse, setContentCourse] = useState(null);
   const [batchForm, setBatchForm] = useState({ name: "", mentor_id: "", schedule: "" });
+  const [bulkBatchId, setBulkBatchId] = useState("");
+  const [bulkSelectedStudentIds, setBulkSelectedStudentIds] = useState([]);
+  const [bulkStudentSearch, setBulkStudentSearch] = useState("");
   const [enrollForm, setEnrollForm] = useState({ userId: "", courseId: "", batchId: "" });
+  const [enrollCourseFilter, setEnrollCourseFilter] = useState("");
   const [annForm, setAnnForm] = useState({ title: "", message: "" });
   const [shopForm, setShopForm] = useState({ title: "", cost: 100, description: "" });
   const [ticketReplies, setTicketReplies] = useState({});
@@ -242,23 +258,44 @@ export default function AdminPortal() {
     setBusyKey("enroll");
     try {
       const client = getLmsPlatformClient();
-      const { error } = await client.rpc("lms_enroll_student", {
-        target_user_id: enrollForm.userId,
-        target_course_id: enrollForm.courseId,
+      const { error } = await client.rpc("lms_admin_enroll_student", {
+        p_user_id: enrollForm.userId,
+        p_course_id: enrollForm.courseId,
+        p_batch_id: enrollForm.batchId || null,
       });
       if (error) throw error;
-      if (enrollForm.batchId) {
-        await client
-          .from("user_courses")
-          .update({ batch_id: enrollForm.batchId })
-          .eq("user_id", enrollForm.userId)
-          .eq("course_id", enrollForm.courseId);
-      }
       showToast("Student enrolled successfully.");
       setEnrollForm({ userId: "", courseId: "", batchId: "" });
       await loadAllData(true);
     } catch (err) {
       showToast(userFriendlyError(err, "Unable to enroll student."), "error");
+    } finally {
+      setBusyKey("");
+    }
+  }
+
+  async function handleBulkBatchAction(action) {
+    if (!bulkBatchId || bulkSelectedStudentIds.length === 0) {
+      showToast("Select a batch and at least one student.", "error");
+      return;
+    }
+    setBusyKey(`bulk-batch-${action}`);
+    try {
+      const { data: count, error } = await getLmsPlatformClient().rpc("lms_admin_bulk_assign_batch", {
+        p_batch_id: bulkBatchId,
+        p_student_ids: bulkSelectedStudentIds,
+        p_action: action,
+      });
+      if (error) throw error;
+      showToast(
+        action === "assign"
+          ? `Assigned ${count ?? bulkSelectedStudentIds.length} student(s) to batch.`
+          : `Removed ${count ?? bulkSelectedStudentIds.length} student(s) from batch.`,
+      );
+      setBulkSelectedStudentIds([]);
+      await loadAllData(true);
+    } catch (err) {
+      showToast(userFriendlyError(err, `Unable to ${action} students.`), "error");
     } finally {
       setBusyKey("");
     }
@@ -492,43 +529,55 @@ export default function AdminPortal() {
       ) : (
         <>
           {activeView === "dashboard" && (
-            <>
-              <div className="admin-welcome">
-                <div><span className="admin-eyebrow">PLATFORM OVERVIEW</span><h2>Welcome back{user?.name ? `, ${user.name.split(" ")[0]}` : ""}.</h2><p>Here’s what’s happening across your learning platform.</p></div>
-                <button type="button" className="lms-btn-primary" onClick={() => selectView("users")}><Users size={15} /> Manage users</button>
-              </div>
-              <div className="admin-dashboard-overview">
-                <div className="admin-overview-stats"><div className="lms-stats-grid">
-                <LmsStatCard
-                  icon={Users}
-                  label="Total Users"
-                  value={users.length}
-                  hint={`${students.length} students · ${mentors.length} mentors`}
-                  tone="purple"
-                />
-                <LmsStatCard
-                  icon={BookOpen}
-                  label="Courses & Batches"
-                  value={`${courses.length} / ${batches.length}`}
-                  hint="Active catalog & cohorts"
-                  tone="navy"
-                />
-                <LmsStatCard
-                  icon={GraduationCap}
-                  label="Enrollments"
-                  value={enrollments.length}
-                  hint="Active student seats"
-                  tone="green"
-                />
-                <LmsStatCard
-                  icon={CreditCard}
-                  label="Verified Revenue"
-                  value={formatMoney(verifiedRevenue)}
-                  hint={`${paidOrders.length} paid of ${orders.length} orders`}
-                  tone="gold"
-                />
-              </div></div>
-                <div className="admin-overview-roles"><LmsCard title="Platform Role Breakdown" subtitle="Active accounts by role">
+            <RoleOverviewDashboard
+              badgeLabel="ADMIN CONSOLE"
+              greetingName={user?.name || "Admin"}
+              subtitle={`${users.length} users across ${courses.length} courses and ${batches.length} batches. ${paidOrders.length} verified paid orders.`}
+              primaryCtaLabel="Enrollments by course"
+              primaryCtaView="enrollments"
+              sideActions={[
+                ["coupons", "Coupons & Offers", "Manage discounts →", Tag],
+                ["users", "Users & Mentors", "Directory & roles →", Users],
+              ]}
+              stats={[
+                ["Total users", users.length, `${students.length} students · ${mentors.length} mentors`, Users, "users"],
+                ["Courses", courses.length, `${batches.length} active batches`, BookOpen, "courses"],
+                ["Enrollments", enrollments.length, "Active student seats", GraduationCap, "enrollments"],
+                ["Verified revenue", formatMoney(verifiedRevenue), `${paidOrders.length} paid of ${orders.length} orders`, CreditCard, "enrollments"],
+              ]}
+              shortcuts={[
+                ["users", "Users", Users],
+                ["enrollments", "Enrollments", GraduationCap],
+                ["courses", "Courses", BookOpen],
+                ["batches", "Batches", ClipboardList],
+                ["coupons", "Coupons", Tag],
+                ["support", "Support", LifeBuoy],
+                ["announcements", "Notices", Megaphone],
+              ]}
+              tasks={tasks}
+              announcements={announcements}
+              navigate={selectView}
+              highlightCard={
+                <section className="jd-panel">
+                  <div className="jd-line">
+                    <h3>Platform Health</h3>
+                    <button type="button" onClick={() => selectView("support")}>Tickets</button>
+                  </div>
+                  <div style={{ display: "grid", gap: 8, marginTop: 10 }}>
+                    <div className="jd-row" style={{ marginTop: 0, justifyContent: "space-between" }}>
+                      <span>Open support tickets</span>
+                      <strong>{tickets.filter((t) => String(t.status || "").toLowerCase() !== "resolved").length}</strong>
+                    </div>
+                    <div className="jd-row" style={{ marginTop: 0, justifyContent: "space-between" }}>
+                      <span>Open Q&amp;A / reviews</span>
+                      <strong>{projects.filter((p) => String(p.status || "").toLowerCase() === "open").length}</strong>
+                    </div>
+                  </div>
+                </section>
+              }
+            >
+              <div className="lms-analytics-grid">
+                <LmsCard title="Platform Role Breakdown" subtitle="Active accounts by role">
                   <LmsDonutChart
                     centerLabel="Users"
                     centerValue={String(users.length)}
@@ -538,9 +587,8 @@ export default function AdminPortal() {
                       { label: "Admins", value: admins.length, color: "#a6c5ff" },
                     ]}
                   />
-                </LmsCard></div>
-              </div>
-              <div className="admin-dashboard-insights"><div><LmsCard title="Course Enrollment Distribution" subtitle="Enrollments per course">
+                </LmsCard>
+                <LmsCard title="Course Enrollment Distribution" subtitle="Enrollments per course">
                   <LmsBarChart
                     items={courses.slice(0, 6).map((c) => {
                       const count = enrollments.filter((e) => sameId(e.course_id, c.id)).length;
@@ -554,7 +602,9 @@ export default function AdminPortal() {
                     })}
                     emptyLabel="No course enrollments yet."
                   />
-                </LmsCard></div><div><LmsCard title="Courses" subtitle="Your learning catalog at a glance" actions={<button type="button" className="lms-btn-link" onClick={() => selectView("courses")}>View all →</button>}>
+                </LmsCard>
+              </div>
+              <div className="admin-dashboard-insights"><div><LmsCard title="Courses" subtitle="Your learning catalog at a glance" actions={<button type="button" className="lms-btn-link" onClick={() => selectView("courses")}>View all →</button>}>
                 {courses.length ? <div className="admin-course-grid">{courses.slice(0, 4).map((course) => (
                   <button className="admin-course-card" type="button" key={course.id} onClick={() => selectView("courses")}>
                     <span className="admin-course-art">{course.thumbnail_url ? <img src={course.thumbnail_url} alt="" /> : <BookOpen size={28} strokeWidth={1.4} />}</span>
@@ -577,7 +627,7 @@ export default function AdminPortal() {
                 ) : <LmsEmptyState icon={CreditCard} title="No payment orders yet" detail="Course payments will appear here as they come in." />}
               </LmsCard></div>
 
-            </>
+            </RoleOverviewDashboard>
           )}
 
           {activeView === "users" && (
@@ -658,79 +708,190 @@ export default function AdminPortal() {
             </LmsCard>
           )}
 
-          {activeView === "enrollments" && (
-            <div className="lms-two-col">
-              <LmsCard title="Enroll Student in Course">
-                <form onSubmit={handleEnrollStudent} className="lms-form-grid">
-                  <label className="lms-field">
-                    <span>Student *</span>
-                    <select
-                      required
-                      value={enrollForm.userId}
-                      onChange={(e) => setEnrollForm({ ...enrollForm, userId: e.target.value })}
-                    >
-                      <option value="">Select student</option>
-                      {students.map((s) => (
-                        <option key={s.id} value={s.id}>
-                          {s.name || s.email} ({s.email})
-                        </option>
-                      ))}
-                    </select>
-                  </label>
-                  <label className="lms-field">
-                    <span>Course *</span>
-                    <select
-                      required
-                      value={enrollForm.courseId}
-                      onChange={(e) => setEnrollForm({ ...enrollForm, courseId: e.target.value })}
-                    >
-                      <option value="">Select course</option>
-                      {courses.map((c) => (
-                        <option key={c.id} value={c.id}>
-                          {c.title}
-                        </option>
-                      ))}
-                    </select>
-                  </label>
-                  <label className="lms-field">
-                    <span>Batch (optional)</span>
-                    <select
-                      value={enrollForm.batchId}
-                      onChange={(e) => setEnrollForm({ ...enrollForm, batchId: e.target.value })}
-                    >
-                      <option value="">No batch</option>
-                      {batches.map((b) => (
-                        <option key={b.id} value={b.id}>
-                          {b.name}
-                        </option>
-                      ))}
-                    </select>
-                  </label>
-                  <button type="submit" className="lms-btn-primary" disabled={busyKey === "enroll"}>
-                    Enroll Student
-                  </button>
-                </form>
-              </LmsCard>
+          {activeView === "enrollments" && (() => {
+            const activeEnrollments = enrollments.filter((e) => String(e.status || "active").toLowerCase() !== "removed");
+            const courseBreakdown = courses
+              .map((c) => {
+                const count = activeEnrollments.filter((e) => sameId(e.course_id, c.id)).length;
+                return { course: c, count };
+              })
+              .sort((a, b) => b.count - a.count || String(a.course.title || "").localeCompare(String(b.course.title || "")));
+            const maxCourseCount = Math.max(1, ...courseBreakdown.map((item) => item.count));
+            const filteredEnrollments = enrollCourseFilter
+              ? activeEnrollments.filter((e) => sameId(e.course_id, enrollCourseFilter))
+              : activeEnrollments;
+            const selectedFilterCourse = courses.find((c) => sameId(c.id, enrollCourseFilter));
 
-              <LmsCard title="Active Enrollments">
-                <div className="lms-list" style={{ maxHeight: 420, overflowY: "auto" }}>
-                  {enrollments.slice(0, 50).map((e) => {
-                    const stu = users.find((u) => sameId(u.id, e.user_id || e.student_id));
-                    const course = courses.find((c) => sameId(c.id, e.course_id));
-                    return (
-                      <div key={e.id} className="lms-list-row">
-                        <div>
-                          <strong>{stu?.name || stu?.email || "Student"}</strong>
-                          <small>{course?.title || e.course_id}</small>
-                        </div>
-                        <LmsBadge tone="success">{e.status || "active"}</LmsBadge>
-                      </div>
-                    );
-                  })}
+            return (
+              <div style={{ display: "grid", gap: 18 }}>
+                <LmsCard
+                  title="Enrollments by Course"
+                  subtitle={`${activeEnrollments.length} total active enrollments across ${courses.length} courses — click any course to filter learners`}
+                  actions={
+                    enrollCourseFilter ? (
+                      <button type="button" className="lms-btn-secondary" onClick={() => setEnrollCourseFilter("")}>
+                        Show All Courses
+                      </button>
+                    ) : null
+                  }
+                >
+                  {courseBreakdown.length === 0 ? (
+                    <LmsEmptyState icon={BookOpen} title="No courses yet" detail="Create a course to start tracking enrollments." />
+                  ) : (
+                    <div className="lms-table-wrap">
+                      <table className="lms-table">
+                        <thead>
+                          <tr>
+                            <th>Course</th>
+                            <th>Category</th>
+                            <th>Enrollments</th>
+                            <th style={{ minWidth: 160 }}>Share</th>
+                            <th>Action</th>
+                          </tr>
+                        </thead>
+                        <tbody>
+                          {courseBreakdown.map(({ course, count }) => {
+                            const isActive = sameId(course.id, enrollCourseFilter);
+                            const barPct = Math.round((count / maxCourseCount) * 100);
+                            return (
+                              <tr
+                                key={course.id}
+                                onClick={() => setEnrollCourseFilter(isActive ? "" : course.id)}
+                                style={{
+                                  cursor: "pointer",
+                                  background: isActive ? "#eef5ff" : undefined,
+                                }}
+                              >
+                                <td><strong>{course.title}</strong></td>
+                                <td><span className="lms-muted">{course.category || "General"}</span></td>
+                                <td>
+                                  <LmsBadge tone={count > 0 ? "success" : "neutral"}>
+                                    {count} {count === 1 ? "student" : "students"}
+                                  </LmsBadge>
+                                </td>
+                                <td>
+                                  <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
+                                    <div style={{ flex: 1, height: 8, borderRadius: 999, background: "#e2e8f0", overflow: "hidden" }}>
+                                      <div style={{ width: `${barPct}%`, height: "100%", borderRadius: 999, background: isActive ? "#0557b5" : "#086bd8" }} />
+                                    </div>
+                                    <span className="lms-muted" style={{ fontSize: 11, minWidth: 32, textAlign: "right" }}>
+                                      {activeEnrollments.length ? Math.round((count / activeEnrollments.length) * 100) : 0}%
+                                    </span>
+                                  </div>
+                                </td>
+                                <td>
+                                  <button
+                                    type="button"
+                                    className={isActive ? "lms-btn-primary" : "lms-btn-secondary"}
+                                    onClick={(ev) => {
+                                      ev.stopPropagation();
+                                      setEnrollCourseFilter(isActive ? "" : course.id);
+                                    }}
+                                  >
+                                    {isActive ? "Showing" : "View Students"}
+                                  </button>
+                                </td>
+                              </tr>
+                            );
+                          })}
+                        </tbody>
+                      </table>
+                    </div>
+                  )}
+                </LmsCard>
+
+                <div className="lms-two-col">
+                  <LmsCard title="Enroll Student in Course">
+                    <form onSubmit={handleEnrollStudent} className="lms-form-grid">
+                      <label className="lms-field">
+                        <span>Student *</span>
+                        <select
+                          required
+                          value={enrollForm.userId}
+                          onChange={(e) => setEnrollForm({ ...enrollForm, userId: e.target.value })}
+                        >
+                          <option value="">Select student</option>
+                          {students.map((s) => (
+                            <option key={s.id} value={s.id}>
+                              {s.name || s.email} ({s.email})
+                            </option>
+                          ))}
+                        </select>
+                      </label>
+                      <label className="lms-field">
+                        <span>Course *</span>
+                        <select
+                          required
+                          value={enrollForm.courseId}
+                          onChange={(e) => setEnrollForm({ ...enrollForm, courseId: e.target.value })}
+                        >
+                          <option value="">Select course</option>
+                          {courses.map((c) => (
+                            <option key={c.id} value={c.id}>
+                              {c.title}
+                            </option>
+                          ))}
+                        </select>
+                      </label>
+                      <label className="lms-field">
+                        <span>Batch (optional)</span>
+                        <select
+                          value={enrollForm.batchId}
+                          onChange={(e) => setEnrollForm({ ...enrollForm, batchId: e.target.value })}
+                        >
+                          <option value="">No batch</option>
+                          {batches.map((b) => (
+                            <option key={b.id} value={b.id}>
+                              {b.name}
+                            </option>
+                          ))}
+                        </select>
+                      </label>
+                      <button type="submit" className="lms-btn-primary" disabled={busyKey === "enroll"}>
+                        Enroll Student
+                      </button>
+                    </form>
+                  </LmsCard>
+
+                  <LmsCard
+                    title={selectedFilterCourse ? `Enrolled in ${selectedFilterCourse.title}` : "Active Enrollments"}
+                    subtitle={`${filteredEnrollments.length} ${filteredEnrollments.length === 1 ? "student" : "students"}`}
+                    actions={
+                      enrollCourseFilter ? (
+                        <button type="button" className="lms-btn-secondary" onClick={() => setEnrollCourseFilter("")}>
+                          Clear Filter
+                        </button>
+                      ) : null
+                    }
+                  >
+                    <div className="lms-list" style={{ maxHeight: 420, overflowY: "auto" }}>
+                      {filteredEnrollments.length === 0 ? (
+                        <LmsEmptyState
+                          icon={GraduationCap}
+                          title="No enrollments found"
+                          detail={selectedFilterCourse ? `No students are enrolled in ${selectedFilterCourse.title} yet.` : "Enroll a student to see them here."}
+                        />
+                      ) : (
+                        filteredEnrollments.slice(0, 100).map((e) => {
+                          const stu = users.find((u) => sameId(u.id, e.user_id || e.student_id));
+                          const course = courses.find((c) => sameId(c.id, e.course_id));
+                          return (
+                            <div key={e.id} className="lms-list-row">
+                              <div>
+                                <strong>{stu?.name || stu?.email || "Student"}</strong>
+                                <small>{stu?.email || ""}{stu?.email ? " · " : ""}{course?.title || e.course_id}</small>
+                              </div>
+                              <LmsBadge tone="success">{e.status || "active"}</LmsBadge>
+                            </div>
+                          );
+                        })
+                      )}
+                    </div>
+                  </LmsCard>
                 </div>
-              </LmsCard>
-            </div>
-          )}
+              </div>
+            );
+          })()}
 
           {activeView === "courses" && (
             <LmsCard
@@ -770,6 +931,13 @@ export default function AdminPortal() {
                       <button
                         type="button"
                         className="lms-btn-secondary"
+                        onClick={() => setContentCourse(c)}
+                      >
+                        <BookOpen size={14} /> Curriculum
+                      </button>
+                      <button
+                        type="button"
+                        className="lms-btn-secondary"
                         onClick={() =>
                           setCourseModal({
                             mode: "edit",
@@ -797,63 +965,138 @@ export default function AdminPortal() {
           )}
 
           {activeView === "batches" && (
-            <div className="lms-two-col">
-              <LmsCard title="Create Batch">
-                <form onSubmit={handleCreateBatch} className="lms-form-grid">
-                  <label className="lms-field">
-                    <span>Batch Name *</span>
-                    <input
-                      required
-                      value={batchForm.name}
-                      onChange={(e) => setBatchForm({ ...batchForm, name: e.target.value })}
-                      placeholder="e.g., AI Systems Cohort - Jan"
-                    />
-                  </label>
-                  <label className="lms-field">
-                    <span>Assign Mentor</span>
-                    <select
-                      value={batchForm.mentor_id}
-                      onChange={(e) => setBatchForm({ ...batchForm, mentor_id: e.target.value })}
-                    >
-                      <option value="">Select mentor</option>
-                      {mentors.map((m) => (
-                        <option key={m.id} value={m.id}>
-                          {m.name || m.email}
-                        </option>
-                      ))}
-                    </select>
-                  </label>
-                  <label className="lms-field">
-                    <span>Schedule</span>
-                    <input
-                      value={batchForm.schedule}
-                      onChange={(e) => setBatchForm({ ...batchForm, schedule: e.target.value })}
-                      placeholder="Mon / Wed / Fri · 7:00 PM"
-                    />
-                  </label>
-                  <button type="submit" className="lms-btn-primary" disabled={busyKey === "batch"}>
-                    Create Batch
-                  </button>
-                </form>
-              </LmsCard>
-
-              <LmsCard title="All Batches">
-                <div className="lms-list">
-                  {batches.map((b) => (
-                    <div key={b.id} className="lms-list-row">
-                      <div>
-                        <strong>{b.name}</strong>
-                        <small>{b.schedule || "Active cohort"}</small>
-                      </div>
-                      <button
-                        type="button"
-                        className="lms-btn-danger"
-                        onClick={() => handleSoftDelete("batches", b.id)}
+            <div style={{ display: "grid", gap: 18 }}>
+              <div className="lms-two-col">
+                <LmsCard title="Create Batch">
+                  <form onSubmit={handleCreateBatch} className="lms-form-grid">
+                    <label className="lms-field">
+                      <span>Batch Name *</span>
+                      <input
+                        required
+                        value={batchForm.name}
+                        onChange={(e) => setBatchForm({ ...batchForm, name: e.target.value })}
+                        placeholder="e.g., AI Systems Cohort - Jan"
+                      />
+                    </label>
+                    <label className="lms-field">
+                      <span>Assign Mentor</span>
+                      <select
+                        value={batchForm.mentor_id}
+                        onChange={(e) => setBatchForm({ ...batchForm, mentor_id: e.target.value })}
                       >
-                        <Trash2 size={14} />
-                      </button>
-                    </div>
-                  ))}
+                        <option value="">Select mentor</option>
+                        {mentors.map((m) => (
+                          <option key={m.id} value={m.id}>
+                            {m.name || m.email}
+                          </option>
+                        ))}
+                      </select>
+                    </label>
+                    <label className="lms-field">
+                      <span>Schedule</span>
+                      <input
+                        value={batchForm.schedule}
+                        onChange={(e) => setBatchForm({ ...batchForm, schedule: e.target.value })}
+                        placeholder="Mon / Wed / Fri · 7:00 PM"
+                      />
+                    </label>
+                    <button type="submit" className="lms-btn-primary" disabled={busyKey === "batch"}>
+                      Create Batch
+                    </button>
+                  </form>
+                </LmsCard>
+
+                <LmsCard title="All Batches">
+                  <div className="lms-list">
+                    {batches.map((b) => (
+                      <div key={b.id} className="lms-list-row">
+                        <div>
+                          <strong>{b.name}</strong>
+                          <small>{b.schedule || "Active cohort"} · {students.filter((s) => sameId(s.batch_id, b.id)).length} students</small>
+                        </div>
+                        <button
+                          type="button"
+                          className="lms-btn-danger"
+                          onClick={() => handleSoftDelete("batches", b.id)}
+                        >
+                          <Trash2 size={14} />
+                        </button>
+                      </div>
+                    ))}
+                  </div>
+                </LmsCard>
+              </div>
+
+              <LmsCard
+                title="Bulk Assign / Remove Students"
+                subtitle="Select a target batch and check students to update in one transaction"
+                actions={
+                  <select
+                    value={bulkBatchId}
+                    onChange={(e) => setBulkBatchId(e.target.value)}
+                    style={{ padding: "8px 12px", borderRadius: 10, border: "1px solid #c5d6ec", fontSize: 13 }}
+                  >
+                    <option value="">Select target batch...</option>
+                    {batches.map((b) => (
+                      <option key={b.id} value={b.id}>{b.name}</option>
+                    ))}
+                  </select>
+                }
+              >
+                <div style={{ display: "flex", gap: 8, marginBottom: 12, flexWrap: "wrap", alignItems: "center" }}>
+                  <input
+                    type="search"
+                    placeholder="Filter students..."
+                    value={bulkStudentSearch}
+                    onChange={(e) => setBulkStudentSearch(e.target.value)}
+                    style={{ flex: 1, minWidth: 200, padding: "8px 12px", borderRadius: 10, border: "1px solid #c5d6ec", fontSize: 13 }}
+                  />
+                  <button
+                    type="button"
+                    className="lms-btn-primary"
+                    disabled={!bulkBatchId || bulkSelectedStudentIds.length === 0 || busyKey.startsWith("bulk-batch-")}
+                    onClick={() => handleBulkBatchAction("assign")}
+                  >
+                    Assign Selected ({bulkSelectedStudentIds.length})
+                  </button>
+                  <button
+                    type="button"
+                    className="lms-btn-danger"
+                    disabled={!bulkBatchId || bulkSelectedStudentIds.length === 0 || busyKey.startsWith("bulk-batch-")}
+                    onClick={() => handleBulkBatchAction("remove")}
+                  >
+                    Remove Selected
+                  </button>
+                </div>
+                <div className="lms-list" style={{ maxHeight: 280, overflowY: "auto" }}>
+                  {students
+                    .filter((s) => matchesText(bulkStudentSearch, s.name, s.email))
+                    .map((s) => {
+                      const checked = bulkSelectedStudentIds.includes(s.id);
+                      const currentBatch = batches.find((b) => sameId(b.id, s.batch_id));
+                      return (
+                        <label key={s.id} className="lms-list-row" style={{ cursor: "pointer" }}>
+                          <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
+                            <input
+                              type="checkbox"
+                              checked={checked}
+                              onChange={() =>
+                                setBulkSelectedStudentIds((prev) =>
+                                  checked ? prev.filter((id) => id !== s.id) : [...prev, s.id],
+                                )
+                              }
+                            />
+                            <div>
+                              <strong>{s.name || "Student"}</strong>
+                              <small>{s.email}</small>
+                            </div>
+                          </div>
+                          <LmsBadge tone={currentBatch ? "blue" : "neutral"}>
+                            {currentBatch ? currentBatch.name : "Unassigned"}
+                          </LmsBadge>
+                        </label>
+                      );
+                    })}
                 </div>
               </LmsCard>
             </div>
@@ -1054,6 +1297,22 @@ export default function AdminPortal() {
             </div>
           )}
 
+          {activeView === "orders" && (
+            <AdminOrdersPage
+              orders={orders}
+              payments={payments}
+              users={users}
+              courses={courses}
+              onRefresh={() => loadAllData(true)}
+            />
+          )}
+
+          {activeView === "shop-orders" && <AdminShopOrdersPage users={users} />}
+
+          {activeView === "leads" && <AdminLeadsPage />}
+
+          {activeView === "coupons" && <AdminCouponsPage />}
+
           {activeView === "profile" && (
             <div className="lms-form-grid" style={{ gap: 20 }}>
               <LmsCard title="Administrator Account" subtitle="System-wide access & overview">
@@ -1118,7 +1377,7 @@ export default function AdminPortal() {
                     <label className="lms-switch-row">
                       <div>
                         <strong>Order &amp; Payment Alerts</strong>
-                        <small>Surface recent Cashfree orders in notifications</small>
+                        <small>Surface recent payment orders in notifications</small>
                       </div>
                       <input
                         type="checkbox"
@@ -1345,6 +1604,68 @@ export default function AdminPortal() {
           </form>
         )}
       </LmsModal>
+      {contentCourse && (
+        <AdminCourseContentModal
+          course={contentCourse}
+          busy={busyKey === "save-curriculum"}
+          onClose={() => setContentCourse(null)}
+          onSave={async (targetCourse, nextModules) => {
+            setBusyKey("save-curriculum");
+            try {
+              const client = getLmsPlatformClient();
+              const answerKeyRows = [];
+              const sanitizedModules = (nextModules || []).map((mod, mIdx) => {
+                const modId = String(mod.id || `mod_${mIdx}`);
+                if (!mod.quiz || !Array.isArray(mod.quiz.questions)) return { ...mod, id: modId };
+                const passMark = Number(mod.quiz.pass_mark ?? 60);
+                const publicQuestions = mod.quiz.questions.map((q, qIdx) => {
+                  const qId = String(q.id || `q_${mIdx}_${qIdx}`);
+                  if (q.correctIndex !== undefined && q.correctIndex !== null) {
+                    answerKeyRows.push({
+                      course_id: targetCourse.id,
+                      module_id: modId,
+                      question_id: qId,
+                      correct_index: Math.max(0, Number(q.correctIndex || 0)),
+                      marks: Math.max(1, Number(q.marks || 1)),
+                      pass_mark: Math.min(100, Math.max(0, passMark)),
+                      updated_at: new Date().toISOString(),
+                    });
+                  }
+                  const {
+                    correctIndex: _strippedCamel,
+                    correct_index: _strippedSnake,
+                    correctOption: _strippedOpt,
+                    answer: _strippedAns,
+                    ...rest
+                  } = q;
+                  return { ...rest, id: qId };
+                });
+                return { ...mod, id: modId, quiz: { ...mod.quiz, questions: publicQuestions } };
+              });
+
+              if (answerKeyRows.length > 0) {
+                const { error: keyErr } = await client
+                  .from("course_quiz_answer_keys")
+                  .upsert(answerKeyRows, { onConflict: "course_id,module_id,question_id" });
+                if (keyErr) throw keyErr;
+              }
+
+              const { error } = await client
+                .from("courses")
+                .update({ modules: sanitizedModules, updated_at: new Date().toISOString() })
+                .eq("id", targetCourse.id);
+              if (error) throw error;
+              showToast(`Saved curriculum for ${targetCourse.title}.`);
+              setContentCourse(null);
+              await loadAllData(true);
+            } catch (err) {
+              showToast(userFriendlyError(err, "Unable to save curriculum."), "error");
+            } finally {
+              setBusyKey("");
+            }
+          }}
+        />
+      )}
     </LmsPortalLayout>
   );
 }

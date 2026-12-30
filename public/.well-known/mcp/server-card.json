@@ -1,0 +1,53 @@
+{
+  "$schema": "https://modelcontextprotocol.io/schemas/server-card.json",
+  "name": "jenovate-web",
+  "title": "Jenovate Learning Platform",
+  "description": "Public discovery card for Jenovate (Jenosphere Digital Learning LLP) — browse courses, Launchpad plans, career packs, and official contact details.",
+  "version": "1.0.0",
+  "websiteUrl": "https://jenovate.in/",
+  "endpoint": "https://jenovate.in/",
+  "transport": "webmcp",
+  "capabilities": {
+    "tools": {
+      "listChanged": false
+    },
+    "resources": {
+      "subscribe": false,
+      "listChanged": false
+    }
+  },
+  "resources": [
+    {
+      "uri": "https://jenovate.in/llms.txt",
+      "name": "llms.txt",
+      "mimeType": "text/plain",
+      "description": "Structured summary and links to key Jenovate pages."
+    },
+    {
+      "uri": "https://jenovate.in/index.md",
+      "name": "Homepage (Markdown)",
+      "mimeType": "text/markdown",
+      "description": "Lightweight Markdown representation of the Jenovate homepage."
+    },
+    {
+      "uri": "https://jenovate.in/sitemap.xml",
+      "name": "Sitemap",
+      "mimeType": "application/xml",
+      "description": "XML sitemap of all public Jenovate URLs."
+    }
+  ],
+  "tools": [
+    {
+      "name": "search_courses",
+      "description": "Search Jenovate courses and career programs by keyword or category."
+    },
+    {
+      "name": "get_launchpad_plans",
+      "description": "Get Jenovate Launchpad Basics, Pro, and Advanced plans and features."
+    },
+    {
+      "name": "get_contact_info",
+      "description": "Get Jenovate's official address, phone number, WhatsApp link, and site URL."
+    }
+  ]
+}

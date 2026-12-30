@@ -4,7 +4,7 @@
 .jv-footer {
   background: #0c1d38;
   color: #e6eef9;
-  padding: 56px clamp(20px, 5vw, 64px) 84px;
+  padding: 56px clamp(20px, 5vw, 64px) 36px;
   border-top: 1px solid #1b3154;
 }
 

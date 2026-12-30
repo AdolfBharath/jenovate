@@ -44,9 +44,10 @@ function UncapPlansSection() {
             {launchpadPlans.map((plan) => {
               const displayPrice = currency === "INR" ? plan.priceInr : plan.priceUsd;
               const numericInr = Number(String(plan.priceInr || "").replace(/[^\d]/g, "")) || 0;
+              const numericUsd = Number(String(plan.priceUsd || "").replace(/[^\d]/g, "")) || 0;
               const originalPrice = currency === "INR"
-                ? `₹${(numericInr - 2000).toLocaleString("en-IN")}`
-                : `$${numericUsd - 18}`;
+                ? `₹${(numericInr + 2000).toLocaleString("en-IN")}`
+                : `$${numericUsd + 18}`;
               const whatsappUrl = getWhatsAppUrl(
                 `Hi Jenovate team, I want to get started with ${plan.fullName} (${displayPrice}).`,
               );

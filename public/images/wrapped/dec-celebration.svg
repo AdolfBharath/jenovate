@@ -1,0 +1,37 @@
+<!-- Placeholder editorial visual for December 2026 (The Celebration) — replace with raster WebP when image generation quota resets -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" role="img" aria-label="December 2026 — The Celebration">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#050A1F"/>
+      <stop offset="50%" stop-color="#141342"/>
+      <stop offset="100%" stop-color="#0B1B3A"/>
+    </linearGradient>
+    <radialGradient id="gl" cx="0.78" cy="0.34" r="0.48">
+      <stop offset="0%" stop-color="#6D4AFF" stop-opacity="0.5"/>
+      <stop offset="100%" stop-color="#6D4AFF" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="gl2" cx="0.6" cy="0.68" r="0.42">
+      <stop offset="0%" stop-color="#0373FF" stop-opacity="0.4"/>
+      <stop offset="100%" stop-color="#0373FF" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1280" height="720" fill="url(#bg)"/>
+  <rect width="1280" height="720" fill="url(#gl)"/>
+  <rect width="1280" height="720" fill="url(#gl2)"/>
+  <g fill="#E0F2FE">
+    <circle cx="840" cy="180" r="5" opacity="0.9"/>
+    <circle cx="960" cy="120" r="3.5" opacity="0.75"/>
+    <circle cx="1080" cy="240" r="6" opacity="0.85"/>
+    <circle cx="910" cy="390" r="4" opacity="0.7"/>
+    <circle cx="1140" cy="430" r="4.5" opacity="0.8"/>
+    <circle cx="790" cy="520" r="3" opacity="0.6"/>
+  </g>
+  <path d="M680,580 C820,440 940,510 1040,340 C1110,220 1180,260 1280,120" fill="none" stroke="#93C5FD" stroke-width="5" opacity="0.55"/>
+  <path d="M720,640 C860,500 980,540 1080,380 C1150,270 1200,290 1280,180" fill="none" stroke="#818CF8" stroke-width="3.5" opacity="0.6"/>
+  <g transform="translate(86,96)">
+    <rect width="208" height="44" rx="22" fill="#818CF8" opacity="0.22"/>
+    <text x="24" y="29" font-family="ui-monospace, monospace" font-size="18" font-weight="600" fill="#E0E7FF">[JNV_12_26]</text>
+    <text x="0" y="138" font-family="system-ui, -apple-system, sans-serif" font-size="76" font-weight="800" fill="#FFFFFF" letter-spacing="-2">The Celebration</text>
+    <text x="0" y="186" font-family="system-ui, -apple-system, sans-serif" font-size="26" font-weight="500" fill="#C7D2FE">A year of growth, ready for what's next.</text>
+  </g>
+</svg>

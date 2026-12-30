@@ -3,6 +3,7 @@ import {
   BookOpen,
   CheckCircle2,
   ClipboardList,
+  Edit3,
   HelpCircle,
   LayoutDashboard,
   LifeBuoy,
@@ -14,6 +15,7 @@ import {
   Star,
   Trash2,
   Users,
+  Video,
 } from "lucide-react";
 import { useLocation, useNavigate } from "react-router-dom";
 import {
@@ -24,6 +26,7 @@ import {
   LmsDashboardSkeleton,
   LmsDonutChart,
   LmsEmptyState,
+  LmsModal,
   LmsStatCard,
 } from "../../components/LmsSharedUI.jsx";
 import { useLmsAuth } from "../../context/LmsAuthContext.jsx";
@@ -39,12 +42,16 @@ import {
   userFriendlyError,
 } from "../../services/portalUtils.js";
 import { getLmsPlatformClient, uploadPrivateStorageFile } from "../../services/supabaseClient.js";
+import RoleOverviewDashboard from "../../components/RoleOverviewDashboard.jsx";
+import MentorLiveSessionsPage from "./MentorLiveSessionsPage.jsx";
+import MentorStudentDrawer from "./MentorStudentDrawer.jsx";
 
 const NAV_ITEMS = [
   { id: "dashboard", label: "Dashboard", icon: LayoutDashboard },
   { id: "students", label: "Students", icon: Users },
   { id: "courses", label: "My Courses", icon: BookOpen },
   { id: "batches", label: "Batches", icon: Users },
+  { id: "sessions", label: "Live Sessions", icon: Video },
   { id: "tasks", label: "Tasks & Grading", icon: ClipboardList },
   { id: "reviews", label: "Reviews", icon: Star },
   { id: "questions", label: "Questions & Q&A", icon: HelpCircle },
@@ -84,9 +91,11 @@ export default function MentorPortal() {
 
   // Forms
   const [studentSearch, setStudentSearch] = useState("");
+  const [selectedStudent, setSelectedStudent] = useState(null);
   const [selectedBatchId, setSelectedBatchId] = useState("");
   const [chatText, setChatText] = useState("");
   const [newTask, setNewTask] = useState({ title: "", description: "", batchId: "", dueDate: "" });
+  const [editingTask, setEditingTask] = useState(null);
   const [gradeInputs, setGradeInputs] = useState({});
   const [extraMarkInputs, setExtraMarkInputs] = useState({});
   const [replyInputs, setReplyInputs] = useState({});
@@ -189,21 +198,19 @@ export default function MentorPortal() {
   // Scope courses & batches to this mentor
   const assignedCourses = useMemo(() => {
     const myCourseIds = new Set(parseIdList(user?.course_ids));
-    const filtered = courses.filter(
+    return courses.filter(
       (c) =>
         !c.deleted_at &&
         (sameId(c.mentor_id, user?.id) ||
           parseIdList(c.mentor_ids).includes(String(user?.id)) ||
           myCourseIds.has(String(c.id)))
     );
-    return filtered.length ? filtered : courses.filter((c) => !c.deleted_at);
   }, [courses, user?.id, user?.course_ids]);
 
   const assignedBatches = useMemo(() => {
-    const filtered = batches.filter(
+    return batches.filter(
       (b) => sameId(b.mentor_id, user?.id) || parseIdList(b.mentor_ids).includes(String(user?.id))
     );
-    return filtered.length ? filtered : batches;
   }, [batches, user?.id]);
 
   useEffect(() => {
@@ -256,6 +263,49 @@ export default function MentorPortal() {
       await loadAllData(true);
     } catch (err) {
       showToast(userFriendlyError(err, "Unable to create task."), "error");
+    } finally {
+      setBusyKey("");
+    }
+  }
+
+  async function handleUpdateTask(e) {
+    e.preventDefault();
+    if (!editingTask?.id || !editingTask.title?.trim()) return;
+    setBusyKey(`edit-task-${editingTask.id}`);
+    try {
+      const { error } = await getLmsPlatformClient()
+        .from("batch_tasks")
+        .update({
+          title: editingTask.title.trim(),
+          description: (editingTask.description || "").trim(),
+          batch_id: editingTask.batch_id,
+          due_date: editingTask.due_date || null,
+        })
+        .eq("id", editingTask.id);
+      if (error) throw error;
+      showToast("Assignment updated.");
+      setEditingTask(null);
+      await loadAllData(true);
+    } catch (err) {
+      showToast(userFriendlyError(err, "Unable to update task."), "error");
+    } finally {
+      setBusyKey("");
+    }
+  }
+
+  async function handleDeleteTask(taskId) {
+    if (!window.confirm("Archive this assignment?")) return;
+    setBusyKey(`del-task-${taskId}`);
+    try {
+      const { error } = await getLmsPlatformClient()
+        .from("batch_tasks")
+        .update({ deleted_at: new Date().toISOString() })
+        .eq("id", taskId);
+      if (error) throw error;
+      showToast("Assignment archived.");
+      await loadAllData(true);
+    } catch (err) {
+      showToast(userFriendlyError(err, "Unable to delete task."), "error");
     } finally {
       setBusyKey("");
     }
@@ -516,14 +566,57 @@ export default function MentorPortal() {
       ) : (
         <>
           {activeView === "dashboard" && (
-            <>
-              <div className="role-dashboard-welcome"><h2>Your teaching, at a glance.</h2><p>Keep up with your courses, learners and reviews.</p></div>
-              <div className="lms-stats-grid">
-                <LmsStatCard icon={BookOpen} label="Assigned Courses" value={assignedCourses.length} tone="purple" />
-                <LmsStatCard icon={Users} label="Assigned Batches" value={assignedBatches.length} tone="navy" />
-                <LmsStatCard icon={Users} label="Batch Students" value={scopedStudents.length} tone="green" />
-                <LmsStatCard icon={ClipboardList} label="Pending Evaluations" value={pendingSubs.length} tone="gold" />
-              </div>
+            <RoleOverviewDashboard
+              badgeLabel="MENTOR WORKSPACE"
+              greetingName={user?.name || "Mentor"}
+              subtitle={
+                pendingSubs.length
+                  ? `You have ${pendingSubs.length} pending ${pendingSubs.length === 1 ? "submission" : "submissions"} waiting for evaluation.`
+                  : "All learner submissions are reviewed. Check batch chat and open questions."
+              }
+              primaryCtaLabel="Review submissions"
+              primaryCtaView="tasks"
+              sideActions={[
+                ["questions", "Answer Q&A", "Open discussions →", HelpCircle],
+                ["chat", "Batch chat", "Message learners →", MessageSquare],
+              ]}
+              stats={[
+                ["Assigned courses", assignedCourses.length, "Active catalog", BookOpen, "courses"],
+                ["Assigned batches", assignedBatches.length, "Your cohorts", Users, "batches"],
+                ["Batch students", scopedStudents.length, "Active learners", Users, "students"],
+                ["Pending grading", pendingSubs.length, `${approvedSubs.length} approved`, ClipboardList, "tasks"],
+              ]}
+              shortcuts={[
+                ["students", "Students", Users],
+                ["courses", "Courses", BookOpen],
+                ["batches", "Batches", ClipboardList],
+                ["tasks", "Grading", CheckCircle2],
+                ["reviews", "Reviews", Star],
+                ["questions", "Q&A", HelpCircle],
+                ["support", "Support", LifeBuoy],
+              ]}
+              tasks={tasks}
+              announcements={announcements}
+              navigate={selectView}
+              highlightCard={
+                <section className="jd-panel">
+                  <div className="jd-line">
+                    <h3>Review Queue</h3>
+                    <button type="button" onClick={() => selectView("questions")}>Q&amp;A</button>
+                  </div>
+                  <div style={{ display: "grid", gap: 8, marginTop: 10 }}>
+                    <div className="jd-row" style={{ marginTop: 0, justifyContent: "space-between" }}>
+                      <span>Pending submissions</span>
+                      <strong>{pendingSubs.length}</strong>
+                    </div>
+                    <div className="jd-row" style={{ marginTop: 0, justifyContent: "space-between" }}>
+                      <span>Open questions</span>
+                      <strong>{projects.filter((p) => p.status === "open").length}</strong>
+                    </div>
+                  </div>
+                </section>
+              }
+            >
 
               <div className="lms-analytics-grid">
                 <LmsCard title="Batch Enrollment & Activity" subtitle="Active students per assigned batch">
@@ -591,7 +684,7 @@ export default function MentorPortal() {
                   </div>
                 </LmsCard>
               </div>
-            </>
+            </RoleOverviewDashboard>
           )}
 
           {activeView === "students" && (
@@ -636,6 +729,16 @@ export default function MentorPortal() {
                           <tr key={stu.id}>
                             <td>
                               <strong>{stu.name || "Student"}</strong>
+                              <div style={{ marginTop: 4 }}>
+                                <button
+                                  type="button"
+                                  className="lms-btn-link"
+                                  style={{ fontSize: 11.5, padding: 0 }}
+                                  onClick={() => setSelectedStudent(stu)}
+                                >
+                                  View Profile →
+                                </button>
+                              </div>
                             </td>
                             <td>{stu.email}</td>
                             <td>{lessonsCount} lessons</td>
@@ -717,9 +820,19 @@ export default function MentorPortal() {
             </LmsCard>
           )}
 
+          {activeView === "sessions" && (
+            <MentorLiveSessionsPage
+              user={user}
+              assignedBatches={assignedBatches}
+              assignedCourses={assignedCourses}
+              scopedStudents={scopedStudents}
+            />
+          )}
+
           {activeView === "tasks" && (
-            <div className="lms-two-col">
-              <LmsCard title="Create Assignment">
+            <div style={{ display: "grid", gap: 18 }}>
+              <div className="lms-two-col">
+                <LmsCard title="Create Assignment">
                 <form onSubmit={handleCreateTask} className="lms-form-grid">
                   <label className="lms-field">
                     <span>Batch</span>
@@ -819,6 +932,44 @@ export default function MentorPortal() {
                   </div>
                 ) : (
                   <LmsEmptyState icon={ClipboardList} title="No submissions yet" />
+                )}
+              </LmsCard>
+              </div>
+
+              <LmsCard title="Manage Assigned Tasks" subtitle="Edit details, reschedule due dates, or archive tasks">
+                {tasks.filter((t) => !t.deleted_at).length ? (
+                  <div className="lms-list">
+                    {tasks.filter((t) => !t.deleted_at).map((t) => {
+                      const batch = batches.find((b) => sameId(b.id, t.batch_id));
+                      return (
+                        <div key={t.id} className="lms-list-row">
+                          <div>
+                            <strong>{t.title}</strong>
+                            <small>{batch?.name || "Batch"} · Due: {t.due_date ? formatDate(t.due_date) : "No due date"}</small>
+                          </div>
+                          <div style={{ display: "flex", gap: 6 }}>
+                            <button
+                              type="button"
+                              className="lms-btn-secondary"
+                              onClick={() => setEditingTask({ ...t })}
+                            >
+                              <Edit3 size={13} /> Edit
+                            </button>
+                            <button
+                              type="button"
+                              className="lms-btn-danger"
+                              disabled={busyKey === `del-task-${t.id}`}
+                              onClick={() => handleDeleteTask(t.id)}
+                            >
+                              <Trash2 size={13} />
+                            </button>
+                          </div>
+                        </div>
+                      );
+                    })}
+                  </div>
+                ) : (
+                  <LmsEmptyState icon={ClipboardList} title="No active tasks" />
                 )}
               </LmsCard>
             </div>
@@ -1132,6 +1283,62 @@ export default function MentorPortal() {
           )}
         </>
       )}
+      {selectedStudent && (
+        <MentorStudentDrawer
+          student={selectedStudent}
+          mentorUser={user}
+          submissions={submissions}
+          onClose={() => setSelectedStudent(null)}
+        />
+      )}
+      <LmsModal
+        isOpen={Boolean(editingTask)}
+        title="Edit Assignment"
+        onClose={() => setEditingTask(null)}
+      >
+        {editingTask && (
+          <form onSubmit={handleUpdateTask} className="lms-form-grid">
+            <label className="lms-field">
+              <span>Batch</span>
+              <select
+                value={editingTask.batch_id || ""}
+                onChange={(e) => setEditingTask({ ...editingTask, batch_id: e.target.value })}
+              >
+                {assignedBatches.map((b) => (
+                  <option key={b.id} value={b.id}>{b.name}</option>
+                ))}
+              </select>
+            </label>
+            <label className="lms-field">
+              <span>Task Title *</span>
+              <input
+                required
+                value={editingTask.title || ""}
+                onChange={(e) => setEditingTask({ ...editingTask, title: e.target.value })}
+              />
+            </label>
+            <label className="lms-field">
+              <span>Instructions</span>
+              <textarea
+                rows={3}
+                value={editingTask.description || ""}
+                onChange={(e) => setEditingTask({ ...editingTask, description: e.target.value })}
+              />
+            </label>
+            <label className="lms-field">
+              <span>Due Date</span>
+              <input
+                type="date"
+                value={editingTask.due_date ? String(editingTask.due_date).slice(0, 10) : ""}
+                onChange={(e) => setEditingTask({ ...editingTask, due_date: e.target.value })}
+              />
+            </label>
+            <button type="submit" className="lms-btn-primary" disabled={busyKey === `edit-task-${editingTask.id}`}>
+              {busyKey === `edit-task-${editingTask.id}` ? "Saving..." : "Save Changes"}
+            </button>
+          </form>
+        )}
+      </LmsModal>
     </LmsPortalLayout>
   );
 }

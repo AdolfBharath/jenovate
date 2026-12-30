@@ -28,6 +28,7 @@ import SiteNavbar from "../components/SiteNavbar.jsx";
 import CoursePurchaseModal from "../lms/components/CoursePurchaseModal.jsx";
 import { allCourses } from "../data/programs.js";
 import { programArtwork } from "../data/programArtwork.js";
+import { getWhatsAppUrl } from "../data/jenovateData.js";
 import { realisticScenePhotos } from "../data/realisticPhotos.js";
 const heroAi = realisticScenePhotos.aiEngineeringLab;
 const heroEngineering = realisticScenePhotos.engineeringHardwareLab;
@@ -234,6 +235,7 @@ function ProgramPage() {
   const { programId } = useParams();
   const course = allCourses.find((item) => item.id === programId);
   const [selectedPlan, setSelectedPlan] = useState("");
+  const [currency, setCurrency] = useState("INR");
   const [applicationSubmitted, setApplicationSubmitted] = useState(false);
   const [purchaseOpen, setPurchaseOpen] = useState(false);
 
@@ -264,6 +266,12 @@ function ProgramPage() {
   const activePlan = plans.some((plan) => plan.name === selectedPlan)
     ? selectedPlan
     : plans.find((plan) => plan.popular)?.name || plans[0]?.name || "";
+  const activePlanObj = plans.find((plan) => plan.name === activePlan) || plans[0];
+  const activePriceInr = Number(String(activePlanObj?.price || "").replace(/[^\d]/g, "")) || 8999;
+  const activeOriginalInr = Number(String(activePlanObj?.originalPrice || "").replace(/[^\d]/g, "")) || activePriceInr + 1000;
+  const activePriceDisplay = currency === "INR" ? `₹${activePriceInr.toLocaleString("en-IN")}` : `$${Math.round(activePriceInr / 83)}`;
+  const activeOriginalDisplay =
+    currency === "INR" ? `₹${activeOriginalInr.toLocaleString("en-IN")}` : `$${Math.round(activeOriginalInr / 83)}`;
   const curriculum = content.curriculum.map((module) => typeof module === "string"
     ? { title: module, description: `Build confidence in ${module.toLowerCase()} with focused lessons and practical exercises.` }
     : module);
@@ -280,6 +288,23 @@ function ProgramPage() {
 
   function handleApplicationSubmit(event) {
     event.preventDefault();
+    const formData = new FormData(event.currentTarget);
+    const name = String(formData.get("name") || "").trim();
+    const email = String(formData.get("email") || "").trim();
+    const phone = String(formData.get("phone") || "").trim();
+    const college = String(formData.get("college") || "").trim();
+    const reason = String(formData.get("reason") || "").trim();
+    const message = [
+      `Hi Jenovate team, I'm interested in ${course.title}.`,
+      name ? `Name: ${name}` : "",
+      email ? `Email: ${email}` : "",
+      phone ? `Phone: ${phone}` : "",
+      college ? `College / University: ${college}` : "",
+      reason ? `Goal: ${reason}` : "",
+    ]
+      .filter(Boolean)
+      .join("\n");
+    window.open(getWhatsAppUrl(message), "_blank", "noopener,noreferrer");
     setApplicationSubmitted(true);
   }
 
@@ -451,6 +476,28 @@ function ProgramPage() {
               <h2 className="font-display text-3xl font-bold tracking-tight text-[#24202b] sm:text-4xl lg:text-5xl">{content.pricingTitle}</h2>
               <p className="mx-auto mt-4 max-w-2xl text-sm leading-6 text-[#716c76] sm:text-base">{content.pricingDescription}</p>
               <p className="mt-4 inline-flex items-center gap-2 text-[11px] font-semibold text-[#5a5260]"><Check size={14} className="text-[#324e76]" />Clear one-time pricing <span className="text-[#b6c0ce]">·</span> Choose the level of support that fits you</p>
+              <div className="mt-5 flex justify-center">
+                <div className="inline-flex items-center gap-1 rounded-full border border-[#d0def0] bg-white p-1 shadow-sm" role="group" aria-label="Currency selector">
+                  <button
+                    type="button"
+                    onClick={() => setCurrency("INR")}
+                    className={`rounded-full px-4 py-1.5 text-xs font-bold transition ${
+                      currency === "INR" ? "bg-[#086bd8] text-white" : "text-[#425571] hover:text-[#086bd8]"
+                    }`}
+                  >
+                    ₹ INR
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setCurrency("USD")}
+                    className={`rounded-full px-4 py-1.5 text-xs font-bold transition ${
+                      currency === "USD" ? "bg-[#086bd8] text-white" : "text-[#425571] hover:text-[#086bd8]"
+                    }`}
+                  >
+                    $ USD
+                  </button>
+                </div>
+              </div>
             </div>
             <div className="festive-program-callout mx-auto max-w-4xl" role="note" aria-label="Christmas and New Year Offer">
               <div className="festive-program-callout-left">
@@ -471,6 +518,11 @@ function ProgramPage() {
             <div className="mt-7 grid items-stretch gap-5 lg:grid-cols-2 lg:gap-6">
               {plans.map((plan) => {
                 const isSelected = activePlan === plan.name;
+                const numericInr = Number(String(plan.price || "").replace(/[^\d]/g, "")) || 0;
+                const numericOrigInr = Number(String(plan.originalPrice || "").replace(/[^\d]/g, "")) || numericInr + 1000;
+                const displayPrice = currency === "INR" ? plan.price : `$${Math.round(numericInr / 83)}`;
+                const displayOriginalPrice =
+                  currency === "INR" ? plan.originalPrice : `$${Math.round(numericOrigInr / 83)}`;
                 return (
                   <article
                     key={plan.name}
@@ -488,12 +540,12 @@ function ProgramPage() {
                     <div className="mt-5 flex flex-wrap items-end justify-between gap-3 rounded-xl border border-[#e9f2ff] bg-[#f9fafc] px-4 py-3.5">
                       <div>
                         <span className="inline-flex items-center gap-1 rounded-full bg-[#0373FF]/10 px-2 py-0.5 text-[9px] font-extrabold uppercase tracking-[0.12em] text-[#0373FF]">
-                          Christmas &amp; New Year Offer · Save ₹1,000
+                          Christmas &amp; New Year Offer · Save {currency === "INR" ? "₹1,000" : "$12"}
                         </span>
                         <div className="mt-1.5 flex items-baseline gap-2.5">
-                          <strong className="font-display text-3xl font-bold tracking-tight text-[#182231] sm:text-4xl">{plan.price}</strong>
-                          {plan.originalPrice && (
-                            <span className="text-sm font-semibold text-[#64748b] line-through">{plan.originalPrice}</span>
+                          <strong className="font-display text-3xl font-bold tracking-tight text-[#182231] sm:text-4xl">{displayPrice}</strong>
+                          {displayOriginalPrice && (
+                            <span className="text-sm font-semibold text-[#64748b] line-through">{displayOriginalPrice}</span>
                           )}
                         </div>
                       </div>
@@ -569,10 +621,16 @@ function ProgramPage() {
           id: course.id,
           slug: course.id,
           title: course.title,
+          planName: activePlanObj?.name || activePlan,
           category: course.category,
           level: course.level,
-          amount: 5999,
-          final_amount: 5999,
+          currency,
+          amount: activePriceInr,
+          original_amount: activeOriginalInr,
+          discount_amount: Math.max(0, activeOriginalInr - activePriceInr),
+          final_amount: activePriceInr,
+          display_price: activePriceDisplay,
+          display_original_price: activeOriginalDisplay,
           thumbnail_url: artwork,
         }}
         onClose={() => setPurchaseOpen(false)}

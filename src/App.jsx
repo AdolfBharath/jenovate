@@ -1,5 +1,5 @@
 import { lazy, Suspense, useLayoutEffect } from "react";
-import { Navigate, Route, Routes, useLocation } from "react-router-dom";
+import { Navigate, Route, Routes, useLocation, useParams } from "react-router-dom";
 import CareerPackPage from "./pages/CareerPackPage.jsx";
 import CareerPacksPage from "./pages/CareerPacksPage.jsx";
 import AboutPage from "./pages/AboutPage.jsx";
@@ -58,6 +58,11 @@ function PublicChrome() {
   );
 }
 
+function CourseSlugRedirect() {
+  const { programId } = useParams();
+  return <Navigate to={`/programs/${programId}`} replace />;
+}
+
 function App() {
   return (
     <LmsAuthProvider>
@@ -87,6 +92,7 @@ function App() {
           <Route path="/resume-builder/editor" element={<ResumeEditorPage />} />
           <Route path="/courses" element={<CoursesPage />} />
           <Route path="/courses/uncap-ai-systems-engineer" element={<UncapAiSystemsEngineerPage />} />
+          <Route path="/courses/:programId" element={<CourseSlugRedirect />} />
           <Route path="/programs/:programId" element={<ProgramPage />} />
           <Route path="/wrapped/2026" element={<Wrapped2026Page />} />
 

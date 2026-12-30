@@ -31,6 +31,7 @@ export default function LmsLoginPage() {
   });
   const [showPassword, setShowPassword] = useState(false);
   const [busy, setBusy] = useState(false);
+  const [resetBusy, setResetBusy] = useState(false);
   const [error, setError] = useState("");
   const [info, setInfo] = useState(
     searchParams.get("reset") === "success" ? "Password updated. Please log in with your new password." : ""
@@ -81,14 +82,14 @@ export default function LmsLoginPage() {
       setError("Enter your email address first, then click Forgot password.");
       return;
     }
-    setBusy(true);
+    setResetBusy(true);
     try {
       await resetPasswordForEmail(email.trim());
       setInfo("Password reset link sent. Please check your email inbox.");
     } catch (err) {
       setError(err?.message || "Unable to send password reset email.");
     } finally {
-      setBusy(false);
+      setResetBusy(false);
     }
   }
 
@@ -205,12 +206,12 @@ export default function LmsLoginPage() {
                   <span>Remember me</span>
                 </label>
 
-                <button type="button" className="prism-forgot-btn" onClick={handleForgotPassword}>
-                  Forgot password?
+                <button type="button" className="prism-forgot-btn" onClick={handleForgotPassword} disabled={resetBusy || busy}>
+                  {resetBusy ? "Sending reset link..." : "Forgot password?"}
                 </button>
               </div>
 
-              <button type="submit" className="prism-submit-btn" disabled={busy}>
+              <button type="submit" className="prism-submit-btn" disabled={busy || resetBusy}>
                 <span>{busy ? "Signing in..." : "Sign In"}</span>
                 <ArrowRight size={17} />
               </button>

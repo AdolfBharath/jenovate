@@ -18,78 +18,7 @@ export default function Wrapped2026Page() {
   const [playing, setPlaying] = useState(false);
   const gallery = useRef(null);
   const stageRef = useRef(null);
-  const partyCanvasRef = useRef(null);
   const number = i => String(i + 1).padStart(2, "0");
-
-  // Refined cinematic golden bokeh + gentle shimmer for finale (Slide 12)
-  useEffect(() => {
-    if (!finale) return undefined;
-    if (window.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches) return undefined;
-    const canvas = partyCanvasRef.current;
-    if (!canvas) return undefined;
-    const ctx = canvas.getContext("2d");
-    if (!ctx) return undefined;
-
-    const dpr = Math.min(2, window.devicePixelRatio || 1);
-    const w = window.innerWidth;
-    const h = window.innerHeight;
-    canvas.width = w * dpr;
-    canvas.height = h * dpr;
-    ctx.scale(dpr, dpr);
-
-    // Soft floating golden & white bokeh orbs + tiny twinkling stars in the outer frame
-    const orbs = Array.from({ length: 28 }, (_, i) => {
-      const side = i % 2 === 0 ? Math.random() * 0.24 : 0.76 + Math.random() * 0.24;
-      return {
-        x: side * w,
-        y: Math.random() * h,
-        r: 2.5 + Math.random() * 5.5,
-        vy: -0.25 - Math.random() * 0.45,
-        vx: (Math.random() - 0.5) * 0.18,
-        phase: Math.random() * Math.PI * 2,
-        speed: 0.015 + Math.random() * 0.02,
-        gold: i % 3 !== 0,
-      };
-    });
-
-    let raf = 0;
-    let t = 0;
-    function frame() {
-      ctx.clearRect(0, 0, w, h);
-      t += 1;
-
-      for (const o of orbs) {
-        o.y += o.vy;
-        o.x += o.vx + Math.sin(t * 0.015 + o.phase) * 0.18;
-        if (o.y < -20) {
-          o.y = h + 20;
-        }
-        const twinkle = 0.35 + 0.65 * Math.pow(0.5 + 0.5 * Math.sin(t * o.speed + o.phase), 2);
-
-        ctx.save();
-        const grad = ctx.createRadialGradient(o.x, o.y, 0, o.x, o.y, o.r * 3.2);
-        if (o.gold) {
-          grad.addColorStop(0, `rgba(255, 224, 102, ${(twinkle * 0.95).toFixed(3)})`);
-          grad.addColorStop(0.4, `rgba(255, 210, 76, ${(twinkle * 0.35).toFixed(3)})`);
-          grad.addColorStop(1, "rgba(255, 210, 76, 0)");
-        } else {
-          grad.addColorStop(0, `rgba(255, 255, 255, ${(twinkle * 0.95).toFixed(3)})`);
-          grad.addColorStop(0.4, `rgba(147, 197, 253, ${(twinkle * 0.35).toFixed(3)})`);
-          grad.addColorStop(1, "rgba(147, 197, 253, 0)");
-        }
-        ctx.fillStyle = grad;
-        ctx.beginPath();
-        ctx.arc(o.x, o.y, o.r * 3.2, 0, Math.PI * 2);
-        ctx.fill();
-        ctx.restore();
-      }
-
-      raf = window.requestAnimationFrame(frame);
-    }
-
-    raf = window.requestAnimationFrame(frame);
-    return () => window.cancelAnimationFrame(raf);
-  }, [finale]);
 
   function handleTilt(e) {
     const stage = stageRef.current;
@@ -232,7 +161,9 @@ export default function Wrapped2026Page() {
         <button className="wr-next" aria-label={finale ? "Replay story" : "Next chapter"} onClick={() => go(finale ? 0 : index+1)}>
           {finale ? <RotateCcw/> : <ChevronRight/>}
         </button>
-        {finale && <canvas ref={partyCanvasRef} className="wr-party-canvas" aria-hidden="true" />}
+        {finale && <div className="wr-party" aria-hidden="true">
+          {Array.from({length: 54}, (_, i) => <i key={i} style={{left: (i * 37 % 100) + '%', animationDelay: (i % 11) * .12 + 's'}}/>)}
+        </div>}
       </section>
       <nav aria-label="Wrapped chapters">
         {!finale && <button className="wr-play" aria-label={playing ? "Pause story" : "Play story"} onClick={() => {

@@ -264,57 +264,10 @@
 }
 @media (prefers-reduced-motion: reduce) {
   .wr-book * { animation: none !important; transition: none !important }
-  .wr-party-canvas, .wr-sparkles, .wr-foil, .wr-aurora { display: none }
+  .wr-party, .wr-sparkles, .wr-foil, .wr-aurora { display: none }
 }
-.wr-party-canvas {
-  position: fixed;
-  inset: 0;
-  width: 100vw;
-  height: 100vh;
-  pointer-events: none;
-  z-index: 1;
-}
-
-/* Refined Finale Halo & Single Silky Diagonal Shimmer */
-.wr-book.is-finale .wr-sheet[data-offset="0"] {
-  box-shadow:
-    0 32px 90px rgba(3, 11, 38, 0.78),
-    0 0 0 2px rgba(255, 224, 102, 0.78),
-    0 0 70px rgba(255, 210, 76, 0.34),
-    0 0 120px rgba(37, 99, 235, 0.38);
-  animation: wr-finale-glow 3.4s ease-in-out infinite alternate;
-}
-.wr-book.is-finale .wr-sheet[data-offset="0"]::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  background: linear-gradient(
-    115deg,
-    transparent 35%,
-    rgba(255, 248, 214, 0.28) 49%,
-    rgba(255, 255, 255, 0.42) 51%,
-    transparent 65%
-  );
-  transform: translateX(-140%);
-  animation: wr-finale-sweep 2.2s cubic-bezier(.22,.61,.36,1) 0.35s 1 both;
-}
-@keyframes wr-finale-glow {
-  from {
-    box-shadow:
-      0 32px 90px rgba(3, 11, 38, 0.78),
-      0 0 0 2px rgba(255, 224, 102, 0.55),
-      0 0 55px rgba(255, 210, 76, 0.24),
-      0 0 110px rgba(37, 99, 235, 0.32);
-  }
-  to {
-    box-shadow:
-      0 32px 90px rgba(3, 11, 38, 0.78),
-      0 0 0 2.5px rgba(255, 224, 102, 0.92),
-      0 0 85px rgba(255, 210, 76, 0.42),
-      0 0 135px rgba(37, 99, 235, 0.44);
-  }
-}
-@keyframes wr-finale-sweep {
-  to { transform: translateX(140%); }
-}
+.wr-party { position: absolute; inset: 0; overflow: hidden; pointer-events: none; z-index: 4 }
+.wr-party i { position: absolute; top: -20px; width: 8px; height: 14px; background: #ffdf62; animation: wr-fall 2.6s ease-in both }
+.wr-party i:nth-child(3n) { background: #ff8996 }
+.wr-party i:nth-child(3n+1) { background: white }
+@keyframes wr-fall { to { transform: translate(4vw,105vh) rotate(780deg) } }

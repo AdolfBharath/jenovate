@@ -20,12 +20,12 @@ import ResumeBuilderPage from "./pages/ResumeBuilderPage.jsx";
 import ResumeEditorPage from "./pages/ResumeEditorPage.jsx";
 import TestimonialsPage from "./pages/TestimonialsPage.jsx";
 import UncapAiSystemsEngineerPage from "./pages/UncapAiSystemsEngineerPage.jsx";
+import Wrapped2026Page from "./pages/Wrapped2026Page.jsx";
 import { LmsAuthProvider } from "./lms/context/LmsAuthContext.jsx";
 import ProtectedRoute from "./lms/components/ProtectedRoute.jsx";
 import { LmsLoadingState } from "./lms/components/LmsSharedUI.jsx";
 
 const LmsLoginPage = lazy(() => import("./lms/pages/auth/LmsLoginPage.jsx"));
-const Wrapped2026Page = lazy(() => import("./pages/Wrapped2026Page.jsx"));
 const LmsRegisterPage = lazy(() => import("./lms/pages/auth/LmsRegisterPage.jsx"));
 const LmsResetPasswordPage = lazy(() => import("./lms/pages/auth/LmsResetPasswordPage.jsx"));
 const LmsUnauthorizedPage = lazy(() => import("./lms/pages/auth/LmsUnauthorizedPage.jsx"));

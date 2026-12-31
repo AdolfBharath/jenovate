@@ -46,21 +46,52 @@
 .wr-book .wr-share:hover,.wr-book .wr-cta:hover { background: white }
 .wr-book .wr-gallery:hover { background: #ffffff14 }
 .wr-book output:not(:empty) { position: absolute; top: 100%; right: 4vw; background: white; color: #101f48; border-radius: 12px; padding: 10px 16px }
-.wr-stage { position: relative; display: grid; place-items: center; touch-action: pan-y pinch-zoom; isolation: isolate }
+.wr-stage {
+  position: relative;
+  display: grid;
+  place-items: center;
+  touch-action: pan-y pinch-zoom;
+  isolation: isolate;
+  perspective: 1400px;
+}
 .wr-sheet {
   position: absolute;
   width: var(--sheet);
   aspect-ratio: 4/5;
-  border-radius: 13px;
-  box-shadow: 0 22px 60px #030b2680,0 2px 5px #02082350;
+  border-radius: 15px;
+  box-shadow: 0 26px 70px #030b26a0, 0 4px 12px #02082360;
   overflow: hidden;
-  transition: transform .55s cubic-bezier(.2,.75,.18,1), opacity .45s, filter .45s;
+  transition: transform .55s cubic-bezier(.2,.75,.18,1), opacity .45s, filter .45s, box-shadow .35s;
 }
 .wr-sheet img { display: block; width: 100%; height: 100%; object-fit: contain; user-select: none }
-.wr-sheet[data-offset="0"] { z-index: 2; background: white; animation: wr-reveal .45s ease-out }
-.wr-sheet:not([data-offset="0"]) { opacity: .48; filter: saturate(.72); transform: translateX(96%) rotate(8deg) scale(.77) }
-.wr-sheet[data-offset="-1"] { transform: translateX(-96%) rotate(-8deg) scale(.77) }
-.wr-sheet:not([data-offset="0"]):hover { opacity: .78; filter: none }
+.wr-sheet[data-offset="0"] {
+  z-index: 2;
+  background: white;
+  transform: rotateX(var(--wr-rx, 0deg)) rotateY(var(--wr-ry, 0deg));
+  transition: transform .18s ease-out, box-shadow .35s;
+  box-shadow:
+    0 30px 80px rgba(3, 11, 38, 0.72),
+    0 0 0 1.5px rgba(255, 218, 98, 0.45),
+    0 0 44px rgba(35, 112, 255, 0.35);
+  animation: wr-reveal .52s cubic-bezier(.16,1,.3,1);
+}
+.wr-foil {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: var(--wr-glint, 0);
+  transition: opacity .3s ease;
+  background: radial-gradient(
+    420px circle at var(--wr-gx, 50%) var(--wr-gy, 50%),
+    rgba(255, 255, 255, 0.24),
+    rgba(255, 218, 98, 0.09) 34%,
+    transparent 68%
+  );
+  mix-blend-mode: screen;
+}
+.wr-sheet:not([data-offset="0"]) { opacity: .48; filter: saturate(.72); transform: translateX(96%) rotateY(-14deg) rotate(8deg) scale(.77) }
+.wr-sheet[data-offset="-1"] { transform: translateX(-96%) rotateY(14deg) rotate(-8deg) scale(.77) }
+.wr-sheet:not([data-offset="0"]):hover { opacity: .82; filter: none; box-shadow: 0 28px 65px rgba(11, 99, 246, 0.45) }
 .wr-sheet button { position: absolute; inset: 0; width: 100% }
 .wr-stage>.wr-prev,.wr-stage>.wr-next,.wr-book .wr-play {
   width: 48px;
@@ -99,7 +130,105 @@
 .wr-book dialog img { width: 100%; border-radius: 7px; aspect-ratio: 4/5 }
 .wr-book dialog :is([aria-current],button:hover) img { outline: 3px solid var(--gold) }
 @keyframes wr-time { from { transform: scaleX(0) } }
-@keyframes wr-reveal { from { filter: brightness(.8) } }
+@keyframes wr-reveal {
+  from { opacity: 0.72; filter: brightness(.84) saturate(1.08); scale: 0.96 }
+  to { opacity: 1; filter: brightness(1) saturate(1); scale: 1 }
+}
+
+/* Top Glowing Progress Ribbon */
+.wr-top-glow {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  z-index: 10;
+  background: rgba(255, 255, 255, 0.14);
+  pointer-events: none;
+}
+.wr-top-glow span {
+  display: block;
+  width: 100%;
+  height: 100%;
+  transform-origin: left center;
+  background: linear-gradient(90deg, #3b82f6, var(--gold), #ffffff);
+  box-shadow: 0 0 14px rgba(255, 218, 98, 0.85);
+  transition: transform .5s cubic-bezier(.2,.75,.18,1);
+}
+
+/* Dynamic Ambient Aurora Orbs */
+.wr-aurora {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0;
+}
+.wr-aurora i {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(85px);
+  opacity: .42;
+  transition: background 1.2s ease, transform 1.2s ease;
+  animation: wr-float-orb 14s ease-in-out infinite alternate;
+}
+.wr-orb-1 {
+  width: 44vw; height: 44vw; max-width: 560px; max-height: 560px;
+  top: -12%; left: -8%;
+  background: #2563eb;
+}
+.wr-orb-2 {
+  width: 38vw; height: 38vw; max-width: 480px; max-height: 480px;
+  bottom: -14%; right: -6%;
+  background: #f59e0b;
+  opacity: .26;
+  animation-delay: -5s;
+}
+.wr-orb-3 {
+  width: 30vw; height: 30vw; max-width: 400px; max-height: 400px;
+  top: 28%; right: 24%;
+  background: #6366f1;
+  opacity: .28;
+  animation-delay: -9s;
+}
+.wr-book[data-chapter="1"] .wr-orb-1 { background: #0ea5e9; transform: translate(6vw, 4vh); }
+.wr-book[data-chapter="2"] .wr-orb-1 { background: #4f46e5; transform: translate(3vw, 9vh); }
+.wr-book[data-chapter="3"] .wr-orb-1 { background: #0b63f6; transform: translate(-2vw, 6vh); }
+@keyframes wr-float-orb {
+  from { transform: translate(0, 0) scale(1); }
+  to { transform: translate(28px, -22px) scale(1.1); }
+}
+
+/* Twinkling 4-Point Sparkles */
+.wr-sparkles {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  overflow: hidden;
+}
+.wr-sparkles span {
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  background: var(--gold);
+  clip-path: polygon(50% 0%, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0% 50%, 38% 38%);
+  opacity: 0;
+  filter: drop-shadow(0 0 8px rgba(255, 218, 98, 0.8));
+  animation: wr-twinkle 4.4s ease-in-out infinite;
+}
+.wr-sparkles .s1 { top: 14%; left: 8%; width: 15px; height: 15px; animation-delay: 0s; }
+.wr-sparkles .s2 { top: 20%; right: 11%; width: 11px; height: 11px; background: #fff; animation-delay: .8s; }
+.wr-sparkles .s3 { top: 68%; left: 6%; width: 17px; height: 17px; animation-delay: 1.5s; }
+.wr-sparkles .s4 { top: 72%; right: 8%; width: 13px; height: 13px; animation-delay: 2.2s; }
+.wr-sparkles .s5 { top: 44%; left: 16%; width: 10px; height: 10px; background: #93c5fd; animation-delay: 2.9s; }
+.wr-sparkles .s6 { top: 38%; right: 15%; width: 12px; height: 12px; background: #fff; animation-delay: 1.2s; }
+.wr-sparkles .s7 { top: 10%; left: 42%; width: 9px; height: 9px; animation-delay: 3.4s; }
+.wr-sparkles .s8 { top: 82%; left: 28%; width: 11px; height: 11px; background: #fff; animation-delay: .4s; }
+@keyframes wr-twinkle {
+  0%, 100% { opacity: 0; transform: scale(0.4) rotate(0deg); }
+  50% { opacity: 0.92; transform: scale(1.15) rotate(35deg); }
+}
 @media (max-width: 740px) {
   .wr-book { --sheet: min(94vw,(100dvh - 200px)*.8); grid-template-rows: 62px minmax(0,1fr) 122px }
   .wr-book header { gap: 6px }
@@ -135,10 +264,57 @@
 }
 @media (prefers-reduced-motion: reduce) {
   .wr-book * { animation: none !important; transition: none !important }
-  .wr-party { display: none }
+  .wr-party-canvas, .wr-sparkles, .wr-foil, .wr-aurora { display: none }
 }
-.wr-party { position: absolute; inset: 0; overflow: hidden; pointer-events: none; z-index: 2 }
-.wr-party i { position: absolute; top: -20px; width: 8px; height: 14px; background: #ffdf62; animation: wr-fall 2.6s ease-in both }
-.wr-party i:nth-child(3n) { background: #ff8996 }
-.wr-party i:nth-child(3n+1) { background: white }
-@keyframes wr-fall { to { transform: translate(4vw,105vh) rotate(780deg) } }
+.wr-party-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* Refined Finale Halo & Single Silky Diagonal Shimmer */
+.wr-book.is-finale .wr-sheet[data-offset="0"] {
+  box-shadow:
+    0 32px 90px rgba(3, 11, 38, 0.78),
+    0 0 0 2px rgba(255, 224, 102, 0.78),
+    0 0 70px rgba(255, 210, 76, 0.34),
+    0 0 120px rgba(37, 99, 235, 0.38);
+  animation: wr-finale-glow 3.4s ease-in-out infinite alternate;
+}
+.wr-book.is-finale .wr-sheet[data-offset="0"]::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    115deg,
+    transparent 35%,
+    rgba(255, 248, 214, 0.28) 49%,
+    rgba(255, 255, 255, 0.42) 51%,
+    transparent 65%
+  );
+  transform: translateX(-140%);
+  animation: wr-finale-sweep 2.2s cubic-bezier(.22,.61,.36,1) 0.35s 1 both;
+}
+@keyframes wr-finale-glow {
+  from {
+    box-shadow:
+      0 32px 90px rgba(3, 11, 38, 0.78),
+      0 0 0 2px rgba(255, 224, 102, 0.55),
+      0 0 55px rgba(255, 210, 76, 0.24),
+      0 0 110px rgba(37, 99, 235, 0.32);
+  }
+  to {
+    box-shadow:
+      0 32px 90px rgba(3, 11, 38, 0.78),
+      0 0 0 2.5px rgba(255, 224, 102, 0.92),
+      0 0 85px rgba(255, 210, 76, 0.42),
+      0 0 135px rgba(37, 99, 235, 0.44);
+  }
+}
+@keyframes wr-finale-sweep {
+  to { transform: translateX(140%); }
+}

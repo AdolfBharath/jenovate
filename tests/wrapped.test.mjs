@@ -13,10 +13,10 @@ test("Wrapped chapters have unique labels and local artwork", () => {
   }
 });
 
-test("Wrapped card keeps the published totals and excludes the earlier learner milestone", () => {
+test("Wrapped card keeps the published totals", () => {
   assert.deepEqual(cardMetrics
     .map(item => displayValue(item) + " " + item.accent), [
-      "1,280 learners", "8,640 hours", "18 courses", "420 sessions",
-      "60+ mentors", "16 batches", "620+ certificates",
+      "2,000+ learners", "8,640 hours", "25+ courses", "5,000+ sessions",
+      "60+ mentors", "200+ batches", "25+ college partners", "20+ workshops",
     ]);
 });

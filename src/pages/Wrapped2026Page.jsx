@@ -117,9 +117,6 @@ export default function Wrapped2026Page() {
 
   return (
     <main className={`wr-book${finale ? " is-finale" : ""}`} onWheel={wheel} data-chapter={index % 4}>
-      <div className="wr-top-glow" aria-hidden="true">
-        <span style={{ transform: `scaleX(${(index + 1) / story.length})` }} />
-      </div>
       <div className="wr-aurora" aria-hidden="true">
         <i className="wr-orb-1" />
         <i className="wr-orb-2" />
